@@ -1286,3 +1286,943 @@ LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
 [2025.04.08-01.23.48:213][ 11]LogEOSSDK: LogEOS: SDK Config Product Update Request Successful, Time: 9.497992
 [2025.04.08-01.23.48:216][ 11]LogEOSSDK: LogEOS: SDK Config Data - Watermark: 1151022895
 [2025.04.08-01.23.48:216][ 11]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 9.497992, Update Interval: 332.046265
+[2025.04.08-01.25.29:107][313]LogDerivedDataCache: C:/Users/nopec/AppData/Local/UnrealEngine/Common/DerivedDataCache: Maintenance finished in +00:00:01.125 and deleted 0 files with total size 0 MiB and 0 empty folders. Scanned 1036 files in 1613 folders with total size 16 MiB.
+[2025.04.08-01.27.41:752][711]LogAudioMixer: Warning: FMixerPlatformXAudio2: Changing default audio render device to new device: Role=Console, DeviceName=Headphones (HyperX Cloud III), InstanceID=1
+[2025.04.08-01.27.42:078][711]LogAudioMixer: Display: FMixerNullCallback: Simulating a h/w device callback at [21ms], ThreadID=165508
+[2025.04.08-01.27.42:407][712]LogAudioMixer: Display: Successful Swap new Device is (NumChannels=2, SampleRate=48000, DeviceID={0.0.0.00000000}.{b1e3c907-9a5f-4b2b-83c2-82099f7a8371}, Name=Headphones (HyperX Cloud III)), Reason=FMixerPlatformXAudio2::OnDefaultRenderDeviceChanged, InstanceID=1, DurationMS=256.66
+[2025.04.08-01.27.42:407][712]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=2, Samples=2048, InstanceID=1
+[2025.04.08-01.27.42:410][712]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=1
+[2025.04.08-01.29.20:419][  7]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 342.038727
+[2025.04.08-01.29.21:419][ 10]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2025.04.08-01.29.21:420][ 10]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 342.705353, Update Interval: 359.049652
+[2025.04.08-01.30.42:460][267]LogSlate: Took 0.012445 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Light.ttf' (167K)
+[2025.04.08-01.30.46:686][537]LogUObjectHash: Compacting FUObjectHashTables data took   3.96ms
+[2025.04.08-01.30.46:899][537]LogWorldSubsystemInput: UEnhancedInputDeveloperSettings::bEnableWorldSubsystem is false, the world subsystem will not be created!
+[2025.04.08-01.30.46:934][537]LogWorldPartition: ULevel::OnLevelLoaded(Lab1)(bIsOwningWorldGameWorld=0, bIsOwningWorldPartitioned=1, InitializeForMainWorld=1, InitializeForEditor=1, InitializeForGame=0)
+[2025.04.08-01.30.46:934][537]LogWorldPartition: Display: WorldPartition initialize started...
+[2025.04.08-01.30.46:934][537]LogWorldPartition: UWorldPartition::Initialize : World = Lab1, World Type = Inactive, IsMainWorldPartition = 1, Location = V(0), Rotation = R(0), IsEditor = 1, IsGame = 0, IsPIEWorldTravel = 0, IsCooking = 0
+[2025.04.08-01.30.46:987][537]LogUObjectGlobals: Warning: Guid referenced by Landscape /Game/Lab1/Lab1.Lab1:PersistentLevel.Landscape_UAID_A85E45CFE404FBD100_1221515703 is already used by Landscape /Temp/Untitled_1.Untitled_1:PersistentLevel.Landscape_UAID_A85E45CFE404FBD100_1221515703, which should never happen in the editor but could happen at runtime with duplicate level loading or PIE
+[2025.04.08-01.30.47:092][537]LogContentBundle: [Lab1(Standalone)] Creating new contrainer.
+[2025.04.08-01.30.47:097][537]LogWorldPartition: Display: WorldPartition initialize took 163 ms (total: 1.07 sec)
+[2025.04.08-01.30.47:113][537]LogAssetEditorSubsystem: Opening Asset editor for World /Game/Lab1/Lab1.Lab1
+[2025.04.08-01.30.47:116][537]Cmd: MAP LOAD FILE="../../../../../../Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab1/Lab1.umap" TEMPLATE=0 SHOWPROGRESS=1 FEATURELEVEL=4
+[2025.04.08-01.30.47:117][537]LightingResults: New page: Lighting Build
+[2025.04.08-01.30.47:119][537]LoadErrors: New page: Loading map: Lab1.umap
+[2025.04.08-01.30.47:255][537]LogWorld: UWorld::CleanupWorld for Untitled_1, bSessionEnded=true, bCleanupResources=true
+[2025.04.08-01.30.47:274][537]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.04.08-01.30.47:291][537]LogContentBundle: [Untitled_1(Standalone)] Deleting container.
+[2025.04.08-01.30.47:298][537]MapCheck: New page: Map Check
+[2025.04.08-01.30.47:299][537]LightingResults: New page: Lighting Build
+[2025.04.08-01.30.47:311][537]LogAudio: Display: Audio Device unregistered from world 'None'.
+[2025.04.08-01.30.47:417][537]LogUObjectHash: Compacting FUObjectHashTables data took   0.85ms
+[2025.04.08-01.30.47:427][537]LogWorld: UWorld::CleanupWorld for Lab1, bSessionEnded=true, bCleanupResources=true
+[2025.04.08-01.30.47:427][537]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.04.08-01.30.47:428][537]LogContentBundle: [Lab1(Standalone)] Deleting container.
+[2025.04.08-01.30.47:438][537]LogUObjectHash: Compacting FUObjectHashTables data took   0.86ms
+[2025.04.08-01.30.47:444][537]LogUObjectHash: Compacting FUObjectHashTables data took   0.65ms
+[2025.04.08-01.30.47:454][537]LogAudio: Display: Audio Device (ID: 1) registered with world 'Lab1'.
+[2025.04.08-01.30.47:455][537]LogWorldSubsystemInput: UEnhancedInputDeveloperSettings::bEnableWorldSubsystem is false, the world subsystem will not be created!
+[2025.04.08-01.30.47:458][537]LogChaos: FPhysicsSolverBase::AsyncDt:-1.000000
+[2025.04.08-01.30.47:466][537]LogAIModule: Creating AISystem for world Lab1
+[2025.04.08-01.30.47:473][537]LogWorldPartition: ULevel::OnLevelLoaded(Lab1)(bIsOwningWorldGameWorld=0, bIsOwningWorldPartitioned=1, InitializeForMainWorld=1, InitializeForEditor=1, InitializeForGame=0)
+[2025.04.08-01.30.47:473][537]LogWorldPartition: Display: WorldPartition initialize started...
+[2025.04.08-01.30.47:473][537]LogWorldPartition: UWorldPartition::Initialize : World = Lab1, World Type = Editor, IsMainWorldPartition = 1, Location = V(0), Rotation = R(0), IsEditor = 1, IsGame = 0, IsPIEWorldTravel = 0, IsCooking = 0
+[2025.04.08-01.30.49:119][537]LogStall: Stall detector 'UAssetEditorSubsystem::OpenEditorForAsset' exceeded budget of 2.000000s, reporting...
+[2025.04.08-01.30.51:184][537]LogStall: Stall detector 'UAssetEditorSubsystem::OpenEditorForAsset' report submitted, and took 2.064710s
+[2025.04.08-01.30.51:530][537]LogContentBundle: [Lab1(Standalone)] Creating new contrainer.
+[2025.04.08-01.30.51:530][537]LogWorldPartition: Display: WorldPartition initialize took 4.05 sec (total: 5.12 sec)
+[2025.04.08-01.30.52:533][537]LogEditorServer: Finished looking for orphan Actors (0.000 secs)
+[2025.04.08-01.30.52:554][537]LogUObjectHash: Compacting FUObjectHashTables data took   0.82ms
+[2025.04.08-01.30.52:559][537]Cmd: MAP CHECKDEP NOCLEARLOG
+[2025.04.08-01.30.52:567][537]MapCheck: Map check complete: 0 Error(s), 0 Warning(s), took 6.486ms to complete.
+[2025.04.08-01.30.52:572][537]LogStall: Stall detector 'UAssetEditorSubsystem::OpenEditorForAsset' complete in 5.458848s (3.458848s overbudget)
+[2025.04.08-01.30.59:022][697]LogDebuggerCommands: Repeating last play command: Selected Viewport
+[2025.04.08-01.30.59:035][697]LogContentBundle: [Lab1(Standalone)] Generating Streaming for 0 Content Bundles.
+[2025.04.08-01.30.59:035][697]LogWorldPartition: Display: GenerateStreaming for 'Lab1' started...
+[2025.04.08-01.30.59:779][697]LogWorldPartition: Display: GenerateStreaming for 'Lab1' took 743 ms
+[2025.04.08-01.30.59:785][697]LogPlayLevel: PlayLevel: No blueprints needed recompiling
+[2025.04.08-01.30.59:787][697]PIE: New page: PIE session: Lab1 (Apr 7, 2025, 1:30:59 PM)
+[2025.04.08-01.30.59:809][697]LogOnline: OSS: Created online subsystem instance for: NULL
+[2025.04.08-01.30.59:810][697]LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+[2025.04.08-01.30.59:813][697]LogPlayLevel: Creating play world package: /Game/Lab1/UEDPIE_0_Lab1
+[2025.04.08-01.30.59:834][697]LogPlayLevel: PIE: StaticDuplicateObject took: (0.021221s)
+[2025.04.08-01.30.59:834][697]LogPlayLevel: PIE: Created PIE world by copying editor world from /Game/Lab1/Lab1.Lab1 to /Game/Lab1/UEDPIE_0_Lab1.Lab1 (0.021715s)
+[2025.04.08-01.30.59:841][697]LogUObjectHash: Compacting FUObjectHashTables data took   0.92ms
+[2025.04.08-01.30.59:843][697]LogWorldSubsystemInput: UEnhancedInputDeveloperSettings::bEnableWorldSubsystem is false, the world subsystem will not be created!
+[2025.04.08-01.30.59:845][697]LogChaos: FPhysicsSolverBase::AsyncDt:-1.000000
+[2025.04.08-01.30.59:846][697]LogAIModule: Creating AISystem for world Lab1
+[2025.04.08-01.30.59:850][697]LogWorldPartition: ULevel::OnLevelLoaded(Lab1)(bIsOwningWorldGameWorld=1, bIsOwningWorldPartitioned=1, InitializeForMainWorld=1, InitializeForEditor=0, InitializeForGame=1)
+[2025.04.08-01.30.59:850][697]LogWorldPartition: Display: WorldPartition initialize started...
+[2025.04.08-01.30.59:850][697]LogWorldPartition: UWorldPartition::Initialize : World = Lab1, World Type = PIE, IsMainWorldPartition = 1, Location = V(0), Rotation = R(0), IsEditor = 0, IsGame = 0, IsPIEWorldTravel = 0, IsCooking = 0
+[2025.04.08-01.30.59:850][697]LogWorldPartition: UWorldPartition::Initialize Context : World NetMode = Standalone, IsServer = 0, IsDedicatedServer = 0, IsServerStreamingEnabled = 0, IsServerStreamingOutEnabled = 0, IsUsingMakingVisibleTransaction = 0, IsUsingMakingInvisibleTransaction = 0
+[2025.04.08-01.30.59:855][697]LogContentBundle: [Lab1(Standalone)] Creating new contrainer.
+[2025.04.08-01.30.59:856][697]LogWorldPartition: Display: WorldPartition initialize took 6 ms (total: 5.13 sec)
+[2025.04.08-01.30.59:856][697]LogPlayLevel: PIE: World Init took: (0.012677s)
+[2025.04.08-01.30.59:858][697]LogAudio: Display: Creating Audio Device:                 Id: 2, Scope: Unique, Realtime: True
+[2025.04.08-01.30.59:860][697]LogAudioMixer: Display: Audio Mixer Platform Settings:
+[2025.04.08-01.30.59:860][697]LogAudioMixer: Display: 	Sample Rate:						  48000
+[2025.04.08-01.30.59:860][697]LogAudioMixer: Display: 	Callback Buffer Frame Size Requested: 1024
+[2025.04.08-01.30.59:860][697]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2025.04.08-01.30.59:860][697]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+[2025.04.08-01.30.59:860][697]LogAudioMixer: Display: 	Max Channels (voices):				  32
+[2025.04.08-01.30.59:860][697]LogAudioMixer: Display: 	Number of Async Source Workers:		  4
+[2025.04.08-01.30.59:860][697]LogAudio: Display: AudioDevice MaxSources: 32
+[2025.04.08-01.30.59:863][697]LogAudio: Display: Audio Spatialization Plugin: None (built-in).
+[2025.04.08-01.30.59:863][697]LogAudio: Display: Audio Reverb Plugin: None (built-in).
+[2025.04.08-01.30.59:863][697]LogAudio: Display: Audio Occlusion Plugin: None (built-in).
+[2025.04.08-01.30.59:866][697]LogAudioMixer: Display: Initializing audio mixer using platform API: 'XAudio2'
+[2025.04.08-01.30.59:955][697]LogAudioMixer: Display: Using Audio Hardware Device Headphones (HyperX Cloud III)
+[2025.04.08-01.30.59:958][697]LogAudioMixer: Display: Initializing Sound Submixes...
+[2025.04.08-01.30.59:958][697]LogAudioMixer: Display: Creating Master Submix 'MasterSubmixDefault'
+[2025.04.08-01.30.59:959][697]LogAudioMixer: Display: Creating Master Submix 'MasterReverbSubmixDefault'
+[2025.04.08-01.30.59:964][697]LogAudioMixer: FMixerPlatformXAudio2::StartAudioStream() called. InstanceID=2
+[2025.04.08-01.30.59:964][697]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=2, Samples=2048, InstanceID=2
+[2025.04.08-01.30.59:967][697]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=2
+[2025.04.08-01.30.59:967][697]LogAudioMixer: Display: FMixerPlatformXAudio2::SubmitBuffer() called for the first time. InstanceID=2
+[2025.04.08-01.30.59:967][697]LogInit: FAudioDevice initialized with ID 2.
+[2025.04.08-01.30.59:967][697]LogAudio: Display: Audio Device (ID: 2) registered with world 'Lab1'.
+[2025.04.08-01.30.59:968][697]LogAudioMixer: Initializing Audio Bus Subsystem for audio device with ID 2
+[2025.04.08-01.30.59:984][697]LogLoad: Game class is 'GameModeBase'
+[2025.04.08-01.30.59:986][697]LogWorld: Bringing World /Game/Lab1/UEDPIE_0_Lab1.Lab1 up for play (max tick rate 0) at 2025.04.07-19.30.59
+[2025.04.08-01.30.59:988][697]LogWorld: Bringing up level for play took: 0.003313
+[2025.04.08-01.30.59:992][697]LogOnline: OSS: Created online subsystem instance for: :Context_1
+[2025.04.08-01.31.00:035][697]LogWorldPartition: UWorldPartitionStreamingPolicy: CellsToActivate(45), CellsToLoad(0), CellsToUnload(0)
+[2025.04.08-01.31.00:035][697]LogWorldPartition: UWorldPartitionStreamingPolicy: Sources[0] = X=-200.000 Y=0.000 Z=92.000,P=0.000000 Y=180.000000 R=-0.000000
+[2025.04.08-01.31.00:048][697]LogStreaming: Display: FlushAsyncLoading(): 61 QueuedPackages, 0 AsyncPackages
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/0/ZY/1NZ2CZBI7Z2GMEVAPA01LY.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/3F/6608HGAJCRDSUMBDL24BMX.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/8V/MSQFWI21UUBJZ11YS2FFLT.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/F5/EIP8287LR85TCRB6LDRR84.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/K1/QTUU4933SIT3V27A56L10M.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/RY/1HUWAKUKVZW3AJV1C67XIC.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/RY/1HUWAKUKVZW3AJV1C67XIC.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/TM/C8493P6ZCWY5RO681F37GN.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/2/TI/1XWEF34RK039EDS0UTE210.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/2/TW/C9JZHNLENBDAWC7MZUVTSU.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/3/HK/MNRN4DYE0BLW0LSN1BDQ14.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/3/R1/U2Q5MOV96KYLI6NNVO28PD.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/3/Y5/QMK3ZJFEP68UMNMM4JQVE6.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/3/Y5/QMK3ZJFEP68UMNMM4JQVE6.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/12/3R007ZVUSYW42F1LYQFIR1.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/6Y/QOOA7WJGWB8RKPRG4KGS2T.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/S3/MX7GC8QC253RJF4ZXPRGSD.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/ZU/I005C3KGZV4CRBWQNJ3CXP.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/ZU/I005C3KGZV4CRBWQNJ3CXP.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/6O/9ODOOU1S3HREIP9ZXFGC3R.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/6O/9ODOOU1S3HREIP9ZXFGC3R.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/92/G15SKBJIFDCBAWOXQRVXJ4.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/92/G15SKBJIFDCBAWOXQRVXJ4.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/CP/T1VCM435YLQ7S1CABT4UA9.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/CP/T1VCM435YLQ7S1CABT4UA9.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/DB/4NN4RY0W3XLBZVU7ZYJ170.StaticMesh_HLOD0_Instancing_4 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/DB/4NN4RY0W3XLBZVU7ZYJ170.StaticMesh_HLOD0_Instancing_5 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/DB/4NN4RY0W3XLBZVU7ZYJ170.StaticMesh_HLOD0_Instancing_6 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/DB/4NN4RY0W3XLBZVU7ZYJ170.StaticMesh_HLOD0_Instancing_7 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/EB/701J8M9ZIDLS9LGBDX6OTN.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/NB/YOPC4TD79ZACUD3OV0KGFG.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/7/G0/T22GOZ6ZTLKOA0U8D5IF3V.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/7/K7/JI6X2F8HHX6961EPN1BEOR.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/8/5A/WP7HINAY8F57G0S9XRKKCT.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/8/DW/A3GWL73TZPN60XQK0SLC6Z.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:595][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/8/DW/A3GWL73TZPN60XQK0SLC6Z.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/8/W0/B7KG9BLF1VCCZ6DXIG6E1O.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/9/7L/3LVRRK03BJ6YR0VGRE0KPI.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/9/NK/KH5Y2UO8S20LOYQIRZL3ZD.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/9/NW/SZDEQSEPH9AZ90US8HKZOS.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/9/YZ/QBFL4XXK91D8WA0Q290KC5.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/53/O7UP4K4J45S7H56S0CV9YH.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/H2/6UGSFF8O6BKTW4N57ZJ3MU.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/H7/XIMJUL2C8J2ZBG2FA8ZGAW.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/H7/XIMJUL2C8J2ZBG2FA8ZGAW.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/QX/Z384YFIE98Y40901J8XRU9.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/WN/WSF3R7TIQ7NXTMYU4JAN72.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/74/X1GL7YEZLQCKW8DYRNPTBV.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/BC/EVM27RHF4CMLEP7H19DE6F.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/BC/EVM27RHF4CMLEP7H19DE6F.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/IP/KR618H46UG9I3UECANEJ8I.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/T8/JQSNUGVEJLNYTYIHNUBXDM.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/C/4F/D73VVKUBA7W92216ZIL35X.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/C/4F/D73VVKUBA7W92216ZIL35X.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/C/FI/A08C4F3C4TWW4BW8GYYEG6.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/C/JE/WX2ONBN3HGI27AKLTY5RYC.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/3Z/M92JO54DGGCKZCLCX5R3OV.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/3Z/M92JO54DGGCKZCLCX5R3OV.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/FR/X5CIYJZB0SNWMRMR8OI8FX.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/Q7/5KF4GPHZMPUV3X8MVEO3S3.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/SH/V3OE2I7GJAUUHJ78QNT4NN.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/SS/B5R230UF6UCMA5U7WLJQS6.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/E/TU/NIMH5QIJW0RFNBMGZBGX00.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.00:596][697]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/E/TU/NIMH5QIJW0RFNBMGZBGX00.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.00:680][697]PIE: Server logged in
+[2025.04.08-01.31.00:682][697]PIE: Play in editor total start time 1.647 seconds.
+[2025.04.08-01.31.02:150][754]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2025.04.08-01.31.02:151][754]LogWorld: BeginTearingDown for /Game/Lab1/UEDPIE_0_Lab1
+[2025.04.08-01.31.02:173][754]LogWorld: UWorld::CleanupWorld for Lab1, bSessionEnded=true, bCleanupResources=true
+[2025.04.08-01.31.02:173][754]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.04.08-01.31.02:174][754]LogContentBundle: [Lab1(Standalone)] Deleting container.
+[2025.04.08-01.31.02:205][754]LogPlayLevel: Display: Shutting down PIE online subsystems
+[2025.04.08-01.31.02:210][754]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.04.08-01.31.02:220][754]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2025.04.08-01.31.02:233][754]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID 2
+[2025.04.08-01.31.02:234][754]LogAudioMixer: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=2
+[2025.04.08-01.31.02:237][754]LogAudioMixer: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=2
+[2025.04.08-01.31.02:268][754]LogUObjectHash: Compacting FUObjectHashTables data took   0.76ms
+[2025.04.08-01.31.02:309][755]LogPlayLevel: Display: Destroying online subsystem :Context_1
+[2025.04.08-01.31.19:819][560]LogDebuggerCommands: Repeating last play command: Selected Viewport
+[2025.04.08-01.31.19:829][560]LogContentBundle: [Lab1(Standalone)] Generating Streaming for 0 Content Bundles.
+[2025.04.08-01.31.19:829][560]LogWorldPartition: Display: GenerateStreaming for 'Lab1' started...
+[2025.04.08-01.31.20:004][560]LogWorldPartition: Display: GenerateStreaming for 'Lab1' took 175 ms (total: 919 ms)
+[2025.04.08-01.31.20:004][560]LogPlayLevel: PlayLevel: No blueprints needed recompiling
+[2025.04.08-01.31.20:004][560]PIE: New page: PIE session: Lab1 (Apr 7, 2025, 1:31:20 PM)
+[2025.04.08-01.31.20:006][560]LogPlayLevel: Creating play world package: /Game/Lab1/UEDPIE_0_Lab1
+[2025.04.08-01.31.20:026][560]LogPlayLevel: PIE: StaticDuplicateObject took: (0.021428s)
+[2025.04.08-01.31.20:028][560]LogPlayLevel: PIE: Created PIE world by copying editor world from /Game/Lab1/Lab1.Lab1 to /Game/Lab1/UEDPIE_0_Lab1.Lab1 (0.021484s)
+[2025.04.08-01.31.20:035][560]LogUObjectHash: Compacting FUObjectHashTables data took   0.71ms
+[2025.04.08-01.31.20:036][560]LogWorldSubsystemInput: UEnhancedInputDeveloperSettings::bEnableWorldSubsystem is false, the world subsystem will not be created!
+[2025.04.08-01.31.20:036][560]LogChaos: FPhysicsSolverBase::AsyncDt:-1.000000
+[2025.04.08-01.31.20:037][560]LogAIModule: Creating AISystem for world Lab1
+[2025.04.08-01.31.20:038][560]LogWorldPartition: ULevel::OnLevelLoaded(Lab1)(bIsOwningWorldGameWorld=1, bIsOwningWorldPartitioned=1, InitializeForMainWorld=1, InitializeForEditor=0, InitializeForGame=1)
+[2025.04.08-01.31.20:038][560]LogWorldPartition: Display: WorldPartition initialize started...
+[2025.04.08-01.31.20:038][560]LogWorldPartition: UWorldPartition::Initialize : World = Lab1, World Type = PIE, IsMainWorldPartition = 1, Location = V(0), Rotation = R(0), IsEditor = 0, IsGame = 0, IsPIEWorldTravel = 0, IsCooking = 0
+[2025.04.08-01.31.20:038][560]LogWorldPartition: UWorldPartition::Initialize Context : World NetMode = Standalone, IsServer = 0, IsDedicatedServer = 0, IsServerStreamingEnabled = 0, IsServerStreamingOutEnabled = 0, IsUsingMakingVisibleTransaction = 0, IsUsingMakingInvisibleTransaction = 0
+[2025.04.08-01.31.20:042][560]LogContentBundle: [Lab1(Standalone)] Creating new contrainer.
+[2025.04.08-01.31.20:042][560]LogWorldPartition: Display: WorldPartition initialize took 4 ms (total: 5.13 sec)
+[2025.04.08-01.31.20:042][560]LogPlayLevel: PIE: World Init took: (0.006881s)
+[2025.04.08-01.31.20:042][560]LogAudio: Display: Creating Audio Device:                 Id: 3, Scope: Unique, Realtime: True
+[2025.04.08-01.31.20:042][560]LogAudioMixer: Display: Audio Mixer Platform Settings:
+[2025.04.08-01.31.20:042][560]LogAudioMixer: Display: 	Sample Rate:						  48000
+[2025.04.08-01.31.20:042][560]LogAudioMixer: Display: 	Callback Buffer Frame Size Requested: 1024
+[2025.04.08-01.31.20:042][560]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2025.04.08-01.31.20:042][560]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+[2025.04.08-01.31.20:042][560]LogAudioMixer: Display: 	Max Channels (voices):				  32
+[2025.04.08-01.31.20:042][560]LogAudioMixer: Display: 	Number of Async Source Workers:		  4
+[2025.04.08-01.31.20:042][560]LogAudio: Display: AudioDevice MaxSources: 32
+[2025.04.08-01.31.20:043][560]LogAudio: Display: Audio Spatialization Plugin: None (built-in).
+[2025.04.08-01.31.20:043][560]LogAudio: Display: Audio Reverb Plugin: None (built-in).
+[2025.04.08-01.31.20:043][560]LogAudio: Display: Audio Occlusion Plugin: None (built-in).
+[2025.04.08-01.31.20:046][560]LogAudioMixer: Display: Initializing audio mixer using platform API: 'XAudio2'
+[2025.04.08-01.31.20:126][560]LogAudioMixer: Display: Using Audio Hardware Device Headphones (HyperX Cloud III)
+[2025.04.08-01.31.20:127][560]LogAudioMixer: Display: Initializing Sound Submixes...
+[2025.04.08-01.31.20:127][560]LogAudioMixer: Display: Creating Master Submix 'MasterSubmixDefault'
+[2025.04.08-01.31.20:127][560]LogAudioMixer: Display: Creating Master Submix 'MasterReverbSubmixDefault'
+[2025.04.08-01.31.20:128][560]LogAudioMixer: FMixerPlatformXAudio2::StartAudioStream() called. InstanceID=3
+[2025.04.08-01.31.20:128][560]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=2, Samples=2048, InstanceID=3
+[2025.04.08-01.31.20:131][560]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=3
+[2025.04.08-01.31.20:131][560]LogInit: FAudioDevice initialized with ID 3.
+[2025.04.08-01.31.20:131][560]LogAudioMixer: Display: FMixerPlatformXAudio2::SubmitBuffer() called for the first time. InstanceID=3
+[2025.04.08-01.31.20:131][560]LogAudio: Display: Audio Device (ID: 3) registered with world 'Lab1'.
+[2025.04.08-01.31.20:131][560]LogAudioMixer: Initializing Audio Bus Subsystem for audio device with ID 3
+[2025.04.08-01.31.20:137][560]LogLoad: Game class is 'GameModeBase'
+[2025.04.08-01.31.20:138][560]LogWorld: Bringing World /Game/Lab1/UEDPIE_0_Lab1.Lab1 up for play (max tick rate 0) at 2025.04.07-19.31.20
+[2025.04.08-01.31.20:138][560]LogWorld: Bringing up level for play took: 0.000938
+[2025.04.08-01.31.20:141][560]LogOnline: OSS: Created online subsystem instance for: :Context_2
+[2025.04.08-01.31.20:142][560]LogWorldPartition: UWorldPartitionStreamingPolicy: CellsToActivate(45), CellsToLoad(0), CellsToUnload(0)
+[2025.04.08-01.31.20:142][560]LogWorldPartition: UWorldPartitionStreamingPolicy: Sources[0] = X=-200.000 Y=0.000 Z=92.000,P=0.000000 Y=180.000000 R=-0.000000
+[2025.04.08-01.31.20:146][560]LogStreaming: Display: FlushAsyncLoading(): 61 QueuedPackages, 0 AsyncPackages
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/E/TU/NIMH5QIJW0RFNBMGZBGX00.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/E/TU/NIMH5QIJW0RFNBMGZBGX00.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/SS/B5R230UF6UCMA5U7WLJQS6.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/SH/V3OE2I7GJAUUHJ78QNT4NN.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/Q7/5KF4GPHZMPUV3X8MVEO3S3.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/FR/X5CIYJZB0SNWMRMR8OI8FX.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/3Z/M92JO54DGGCKZCLCX5R3OV.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/D/3Z/M92JO54DGGCKZCLCX5R3OV.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/C/JE/WX2ONBN3HGI27AKLTY5RYC.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/C/FI/A08C4F3C4TWW4BW8GYYEG6.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/C/4F/D73VVKUBA7W92216ZIL35X.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/C/4F/D73VVKUBA7W92216ZIL35X.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/T8/JQSNUGVEJLNYTYIHNUBXDM.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/IP/KR618H46UG9I3UECANEJ8I.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/BC/EVM27RHF4CMLEP7H19DE6F.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/BC/EVM27RHF4CMLEP7H19DE6F.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/B/74/X1GL7YEZLQCKW8DYRNPTBV.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/WN/WSF3R7TIQ7NXTMYU4JAN72.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/QX/Z384YFIE98Y40901J8XRU9.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/H7/XIMJUL2C8J2ZBG2FA8ZGAW.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/H7/XIMJUL2C8J2ZBG2FA8ZGAW.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/H2/6UGSFF8O6BKTW4N57ZJ3MU.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/A/53/O7UP4K4J45S7H56S0CV9YH.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/9/YZ/QBFL4XXK91D8WA0Q290KC5.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/9/NW/SZDEQSEPH9AZ90US8HKZOS.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/9/NK/KH5Y2UO8S20LOYQIRZL3ZD.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/9/7L/3LVRRK03BJ6YR0VGRE0KPI.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/8/W0/B7KG9BLF1VCCZ6DXIG6E1O.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/8/DW/A3GWL73TZPN60XQK0SLC6Z.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/8/DW/A3GWL73TZPN60XQK0SLC6Z.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/8/5A/WP7HINAY8F57G0S9XRKKCT.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/7/K7/JI6X2F8HHX6961EPN1BEOR.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/7/G0/T22GOZ6ZTLKOA0U8D5IF3V.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/NB/YOPC4TD79ZACUD3OV0KGFG.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/EB/701J8M9ZIDLS9LGBDX6OTN.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/DB/4NN4RY0W3XLBZVU7ZYJ170.StaticMesh_HLOD0_Instancing_7 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/DB/4NN4RY0W3XLBZVU7ZYJ170.StaticMesh_HLOD0_Instancing_6 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/DB/4NN4RY0W3XLBZVU7ZYJ170.StaticMesh_HLOD0_Instancing_5 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/DB/4NN4RY0W3XLBZVU7ZYJ170.StaticMesh_HLOD0_Instancing_4 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/CP/T1VCM435YLQ7S1CABT4UA9.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/CP/T1VCM435YLQ7S1CABT4UA9.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/92/G15SKBJIFDCBAWOXQRVXJ4.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/92/G15SKBJIFDCBAWOXQRVXJ4.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/6O/9ODOOU1S3HREIP9ZXFGC3R.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/6/6O/9ODOOU1S3HREIP9ZXFGC3R.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/ZU/I005C3KGZV4CRBWQNJ3CXP.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/ZU/I005C3KGZV4CRBWQNJ3CXP.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/S3/MX7GC8QC253RJF4ZXPRGSD.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/6Y/QOOA7WJGWB8RKPRG4KGS2T.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/5/12/3R007ZVUSYW42F1LYQFIR1.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/3/Y5/QMK3ZJFEP68UMNMM4JQVE6.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/3/Y5/QMK3ZJFEP68UMNMM4JQVE6.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/3/R1/U2Q5MOV96KYLI6NNVO28PD.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/3/HK/MNRN4DYE0BLW0LSN1BDQ14.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/2/TW/C9JZHNLENBDAWC7MZUVTSU.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:587][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/2/TI/1XWEF34RK039EDS0UTE210.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:588][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/TM/C8493P6ZCWY5RO681F37GN.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:588][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/RY/1HUWAKUKVZW3AJV1C67XIC.StaticMesh_HLOD0_Instancing_3 being ready before playing
+[2025.04.08-01.31.20:588][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/RY/1HUWAKUKVZW3AJV1C67XIC.StaticMesh_HLOD0_Instancing_2 being ready before playing
+[2025.04.08-01.31.20:588][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/K1/QTUU4933SIT3V27A56L10M.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:588][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/F5/EIP8287LR85TCRB6LDRR84.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:588][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/8V/MSQFWI21UUBJZ11YS2FFLT.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:588][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/1/3F/6608HGAJCRDSUMBDL24BMX.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:588][560]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/__ExternalActors__/Lab1/Lab1/0/ZY/1NZ2CZBI7Z2GMEVAPA01LY.StaticMesh_HLOD0_Instancing_1 being ready before playing
+[2025.04.08-01.31.20:649][560]PIE: Server logged in
+[2025.04.08-01.31.20:650][560]PIE: Play in editor total start time 0.822 seconds.
+[2025.04.08-01.32.05:527][977]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2025.04.08-01.32.05:527][977]LogWorld: BeginTearingDown for /Game/Lab1/UEDPIE_0_Lab1
+[2025.04.08-01.32.05:555][977]LogWorld: UWorld::CleanupWorld for Lab1, bSessionEnded=true, bCleanupResources=true
+[2025.04.08-01.32.05:556][977]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.04.08-01.32.05:556][977]LogContentBundle: [Lab1(Standalone)] Deleting container.
+[2025.04.08-01.32.05:593][977]LogPlayLevel: Display: Shutting down PIE online subsystems
+[2025.04.08-01.32.05:598][977]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.04.08-01.32.05:608][977]LogAudio: Display: Audio Device unregistered from world 'None'.
+[2025.04.08-01.32.05:619][977]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID 3
+[2025.04.08-01.32.05:619][977]LogAudioMixer: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=3
+[2025.04.08-01.32.05:621][977]LogAudioMixer: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=3
+[2025.04.08-01.32.05:631][977]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2025.04.08-01.32.05:653][977]LogUObjectHash: Compacting FUObjectHashTables data took   1.01ms
+[2025.04.08-01.32.05:733][978]LogPlayLevel: Display: Destroying online subsystem :Context_2
+[2025.04.08-01.32.12:992][433]LogWorldSubsystemInput: UEnhancedInputDeveloperSettings::bEnableWorldSubsystem is false, the world subsystem will not be created!
+[2025.04.08-01.32.13:761][459]LogAssetEditorSubsystem: Opening Asset editor for Blueprint /Game/Lab1/Blueprints/MovingObject.MovingObject
+[2025.04.08-01.32.13:766][459]LogWorldSubsystemInput: UEnhancedInputDeveloperSettings::bEnableWorldSubsystem is false, the world subsystem will not be created!
+[2025.04.08-01.32.13:766][459]LogChaos: FPhysicsSolverBase::AsyncDt:-1.000000
+[2025.04.08-01.32.13:950][459]LogSlate: Warning: The command 'BlueprintEditorSpawnNodes.AddActorRefAction->CommandInfo' has the same default chord as 'BlueprintEditorSpawnNodes.(Class=/Script/BlueprintGraph.K2Node_Knot Key=R Shift=false Ctrl=false Alt=false)' [R]
+[2025.04.08-01.32.15:770][459]LogStall: Stall detector 'UAssetEditorSubsystem::OpenEditorForAsset' exceeded budget of 2.000000s
+[2025.04.08-01.32.17:465][459]LogStall: Stall detector 'UAssetEditorSubsystem::OpenEditorForAsset' complete in 3.703184s (1.703184s overbudget)
+[2025.04.08-01.32.17:538][459]LogSlate: Took 0.000865 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-BoldCondensed.ttf' (158K)
+[2025.04.08-01.35.22:953][588]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 704.569763
+[2025.04.08-01.35.23:951][591]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2025.04.08-01.35.23:952][591]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 705.235229, Update Interval: 328.125854
+[2025.04.08-01.37.58:227][293]BlueprintLog: New page: Compile MovingObject
+[2025.04.08-01.37.58:289][293]LogUObjectHash: Compacting FUObjectHashTables data took   1.69ms
+[2025.04.08-01.38.00:013][435]LogFileHelpers: InternalPromptForCheckoutAndSave started...
+[2025.04.08-01.38.00:179][435]LogPackageLocalizationCache: Processed 47 localized package path(s) for 1 prioritized culture(s) in 0.020787 seconds
+[2025.04.08-01.38.00:214][435]LogSavePackage: Moving output files for package: /Game/Lab1/Blueprints/MovingObject
+[2025.04.08-01.38.00:215][435]LogSavePackage: Moving '../../../../../../Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Saved/MovingObjectA1A1BFAE4F9CEB78BBB219B1AB45D600.tmp' to '../../../../../../Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab1/Blueprints/MovingObject.uasset'
+[2025.04.08-01.38.00:239][435]LogFileHelpers: InternalPromptForCheckoutAndSave took 226 ms
+[2025.04.08-01.38.00:249][435]AssetCheck: New page: Asset Save: MovingObject
+[2025.04.08-01.38.00:249][435]LogContentValidation: Display: Validating /Script/Engine.Blueprint /Game/Lab1/Blueprints/MovingObject.MovingObject
+[2025.04.08-01.38.06:858][110]LogFileHelpers: InternalPromptForCheckoutAndSave started...
+[2025.04.08-01.38.06:935][110]LogSavePackage: Moving output files for package: /Game/Lab1/Blueprints/MovingObject
+[2025.04.08-01.38.06:936][110]LogSavePackage: Moving '../../../../../../Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Saved/MovingObject5AF4DD034F1186392E5282A15C84BFF5.tmp' to '../../../../../../Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab1/Blueprints/MovingObject.uasset'
+[2025.04.08-01.38.06:954][110]LogFileHelpers: InternalPromptForCheckoutAndSave took 96 ms (total: 322 ms)
+[2025.04.08-01.38.06:958][110]AssetCheck: New page: Asset Save: MovingObject
+[2025.04.08-01.38.06:958][110]LogContentValidation: Display: Validating /Script/Engine.Blueprint /Game/Lab1/Blueprints/MovingObject.MovingObject
+[2025.04.08-01.38.08:237][222]LogUObjectHash: Compacting FUObjectHashTables data took   1.97ms
+[2025.04.08-01.38.08:240][222]LogStall: Shutdown...
+[2025.04.08-01.38.08:247][222]LogStall: Shutdown complete.
+[2025.04.08-01.38.08:310][222]LogWorld: UWorld::CleanupWorld for World_1, bSessionEnded=true, bCleanupResources=true
+[2025.04.08-01.38.08:310][222]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.04.08-01.38.08:384][222]LogSlate: Window 'GP2_Bremer_Labs - Unreal Editor' being destroyed
+[2025.04.08-01.38.08:558][223]Cmd: QUIT_EDITOR
+[2025.04.08-01.38.08:558][223]LogCore: Engine exit requested (reason: UUnrealEdEngine::CloseEditor())
+[2025.04.08-01.38.08:568][223]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2025.04.08-01.38.08:571][223]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2025.04.08-01.38.08:572][223]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2025.04.08-01.38.08:594][223]LogWorld: UWorld::CleanupWorld for Lab1, bSessionEnded=true, bCleanupResources=true
+[2025.04.08-01.38.08:595][223]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2025.04.08-01.38.08:596][223]LogContentBundle: [Lab1(Standalone)] Deleting container.
+[2025.04.08-01.38.08:629][223]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
+[2025.04.08-01.38.09:583][223]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerXAudio2)...
+[2025.04.08-01.38.09:583][223]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
+[2025.04.08-01.38.09:583][223]LogAudio: Display: Audio Device unregistered from world 'Lab1'.
+[2025.04.08-01.38.09:583][223]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID 1
+[2025.04.08-01.38.09:595][223]LogAudioMixer: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=1
+[2025.04.08-01.38.09:599][223]LogAudioMixer: FMixerPlatformXAudio2::StopAudioStream() called. InstanceID=1
+[2025.04.08-01.38.09:618][223]LogAudio: Display: Audio Device Manager Shutdown
+[2025.04.08-01.38.09:621][223]LogWindowsTextInputMethodSystem: Activated input method: English (United States) - (Keyboard).
+[2025.04.08-01.38.09:631][223]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2025.04.08-01.38.09:632][223]LogExit: Preparing to exit.
+[2025.04.08-01.38.09:713][223]LogUObjectHash: Compacting FUObjectHashTables data took   1.99ms
+[2025.04.08-01.38.09:720][223]LogPython: Display: Object '/Engine/PythonTypes.add_controls_for_selected_options' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:720][223]LogPython: Display: Object '/Engine/PythonTypes.add_controls_for_selected' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.add_null_above_selected' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.align_translation_rotation' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.align_translation_all' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.align_translation_x' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.align_translation_y' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.align_translation_z' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.align_rotation' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.align_scale' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.search_replace_name_dialog' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:723][223]LogPython: Display: Object '/Engine/PythonTypes.search_replace_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:724][223]LogPython: Display: Object '/Engine/PythonTypes.add_prefix_dialog' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:724][223]LogPython: Display: Object '/Engine/PythonTypes.add_prefix_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:724][223]LogPython: Display: Object '/Engine/PythonTypes.add_suffix_dialog' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:724][223]LogPython: Display: Object '/Engine/PythonTypes.add_suffix_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:724][223]LogPython: Display: Object '/Engine/PythonTypes.do_rename_dialog' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:724][223]LogPython: Display: Object '/Engine/PythonTypes.do_rename_entry' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:724][223]LogPython: Display: Object '/Engine/PythonTypes.set_bone_reference_pose' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.09:724][223]LogPython: Display: Object '/Engine/PythonTypes.ControlOutputFormat' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2025.04.08-01.38.10:602][223]LogWorld: UWorld::CleanupWorld for World_0, bSessionEnded=true, bCleanupResources=true
+[2025.04.08-01.38.10:858][223]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2025.04.08-01.38.10:931][223]LogExit: Editor shut down
+[2025.04.08-01.38.10:942][223]LogExit: Transaction tracking system shut down
+[2025.04.08-01.38.11:427][223]LogExit: Object subsystem successfully closed.
+[2025.04.08-01.38.11:441][223]LogShaderCompilers: Display: ================================================
+[2025.04.08-01.38.11:441][223]LogShaderCompilers: Display: === FShaderJobCache stats ===
+[2025.04.08-01.38.11:441][223]LogShaderCompilers: Display: Total job queries 0, among them cache hits 0 (0.00%)
+[2025.04.08-01.38.11:441][223]LogShaderCompilers: Display: Tracking 0 distinct input hashes that result in 0 distinct outputs (0.00%)
+[2025.04.08-01.38.11:441][223]LogShaderCompilers: Display: RAM used: 240.00 B of 819.20 MiB budget. Usage: 0.00%
+[2025.04.08-01.38.11:442][223]LogShaderCompilers: Display: === Shader Compilation stats ===
+[2025.04.08-01.38.11:442][223]LogShaderCompilers: Display: Shaders Compiled: 0
+[2025.04.08-01.38.11:442][223]LogShaderCompilers: Display: Jobs assigned 0, completed 0 (0%)
+[2025.04.08-01.38.11:442][223]LogShaderCompilers: Display: Time at least one job was in flight (either pending or executed): 0.00 s
+[2025.04.08-01.38.11:442][223]LogShaderCompilers: Display: ================================================
+[2025.04.08-01.38.11:546][223]LogShaderCompilers: Display: Shaders left to compile 0
+[2025.04.08-01.38.11:637][223]LogVirtualization: UE::Virtualization was shutdown
+[2025.04.08-01.38.11:872][223]LogModuleManager: Shutting down and abandoning module MovieSceneCapture (1060)
+[2025.04.08-01.38.11:873][223]LogModuleManager: Shutting down and abandoning module Voice (1058)
+[2025.04.08-01.38.11:873][223]LogModuleManager: Shutting down and abandoning module HierarchicalLODOutliner (1056)
+[2025.04.08-01.38.11:873][223]LogModuleManager: Shutting down and abandoning module AddContentDialog (1054)
+[2025.04.08-01.38.11:879][223]LogModuleManager: Shutting down and abandoning module WidgetCarousel (1053)
+[2025.04.08-01.38.11:879][223]LogModuleManager: Shutting down and abandoning module SubobjectEditor (1050)
+[2025.04.08-01.38.11:879][223]LogModuleManager: Shutting down and abandoning module SceneOutliner (1048)
+[2025.04.08-01.38.11:879][223]LogModuleManager: Shutting down and abandoning module StatusBar (1046)
+[2025.04.08-01.38.11:879][223]LogModuleManager: Shutting down and abandoning module UnsavedAssetsTracker (1044)
+[2025.04.08-01.38.11:879][223]LogModuleManager: Shutting down and abandoning module GameProjectGeneration (1042)
+[2025.04.08-01.38.11:880][223]LogModuleManager: Shutting down and abandoning module DataLayerEditor (1040)
+[2025.04.08-01.38.11:880][223]LogModuleManager: Shutting down and abandoning module StatsViewer (1038)
+[2025.04.08-01.38.11:880][223]LogModuleManager: Shutting down and abandoning module SequenceRecorderSections (1036)
+[2025.04.08-01.38.11:880][223]LogModuleManager: Shutting down and abandoning module AutomationWorker (1034)
+[2025.04.08-01.38.11:881][223]LogModuleManager: Shutting down and abandoning module CameraShakePreviewer (1032)
+[2025.04.08-01.38.11:883][223]LogModuleManager: Shutting down and abandoning module AndroidMediaFactory (1030)
+[2025.04.08-01.38.11:883][223]LogModuleManager: Shutting down and abandoning module AndroidMediaEditor (1028)
+[2025.04.08-01.38.11:883][223]LogModuleManager: Shutting down and abandoning module WmfMediaFactory (1026)
+[2025.04.08-01.38.11:883][223]LogModuleManager: Shutting down and abandoning module WmfMediaEditor (1024)
+[2025.04.08-01.38.11:883][223]LogModuleManager: Shutting down and abandoning module WebMMediaFactory (1022)
+[2025.04.08-01.38.11:884][223]LogModuleManager: Shutting down and abandoning module WebMMediaEditor (1020)
+[2025.04.08-01.38.11:884][223]LogModuleManager: Shutting down and abandoning module WebMMedia (1018)
+[2025.04.08-01.38.11:884][223]LogModuleManager: Shutting down and abandoning module MediaPlayerEditor (1016)
+[2025.04.08-01.38.11:885][223]LogModuleManager: Shutting down and abandoning module TemplateSequenceEditor (1014)
+[2025.04.08-01.38.11:888][223]LogModuleManager: Shutting down and abandoning module MediaCompositingEditor (1012)
+[2025.04.08-01.38.11:890][223]LogModuleManager: Shutting down and abandoning module SequenceRecorder (1011)
+[2025.04.08-01.38.11:891][223]LogModuleManager: Shutting down and abandoning module OpenExrWrapper (1008)
+[2025.04.08-01.38.11:891][223]LogModuleManager: Shutting down and abandoning module ImgMediaFactory (1006)
+[2025.04.08-01.38.11:891][223]LogModuleManager: Shutting down and abandoning module ImgMediaEditor (1004)
+[2025.04.08-01.38.11:891][223]LogModuleManager: Shutting down and abandoning module LevelSequenceEditor (1002)
+[2025.04.08-01.38.11:896][223]LogModuleManager: Shutting down and abandoning module AvfMediaFactory (1000)
+[2025.04.08-01.38.11:896][223]LogModuleManager: Shutting down and abandoning module AvfMediaEditor (998)
+[2025.04.08-01.38.11:896][223]LogModuleManager: Shutting down and abandoning module ControlRigEditor (996)
+[2025.04.08-01.38.11:900][223]LogModuleManager: Shutting down and abandoning module IKRigEditor (994)
+[2025.04.08-01.38.11:901][223]LogModuleManager: Shutting down and abandoning module ActorSequenceEditor (992)
+[2025.04.08-01.38.11:902][223]LogModuleManager: Shutting down and abandoning module PlanarCut (990)
+[2025.04.08-01.38.11:902][223]LogModuleManager: Shutting down and abandoning module FractureEngine (988)
+[2025.04.08-01.38.11:903][223]LogModuleManager: Shutting down and abandoning module CharacterAI (986)
+[2025.04.08-01.38.11:903][223]LogModuleManager: Shutting down and abandoning module WaveTableEditor (984)
+[2025.04.08-01.38.11:904][223]LogModuleManager: Shutting down and abandoning module RigVMEditor (982)
+[2025.04.08-01.38.11:904][223]LogModuleManager: Shutting down and abandoning module ResonanceAudioEditor (980)
+[2025.04.08-01.38.11:904][223]LogModuleManager: Shutting down and abandoning module AndroidFileServerEditor (978)
+[2025.04.08-01.38.11:904][223]LogModuleManager: Shutting down and abandoning module GooglePADEditor (976)
+[2025.04.08-01.38.11:904][223]LogModuleManager: Shutting down and abandoning module AudioCaptureEditor (974)
+[2025.04.08-01.38.11:904][223]LogModuleManager: Shutting down and abandoning module SmartSnapping (972)
+[2025.04.08-01.38.11:904][223]LogModuleManager: Shutting down and abandoning module TextureAlignMode (970)
+[2025.04.08-01.38.11:904][223]LogModuleManager: Shutting down and abandoning module BspMode (968)
+[2025.04.08-01.38.11:905][223]LogModuleManager: Shutting down and abandoning module GeometryMode (966)
+[2025.04.08-01.38.11:906][223]LogModuleManager: Shutting down and abandoning module EngineAssetDefinitions (964)
+[2025.04.08-01.38.11:906][223]LogModuleManager: Shutting down and abandoning module SessionServices (962)
+[2025.04.08-01.38.11:906][223]LogModuleManager: Shutting down and abandoning module MeshPaint (960)
+[2025.04.08-01.38.11:907][223]LogModuleManager: Shutting down and abandoning module VirtualTexturingEditor (958)
+[2025.04.08-01.38.11:908][223]LogModuleManager: Shutting down and abandoning module PlacementMode (957)
+[2025.04.08-01.38.11:909][223]LogModuleManager: Shutting down and abandoning module FoliageEdit (954)
+[2025.04.08-01.38.11:910][223]LogModuleManager: Shutting down and abandoning module LandscapeEditor (952)
+[2025.04.08-01.38.11:913][223]LogModuleManager: Shutting down and abandoning module SceneDepthPickerMode (950)
+[2025.04.08-01.38.11:913][223]LogModuleManager: Shutting down and abandoning module ActorPickerMode (948)
+[2025.04.08-01.38.11:913][223]LogModuleManager: Shutting down and abandoning module ViewportSnapping (946)
+[2025.04.08-01.38.11:913][223]LogModuleManager: Shutting down and abandoning module EditorWidgets (944)
+[2025.04.08-01.38.11:914][223]LogModuleManager: Shutting down and abandoning module ViewportInteraction (942)
+[2025.04.08-01.38.11:914][223]LogModuleManager: Shutting down and abandoning module ClothPainter (940)
+[2025.04.08-01.38.11:916][223]LogModuleManager: Shutting down and abandoning module SkeletalMeshEditor (939)
+[2025.04.08-01.38.11:917][223]LogModuleManager: Shutting down and abandoning module WidgetRegistration (936)
+[2025.04.08-01.38.11:917][223]LogModuleManager: Shutting down and abandoning module LogVisualizer (934)
+[2025.04.08-01.38.11:919][223]LogModuleManager: Shutting down and abandoning module IOSPlatformEditor (932)
+[2025.04.08-01.38.11:919][223]LogModuleManager: Shutting down and abandoning module AndroidPlatformEditor (930)
+[2025.04.08-01.38.11:919][223]LogModuleManager: Shutting down and abandoning module PIEPreviewDeviceProfileSelector (929)
+[2025.04.08-01.38.11:920][223]LogModuleManager: Shutting down and abandoning module AndroidDeviceDetection (927)
+[2025.04.08-01.38.12:745][223]LogModuleManager: Shutting down and abandoning module WindowsPlatformEditor (924)
+[2025.04.08-01.38.12:745][223]LogModuleManager: Shutting down and abandoning module MacPlatformEditor (922)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module IOSRuntimeSettings (920)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module AndroidRuntimeSettings (918)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module RenderResourceViewer (916)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module GameplayDebuggerEditor (914)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module AnimationSettings (912)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module VirtualizationEditor (910)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module CSVtoSVG (908)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module DerivedDataEditor (906)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module EditorConfig (904)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module EditorFramework (902)
+[2025.04.08-01.38.12:746][223]LogModuleManager: Shutting down and abandoning module StaticMeshEditor (900)
+[2025.04.08-01.38.12:747][223]LogModuleManager: Shutting down and abandoning module TraceInsights (898)
+[2025.04.08-01.38.12:752][223]MemoryProfiler: Shutdown
+[2025.04.08-01.38.12:753][223]NetworkingProfiler: Shutdown
+[2025.04.08-01.38.12:753][223]LoadingProfiler: Shutdown
+[2025.04.08-01.38.12:754][223]TimingProfiler: Shutdown
+[2025.04.08-01.38.12:757][223]LogModuleManager: Shutting down and abandoning module TraceServices (897)
+[2025.04.08-01.38.12:758][223]LogModuleManager: Shutting down and abandoning module TraceAnalysis (896)
+[2025.04.08-01.38.12:758][223]LogModuleManager: Shutting down and abandoning module EditorInteractiveToolsFramework (892)
+[2025.04.08-01.38.12:758][223]LogModuleManager: Shutting down and abandoning module InteractiveToolsFramework (891)
+[2025.04.08-01.38.12:758][223]LogModuleManager: Shutting down and abandoning module InputBindingEditor (888)
+[2025.04.08-01.38.12:758][223]LogModuleManager: Shutting down and abandoning module MergeActors (886)
+[2025.04.08-01.38.12:759][223]LogModuleManager: Shutting down and abandoning module LocalizationDashboard (884)
+[2025.04.08-01.38.12:760][223]LogModuleManager: Shutting down and abandoning module LocalizationService (883)
+[2025.04.08-01.38.12:760][223]LogModuleManager: Shutting down and abandoning module HardwareTargeting (880)
+[2025.04.08-01.38.12:760][223]LogModuleManager: Shutting down and abandoning module DeviceProfileEditor (878)
+[2025.04.08-01.38.12:760][223]LogModuleManager: Shutting down and abandoning module UndoHistory (876)
+[2025.04.08-01.38.12:761][223]LogModuleManager: Shutting down and abandoning module XmlParser (874)
+[2025.04.08-01.38.12:761][223]LogModuleManager: Shutting down and abandoning module Blutility (872)
+[2025.04.08-01.38.12:761][223]LogModuleManager: Shutting down and abandoning module ProjectSettingsViewer (870)
+[2025.04.08-01.38.12:761][223]LogModuleManager: Shutting down and abandoning module ProjectTargetPlatformEditor (869)
+[2025.04.08-01.38.12:762][223]LogModuleManager: Shutting down and abandoning module EditorSettingsViewer (866)
+[2025.04.08-01.38.12:762][223]LogModuleManager: Shutting down and abandoning module InternationalizationSettings (865)
+[2025.04.08-01.38.12:762][223]LogModuleManager: Shutting down and abandoning module SettingsEditor (862)
+[2025.04.08-01.38.12:763][223]LogModuleManager: Shutting down and abandoning module ProjectLauncher (860)
+[2025.04.08-01.38.12:763][223]LogModuleManager: Shutting down and abandoning module SessionFrontend (858)
+[2025.04.08-01.38.12:763][223]LogModuleManager: Shutting down and abandoning module ProfilerClient (856)
+[2025.04.08-01.38.12:764][223]LogModuleManager: Shutting down and abandoning module DeviceManager (854)
+[2025.04.08-01.38.12:764][223]LogModuleManager: Shutting down and abandoning module AutomationController (852)
+[2025.04.08-01.38.12:765][223]LogModuleManager: Shutting down and abandoning module AutomationWindow (850)
+[2025.04.08-01.38.12:767][223]LogModuleManager: Shutting down and abandoning module Layers (848)
+[2025.04.08-01.38.12:768][223]LogModuleManager: Shutting down and abandoning module ComponentVisualizers (846)
+[2025.04.08-01.38.12:768][223]LogModuleManager: Shutting down and abandoning module DetailCustomizations (844)
+[2025.04.08-01.38.12:769][223]LogModuleManager: Shutting down and abandoning module PackagesDialog (842)
+[2025.04.08-01.38.12:769][223]LogModuleManager: Shutting down and abandoning module AnimationBlueprintEditor (840)
+[2025.04.08-01.38.12:770][223]LogModuleManager: Shutting down and abandoning module Persona (838)
+[2025.04.08-01.38.12:771][223]LogModuleManager: Shutting down and abandoning module AdvancedPreviewScene (837)
+[2025.04.08-01.38.12:771][223]LogModuleManager: Shutting down and abandoning module Kismet (834)
+[2025.04.08-01.38.12:779][223]LogModuleManager: Shutting down and abandoning module KismetWidgets (833)
+[2025.04.08-01.38.12:779][223]LogModuleManager: Shutting down and abandoning module GraphEditor (830)
+[2025.04.08-01.38.12:780][223]LogModuleManager: Shutting down and abandoning module StructViewer (828)
+[2025.04.08-01.38.12:780][223]LogModuleManager: Shutting down and abandoning module ClassViewer (826)
+[2025.04.08-01.38.12:780][223]LogModuleManager: Shutting down and abandoning module UncontrolledChangelists (824)
+[2025.04.08-01.38.12:780][223]LogModuleManager: Shutting down and abandoning module SourceControlWindowExtender (822)
+[2025.04.08-01.38.12:780][223]LogModuleManager: Shutting down and abandoning module SourceControlWindows (820)
+[2025.04.08-01.38.12:781][223]LogModuleManager: Shutting down and abandoning module OutputLog (818)
+[2025.04.08-01.38.12:782][223]LogModuleManager: Shutting down and abandoning module Documentation (816)
+[2025.04.08-01.38.12:782][223]LogModuleManager: Shutting down and abandoning module SparseVolumeTexture (814)
+[2025.04.08-01.38.12:782][223]LogModuleManager: Shutting down and abandoning module MovieSceneTracks (812)
+[2025.04.08-01.38.12:782][223]LogModuleManager: Shutting down and abandoning module MovieScene (810)
+[2025.04.08-01.38.12:783][223]LogModuleManager: Shutting down and abandoning module StreamingPauseRendering (808)
+[2025.04.08-01.38.12:783][223]LogModuleManager: Shutting down and abandoning module BinkAudioDecoder (806)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module AudioMixerXAudio2 (804)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module AudioMixer (803)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module AudioMixerCore (802)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module LauncherPlatform (798)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module AnalyticsET (796)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module PortalServices (794)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module PortalRpc (792)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module MessagingRpc (790)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module AIModule (788)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module GameplayDebugger (787)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module AITestSuite (785)
+[2025.04.08-01.38.12:784][223]LogModuleManager: Shutting down and abandoning module NavigationSystem (783)
+[2025.04.08-01.38.12:785][223]LogModuleManager: Shutting down and abandoning module LevelInstanceEditor (780)
+[2025.04.08-01.38.12:785][223]LogModuleManager: Shutting down and abandoning module TypedElementRuntime (778)
+[2025.04.08-01.38.12:785][223]LogModuleManager: Shutting down and abandoning module TypedElementFramework (776)
+[2025.04.08-01.38.12:785][223]LogModuleManager: Shutting down and abandoning module ImageWriteQueue (774)
+[2025.04.08-01.38.12:785][223]LogModuleManager: Shutting down and abandoning module ProfilerService (772)
+[2025.04.08-01.38.12:855][223]LogModuleManager: Shutting down and abandoning module ProfileVisualizer (770)
+[2025.04.08-01.38.12:856][223]LogModuleManager: Shutting down and abandoning module CacheTrackRecorder (768)
+[2025.04.08-01.38.12:857][223]LogModuleManager: Shutting down and abandoning module TakeRecorderSources (766)
+[2025.04.08-01.38.12:858][223]LogModuleManager: Shutting down and abandoning module TakeTrackRecorders (764)
+[2025.04.08-01.38.12:858][223]LogModuleManager: Shutting down and abandoning module TakesCore (762)
+[2025.04.08-01.38.12:859][223]LogModuleManager: Shutting down and abandoning module AudioSynesthesiaEditor (760)
+[2025.04.08-01.38.12:859][223]LogModuleManager: Shutting down and abandoning module Fab (758)
+[2025.04.08-01.38.12:859][223]LogModuleManager: Shutting down and abandoning module MegascansPlugin (756)
+[2025.04.08-01.38.12:860][223]LogModuleManager: Shutting down and abandoning module Bridge (754)
+[2025.04.08-01.38.12:860][223]LogModuleManager: Shutting down and abandoning module LightMixer (752)
+[2025.04.08-01.38.12:862][223]LogModuleManager: Shutting down and abandoning module ObjectMixerEditor (750)
+[2025.04.08-01.38.12:862][223]LogModuleManager: Shutting down and abandoning module PortableObjectFileDataSource (748)
+[2025.04.08-01.38.12:862][223]LogModuleManager: Shutting down and abandoning module ContentBrowserFileDataSource (746)
+[2025.04.08-01.38.12:862][223]LogModuleManager: Shutting down and abandoning module ContentBrowserClassDataSource (744)
+[2025.04.08-01.38.12:862][223]LogModuleManager: Shutting down and abandoning module ContentBrowserAssetDataSource (742)
+[2025.04.08-01.38.12:862][223]LogModuleManager: Shutting down and abandoning module CollectionManager (741)
+[2025.04.08-01.38.12:863][223]LogModuleManager: Shutting down and abandoning module AnimationModifierLibrary (738)
+[2025.04.08-01.38.12:863][223]LogModuleManager: Shutting down and abandoning module TakeSequencer (736)
+[2025.04.08-01.38.12:863][223]LogModuleManager: Shutting down and abandoning module TakeMovieScene (734)
+[2025.04.08-01.38.12:863][223]LogModuleManager: Shutting down and abandoning module VariantManager (732)
+[2025.04.08-01.38.12:867][223]LogModuleManager: Shutting down and abandoning module VariantManagerContentEditor (731)
+[2025.04.08-01.38.12:867][223]LogModuleManager: Shutting down and abandoning module AlembicImporter (728)
+[2025.04.08-01.38.12:867][223]LogModuleManager: Shutting down and abandoning module AlembicLibrary (727)
+[2025.04.08-01.38.12:867][223]LogModuleManager: Shutting down and abandoning module DatasmithContentEditor (724)
+[2025.04.08-01.38.12:868][223]LogModuleManager: Shutting down and abandoning module OodleNetworkHandlerComponent (722)
+[2025.04.08-01.38.12:868][223]LogModuleManager: Shutting down and abandoning module InterchangeEditorUtilities (720)
+[2025.04.08-01.38.12:868][223]LogModuleManager: Shutting down and abandoning module InterchangeEditorPipelines (718)
+[2025.04.08-01.38.12:868][223]LogModuleManager: Shutting down and abandoning module InterchangeEditor (716)
+[2025.04.08-01.38.12:868][223]LogModuleManager: Shutting down and abandoning module MediaPlateEditor (714)
+[2025.04.08-01.38.12:869][223]LogModuleManager: Shutting down and abandoning module MediaPlate (712)
+[2025.04.08-01.38.12:869][223]LogModuleManager: Shutting down and abandoning module TemplateSequence (710)
+[2025.04.08-01.38.12:870][223]LogModuleManager: Shutting down and abandoning module MediaCompositing (708)
+[2025.04.08-01.38.12:870][223]LogModuleManager: Shutting down and abandoning module InterchangeFbxParser (706)
+[2025.04.08-01.38.12:870][223]LogModuleManager: Shutting down and abandoning module InterchangeCommonParser (704)
+[2025.04.08-01.38.12:870][223]LogModuleManager: Shutting down and abandoning module InterchangeDispatcher (702)
+[2025.04.08-01.38.12:870][223]LogModuleManager: Shutting down and abandoning module InterchangeExport (700)
+[2025.04.08-01.38.12:870][223]LogModuleManager: Shutting down and abandoning module InterchangeMessages (698)
+[2025.04.08-01.38.12:870][223]LogModuleManager: Shutting down and abandoning module GLTFCore (696)
+[2025.04.08-01.38.12:870][223]LogModuleManager: Shutting down and abandoning module ImgMedia (694)
+[2025.04.08-01.38.12:870][223]LogModuleManager: Shutting down and abandoning module ControlRigSpline (692)
+[2025.04.08-01.38.12:871][223]LogModuleManager: Shutting down and abandoning module UObjectPlugin (690)
+[2025.04.08-01.38.12:871][223]LogModuleManager: Shutting down and abandoning module BlendSpaceMotionAnalysis (688)
+[2025.04.08-01.38.12:871][223]LogModuleManager: Shutting down and abandoning module ACLPluginEditor (686)
+[2025.04.08-01.38.12:871][223]LogModuleManager: Shutting down and abandoning module SequencerScriptingEditor (684)
+[2025.04.08-01.38.12:871][223]LogModuleManager: Shutting down and abandoning module SequencerScripting (682)
+[2025.04.08-01.38.12:871][223]LogModuleManager: Shutting down and abandoning module VisualStudioSourceCodeAccess (680)
+[2025.04.08-01.38.12:871][223]LogModuleManager: Shutting down and abandoning module VisualStudioCodeSourceCodeAccess (678)
+[2025.04.08-01.38.12:871][223]LogModuleManager: Shutting down and abandoning module SubversionSourceControl (676)
+[2025.04.08-01.38.12:872][223]LogModuleManager: Shutting down and abandoning module RiderSourceCodeAccess (674)
+[2025.04.08-01.38.12:872][223]LogModuleManager: Shutting down and abandoning module PluginUtils (672)
+[2025.04.08-01.38.12:872][223]LogModuleManager: Shutting down and abandoning module N10XSourceCodeAccess (670)
+[2025.04.08-01.38.12:873][223]LogModuleManager: Shutting down and abandoning module GitSourceControl (668)
+[2025.04.08-01.38.12:874][223]LogModuleManager: Shutting down and abandoning module DumpGPUServices (666)
+[2025.04.08-01.38.12:874][223]LogModuleManager: Shutting down and abandoning module AnimationSharingEd (664)
+[2025.04.08-01.38.12:874][223]LogModuleManager: Shutting down and abandoning module CLionSourceCodeAccess (662)
+[2025.04.08-01.38.12:874][223]LogModuleManager: Shutting down and abandoning module OpenImageDenoise (658)
+[2025.04.08-01.38.12:874][223]LogOpenImageDenoise: OIDN shutting down
+[2025.04.08-01.38.12:874][223]LogModuleManager: Shutting down and abandoning module SkeletalMeshModifiers (656)
+[2025.04.08-01.38.12:874][223]LogModuleManager: Shutting down and abandoning module ModelingEditorUI (654)
+[2025.04.08-01.38.12:875][223]LogModuleManager: Shutting down and abandoning module GeometryProcessingAdapters (652)
+[2025.04.08-01.38.12:876][223]LogModuleManager: Shutting down and abandoning module MeshModelingToolsEditorOnlyExp (650)
+[2025.04.08-01.38.12:876][223]LogModuleManager: Shutting down and abandoning module MeshModelingToolsExp (648)
+[2025.04.08-01.38.12:877][223]LogModuleManager: Shutting down and abandoning module ToolPresetEditor (646)
+[2025.04.08-01.38.12:877][223]LogModuleManager: Shutting down and abandoning module ToolPresetAsset (644)
+[2025.04.08-01.38.12:877][223]LogModuleManager: Shutting down and abandoning module LocalizableMessageBlueprint (642)
+[2025.04.08-01.38.12:877][223]LogModuleManager: Shutting down and abandoning module LocalizableMessage (640)
+[2025.04.08-01.38.12:878][223]LogModuleManager: Shutting down and abandoning module StructUtilsTestSuite (638)
+[2025.04.08-01.38.12:878][223]LogModuleManager: Shutting down and abandoning module StructUtilsNodes (636)
+[2025.04.08-01.38.12:878][223]LogModuleManager: Shutting down and abandoning module StructUtilsEditor (634)
+[2025.04.08-01.38.12:878][223]LogModuleManager: Shutting down and abandoning module StructUtilsEngine (632)
+[2025.04.08-01.38.12:878][223]LogModuleManager: Shutting down and abandoning module FractureEditor (630)
+[2025.04.08-01.38.12:879][223]LogModuleManager: Shutting down and abandoning module MeshLODToolset (628)
+[2025.04.08-01.38.12:880][223]LogModuleManager: Shutting down and abandoning module BackChannel (626)
+[2025.04.08-01.38.12:880][223]LogModuleManager: Shutting down and abandoning module GeometryFlowMeshProcessingEditor (624)
+[2025.04.08-01.38.12:880][223]LogModuleManager: Shutting down and abandoning module GeometryFlowMeshProcessing (622)
+[2025.04.08-01.38.12:880][223]LogModuleManager: Shutting down and abandoning module GeometryFlowCore (620)
+[2025.04.08-01.38.12:880][223]LogModuleManager: Shutting down and abandoning module GeometryCollectionNodes (618)
+[2025.04.08-01.38.12:881][223]LogModuleManager: Shutting down and abandoning module GeometryCollectionTracks (616)
+[2025.04.08-01.38.12:881][223]LogModuleManager: Shutting down and abandoning module GeometryCollectionEngine (615)
+[2025.04.08-01.38.12:881][223]LogModuleManager: Shutting down and abandoning module GeometryCollectionSequencer (613)
+[2025.04.08-01.38.12:881][223]LogModuleManager: Shutting down and abandoning module GeometryCollectionEditor (610)
+[2025.04.08-01.38.12:882][223]LogModuleManager: Shutting down and abandoning module DataflowNodes (608)
+[2025.04.08-01.38.12:882][223]LogModuleManager: Shutting down and abandoning module DataflowEnginePlugin (606)
+[2025.04.08-01.38.12:882][223]LogModuleManager: Shutting down and abandoning module DataflowEditor (604)
+[2025.04.08-01.38.12:882][223]LogModuleManager: Shutting down and abandoning module ChaosClothEditor (602)
+[2025.04.08-01.38.12:883][223]LogModuleManager: Shutting down and abandoning module ChaosNiagara (600)
+[2025.04.08-01.38.12:883][223]LogModuleManager: Shutting down and abandoning module ChaosUserDataPT (598)
+[2025.04.08-01.38.12:883][223]LogModuleManager: Shutting down and abandoning module ChaosSolverEditor (596)
+[2025.04.08-01.38.12:883][223]LogModuleManager: Shutting down and abandoning module AutomationUtilsEditor (594)
+[2025.04.08-01.38.12:883][223]LogModuleManager: Shutting down and abandoning module AutomationUtils (592)
+[2025.04.08-01.38.12:883][223]LogModuleManager: Shutting down and abandoning module InterchangeTestEditor (590)
+[2025.04.08-01.38.12:883][223]LogModuleManager: Shutting down and abandoning module InterchangeTests (588)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module ArchVisCharacter (586)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module ProceduralMeshComponentEditor (584)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module SynthesisEditor (582)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module ResonanceAudio (580)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module MobilePatchingUtils (578)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module InputDebuggingEditor (576)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module InputDebugging (574)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module ModelingOperatorsEditorOnly (572)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module ModelingOperators (570)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module ModelingComponentsEditorOnly (568)
+[2025.04.08-01.38.12:884][223]LogModuleManager: Shutting down and abandoning module ModelingComponents (566)
+[2025.04.08-01.38.12:885][223]LogModuleManager: Shutting down and abandoning module GeometryFramework (565)
+[2025.04.08-01.38.12:885][223]LogModuleManager: Shutting down and abandoning module MeshModelingToolsEditorOnly (562)
+[2025.04.08-01.38.12:885][223]LogModuleManager: Shutting down and abandoning module MeshModelingTools (560)
+[2025.04.08-01.38.12:886][223]LogModuleManager: Shutting down and abandoning module UVEditorToolsEditorOnly (558)
+[2025.04.08-01.38.12:886][223]LogModuleManager: Shutting down and abandoning module UVEditorTools (556)
+[2025.04.08-01.38.12:886][223]LogModuleManager: Shutting down and abandoning module UVEditor (554)
+[2025.04.08-01.38.12:887][223]LogModuleManager: Shutting down and abandoning module GooglePAD (552)
+[2025.04.08-01.38.12:887][223]LogModuleManager: Shutting down and abandoning module DynamicMesh (550)
+[2025.04.08-01.38.12:887][223]LogModuleManager: Shutting down and abandoning module GeometryAlgorithms (548)
+[2025.04.08-01.38.12:888][223]LogModuleManager: Shutting down and abandoning module GeometryCacheTracks (546)
+[2025.04.08-01.38.12:888][223]LogModuleManager: Shutting down and abandoning module GeometryCache (544)
+[2025.04.08-01.38.12:888][223]LogModuleManager: Shutting down and abandoning module GeometryCacheStreamer (542)
+[2025.04.08-01.38.12:888][223]LogModuleManager: Shutting down and abandoning module GeometryCacheSequencer (540)
+[2025.04.08-01.38.12:888][223]LogModuleManager: Shutting down and abandoning module GeometryCacheEd (538)
+[2025.04.08-01.38.12:888][223]LogModuleManager: Shutting down and abandoning module CurveEditorTools (536)
+[2025.04.08-01.38.12:889][223]LogModuleManager: Shutting down and abandoning module AudioCapture (534)
+[2025.04.08-01.38.12:889][223]LogModuleManager: Shutting down and abandoning module AudioCaptureWasapi (533)
+[2025.04.08-01.38.12:889][223]LogModuleManager: Shutting down and abandoning module EditorDebugTools (530)
+[2025.04.08-01.38.12:889][223]LogModuleManager: Shutting down and abandoning module AssetTags (528)
+[2025.04.08-01.38.12:889][223]LogModuleManager: Shutting down and abandoning module AppleImageUtilsBlueprintSupport (526)
+[2025.04.08-01.38.12:889][223]LogModuleManager: Shutting down and abandoning module AppleImageUtils (524)
+[2025.04.08-01.38.12:890][223]LogModuleManager: Shutting down and abandoning module AndroidPermission (522)
+[2025.04.08-01.38.12:890][223]LogModuleManager: Shutting down and abandoning module PaperTiledImporter (520)
+[2025.04.08-01.38.12:890][223]LogModuleManager: Shutting down and abandoning module PaperSpriteSheetImporter (518)
+[2025.04.08-01.38.12:890][223]LogModuleManager: Shutting down and abandoning module Paper2DEditor (516)
+[2025.04.08-01.38.12:891][223]LogModuleManager: Shutting down and abandoning module ActorLayerUtilitiesEditor (514)
+[2025.04.08-01.38.12:892][223]LogModuleManager: Shutting down and abandoning module ActorLayerUtilities (512)
+[2025.04.08-01.38.12:892][223]LogModuleManager: Shutting down and abandoning module NiagaraEditorWidgets (510)
+[2025.04.08-01.38.12:895][223]LogModuleManager: Shutting down and abandoning module WorldPartitionHLODUtilities (508)
+[2025.04.08-01.38.12:895][223]LogModuleManager: Shutting down and abandoning module SpeedTreeImporter (506)
+[2025.04.08-01.38.12:895][223]LogModuleManager: Shutting down and abandoning module SequencerAnimTools (504)
+[2025.04.08-01.38.12:895][223]LogModuleManager: Shutting down and abandoning module PluginBrowser (502)
+[2025.04.08-01.38.12:898][223]LogModuleManager: Shutting down and abandoning module ModelingToolsEditorMode (500)
+[2025.04.08-01.38.12:904][223]LogModuleManager: Shutting down and abandoning module MobileLauncherProfileWizard (498)
+[2025.04.08-01.38.12:905][223]LogModuleManager: Shutting down and abandoning module MaterialAnalyzer (496)
+[2025.04.08-01.38.12:905][223]LogModuleManager: Shutting down and abandoning module EditorScriptingUtilities (494)
+[2025.04.08-01.38.12:905][223]LogModuleManager: Shutting down and abandoning module CryptoKeysOpenSSL (492)
+[2025.04.08-01.38.12:905][223]LogModuleManager: Shutting down and abandoning module CryptoKeys (490)
+[2025.04.08-01.38.12:905][223]LogModuleManager: Shutting down and abandoning module ChangelistReview (488)
+[2025.04.08-01.38.12:906][223]LogModuleManager: Shutting down and abandoning module BlueprintHeaderView (486)
+[2025.04.08-01.38.12:908][223]LogModuleManager: Shutting down and abandoning module EditorTraceUtilities (484)
+[2025.04.08-01.38.12:908][223]LogModuleManager: Shutting down and abandoning module TraceUtilities (482)
+[2025.04.08-01.38.12:908][223]LogModuleManager: Shutting down and abandoning module MeshPaintingToolset (480)
+[2025.04.08-01.38.12:908][223]LogModuleManager: Shutting down and abandoning module MeshPaintEditorMode (478)
+[2025.04.08-01.38.12:908][223]LogModuleManager: Shutting down and abandoning module InputEditor (476)
+[2025.04.08-01.38.12:909][223]LogModuleManager: Shutting down and abandoning module GP2_Bremer_Labs (474)
+[2025.04.08-01.38.12:909][223]LogModuleManager: Shutting down and abandoning module EnvironmentQueryEditor (472)
+[2025.04.08-01.38.12:910][223]LogModuleManager: Shutting down and abandoning module GameplayCameras (470)
+[2025.04.08-01.38.12:911][223]LogModuleManager: Shutting down and abandoning module UdpMessaging (468)
+[2025.04.08-01.38.13:013][223]LogModuleManager: Shutting down and abandoning module TcpMessaging (466)
+[2025.04.08-01.38.13:114][223]LogModuleManager: Shutting down and abandoning module AnimationData (464)
+[2025.04.08-01.38.13:114][223]LogModuleManager: Shutting down and abandoning module InterchangePipelines (462)
+[2025.04.08-01.38.13:114][223]LogModuleManager: Shutting down and abandoning module InterchangeImport (460)
+[2025.04.08-01.38.13:114][223]LogModuleManager: Shutting down and abandoning module InterchangeFactoryNodes (458)
+[2025.04.08-01.38.13:114][223]LogModuleManager: Shutting down and abandoning module InterchangeNodes (456)
+[2025.04.08-01.38.13:115][223]LogModuleManager: Shutting down and abandoning module ImgMediaEngine (454)
+[2025.04.08-01.38.13:115][223]LogModuleManager: Shutting down and abandoning module ControlRigDeveloper (452)
+[2025.04.08-01.38.13:115][223]LogModuleManager: Shutting down and abandoning module ControlRig (450)
+[2025.04.08-01.38.13:115][223]LogModuleManager: Shutting down and abandoning module Constraints (449)
+[2025.04.08-01.38.13:115][223]LogModuleManager: Shutting down and abandoning module IKRigDeveloper (446)
+[2025.04.08-01.38.13:115][223]LogModuleManager: Shutting down and abandoning module IKRig (444)
+[2025.04.08-01.38.13:115][223]LogModuleManager: Shutting down and abandoning module PropertyAccessNode (442)
+[2025.04.08-01.38.13:115][223]LogModuleManager: Shutting down and abandoning module ActorSequence (440)
+[2025.04.08-01.38.13:115][223]LogModuleManager: Shutting down and abandoning module TraceDataFiltering (438)
+[2025.04.08-01.38.13:117][223]LogModuleManager: Shutting down and abandoning module AnimationSharing (436)
+[2025.04.08-01.38.13:117][223]LogModuleManager: Shutting down and abandoning module StructUtils (434)
+[2025.04.08-01.38.13:117][223]LogModuleManager: Shutting down and abandoning module PythonScriptPlugin (432)
+[2025.04.08-01.38.13:117][223]LogModuleManager: Shutting down and abandoning module MetasoundEditor (430)
+[2025.04.08-01.38.13:118][223]LogModuleManager: Shutting down and abandoning module AudioWidgets (429)
+[2025.04.08-01.38.13:119][223]LogModuleManager: Shutting down and abandoning module AdvancedWidgets (428)
+[2025.04.08-01.38.13:120][223]LogModuleManager: Shutting down and abandoning module MetasoundEngineTest (424)
+[2025.04.08-01.38.13:121][223]LogModuleManager: Shutting down and abandoning module MetasoundEngine (422)
+[2025.04.08-01.38.13:121][223]LogModuleManager: Shutting down and abandoning module WaveTable (421)
+[2025.04.08-01.38.13:121][223]LogModuleManager: Shutting down and abandoning module AudioCodecEngine (419)
+[2025.04.08-01.38.13:121][223]LogModuleManager: Shutting down and abandoning module MetasoundStandardNodes (416)
+[2025.04.08-01.38.13:123][223]LogModuleManager: Shutting down and abandoning module MetasoundFrontend (414)
+[2025.04.08-01.38.13:127][223]LogModuleManager: Shutting down and abandoning module MetasoundGenerator (412)
+[2025.04.08-01.38.13:127][223]LogModuleManager: Shutting down and abandoning module MetasoundGraphCore (410)
+[2025.04.08-01.38.13:127][223]LogModuleManager: Shutting down and abandoning module PBIK (408)
+[2025.04.08-01.38.13:127][223]LogModuleManager: Shutting down and abandoning module FullBodyIK (406)
+[2025.04.08-01.38.13:127][223]LogModuleManager: Shutting down and abandoning module ChaosCachingEditor (404)
+[2025.04.08-01.38.13:128][223]LogModuleManager: Shutting down and abandoning module TakeRecorder (403)
+[2025.04.08-01.38.13:129][223]LogModuleManager: Shutting down and abandoning module ChaosCaching (400)
+[2025.04.08-01.38.13:129][223]LogModuleManager: Shutting down and abandoning module ProceduralMeshComponent (398)
+[2025.04.08-01.38.13:129][223]LogModuleManager: Shutting down and abandoning module SignificanceManager (396)
+[2025.04.08-01.38.13:129][223]LogModuleManager: Shutting down and abandoning module Synthesis (394)
+[2025.04.08-01.38.13:130][223]LogModuleManager: Shutting down and abandoning module RigVMDeveloper (392)
+[2025.04.08-01.38.13:130][223]LogModuleManager: Shutting down and abandoning module RigVM (390)
+[2025.04.08-01.38.13:131][223]LogModuleManager: Shutting down and abandoning module SoundFields (388)
+[2025.04.08-01.38.13:131][223]LogModuleManager: Shutting down and abandoning module PropertyAccessEditor (386)
+[2025.04.08-01.38.13:131][223]LogModuleManager: Shutting down and abandoning module LocationServicesBPLibrary (384)
+[2025.04.08-01.38.13:131][223]LogModuleManager: Shutting down and abandoning module MsQuicRuntime (382)
+[2025.04.08-01.38.13:131][223]LogModuleManager: Shutting down and abandoning module AssetManagerEditor (380)
+[2025.04.08-01.38.13:132][223]LogModuleManager: Shutting down and abandoning module LevelEditor (379)
+[2025.04.08-01.38.13:140][223]LogModuleManager: Shutting down and abandoning module PixelInspectorModule (378)
+[2025.04.08-01.38.13:141][223]LogModuleManager: Shutting down and abandoning module CommonMenuExtensions (376)
+[2025.04.08-01.38.13:142][223]LogModuleManager: Shutting down and abandoning module MainFrame (374)
+[2025.04.08-01.38.13:142][223]LogModuleManager: Shutting down and abandoning module HotReload (373)
+[2025.04.08-01.38.13:143][223]LogModuleManager: Shutting down and abandoning module TreeMap (369)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module CustomMeshComponent (366)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module FacialAnimationEditor (364)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module FacialAnimation (362)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module CableComponent (360)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module AudioSynesthesia (358)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module AudioAnalyzer (357)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module AudioSynesthesiaCore (354)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module Paper2D (352)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module NiagaraAnimNotifies (350)
+[2025.04.08-01.38.13:144][223]LogModuleManager: Shutting down and abandoning module Niagara (348)
+[2025.04.08-01.38.13:147][223]LogModuleManager: Shutting down and abandoning module SignalProcessing (347)
+[2025.04.08-01.38.13:147][223]LogModuleManager: Shutting down and abandoning module NiagaraEditor (345)
+[2025.04.08-01.38.13:149][223]LogModuleManager: Shutting down and abandoning module LevelSequence (344)
+[2025.04.08-01.38.13:149][223]LogModuleManager: Shutting down and abandoning module ContentBrowser (342)
+[2025.04.08-01.38.13:149][223]LogModuleManager: Shutting down and abandoning module ContentBrowserData (341)
+[2025.04.08-01.38.13:149][223]LogModuleManager: Shutting down and abandoning module NiagaraCore (336)
+[2025.04.08-01.38.13:149][223]LogModuleManager: Shutting down and abandoning module GameplayTagsEditor (334)
+[2025.04.08-01.38.13:150][223]LogModuleManager: Shutting down and abandoning module DataValidation (332)
+[2025.04.08-01.38.13:150][223]LogModuleManager: Shutting down and abandoning module ToolMenus (331)
+[2025.04.08-01.38.13:150][223]LogModuleManager: Shutting down and abandoning module InputBlueprintNodes (328)
+[2025.04.08-01.38.13:150][223]LogModuleManager: Shutting down and abandoning module BlueprintGraph (327)
+[2025.04.08-01.38.13:150][223]LogModuleManager: Shutting down and abandoning module EnhancedInput (324)
+[2025.04.08-01.38.13:150][223]LogModuleManager: Shutting down and abandoning module WindowsMoviePlayer (322)
+[2025.04.08-01.38.13:290][223]LogModuleManager: Shutting down and abandoning module WebMMoviePlayer (320)
+[2025.04.08-01.38.13:291][223]LogModuleManager: Shutting down and abandoning module AndroidFileServer (318)
+[2025.04.08-01.38.13:291][223]LogModuleManager: Shutting down and abandoning module NetworkReplayStreaming (316)
+[2025.04.08-01.38.13:291][223]LogModuleManager: Shutting down and abandoning module PacketHandler (314)
+[2025.04.08-01.38.13:291][223]LogModuleManager: Shutting down and abandoning module WorldPartitionEditor (312)
+[2025.04.08-01.38.13:292][223]LogModuleManager: Shutting down and abandoning module AnimGraph (310)
+[2025.04.08-01.38.13:292][223]LogModuleManager: Shutting down and abandoning module TimeManagement (308)
+[2025.04.08-01.38.13:292][223]LogModuleManager: Shutting down and abandoning module AnimationDataController (306)
+[2025.04.08-01.38.13:292][223]LogModuleManager: Shutting down and abandoning module ClothingSystemEditor (304)
+[2025.04.08-01.38.13:292][223]LogModuleManager: Shutting down and abandoning module ClothingSystemRuntimeNv (302)
+[2025.04.08-01.38.13:292][223]LogModuleManager: Shutting down and abandoning module MediaAssets (300)
+[2025.04.08-01.38.13:292][223]LogModuleManager: Shutting down and abandoning module Overlay (298)
+[2025.04.08-01.38.13:292][223]LogModuleManager: Shutting down and abandoning module OverlayEditor (297)
+[2025.04.08-01.38.13:292][223]LogModuleManager: Shutting down and abandoning module VREditor (294)
+[2025.04.08-01.38.13:294][223]LogModuleManager: Shutting down and abandoning module StringTableEditor (292)
+[2025.04.08-01.38.13:295][223]LogModuleManager: Shutting down and abandoning module GameplayTasksEditor (290)
+[2025.04.08-01.38.13:295][223]LogModuleManager: Shutting down and abandoning module BehaviorTreeEditor (288)
+[2025.04.08-01.38.13:297][223]LogModuleManager: Shutting down and abandoning module FunctionalTesting (286)
+[2025.04.08-01.38.13:297][223]LogModuleManager: Shutting down and abandoning module CollisionAnalyzer (284)
+[2025.04.08-01.38.13:299][223]LogModuleManager: Shutting down and abandoning module WorkspaceMenuStructure (283)
+[2025.04.08-01.38.13:301][223]LogModuleManager: Shutting down and abandoning module ScriptableEditorWidgets (280)
+[2025.04.08-01.38.13:301][223]LogModuleManager: Shutting down and abandoning module UMG (278)
+[2025.04.08-01.38.13:301][223]LogModuleManager: Shutting down and abandoning module UMGEditor (277)
+[2025.04.08-01.38.13:303][223]LogModuleManager: Shutting down and abandoning module EditorStyle (272)
+[2025.04.08-01.38.13:304][223]LogModuleManager: Shutting down and abandoning module SlateReflector (270)
+[2025.04.08-01.38.13:308][223]LogModuleManager: Shutting down and abandoning module Slate (268)
+[2025.04.08-01.38.13:308][223]LogModuleManager: Shutting down and abandoning module SlateCore (266)
+[2025.04.08-01.38.13:310][223]LogModuleManager: Shutting down and abandoning module SubobjectDataInterface (264)
+[2025.04.08-01.38.13:310][223]LogModuleManager: Shutting down and abandoning module LandscapeEditorUtilities (262)
+[2025.04.08-01.38.13:310][223]LogModuleManager: Shutting down and abandoning module UnrealEd (260)
+[2025.04.08-01.38.13:310][223]LogModuleManager: Shutting down and abandoning module MRMesh (258)
+[2025.04.08-01.38.13:310][223]LogModuleManager: Shutting down and abandoning module Messaging (256)
+[2025.04.08-01.38.13:311][223]LogModuleManager: Shutting down and abandoning module SourceCodeAccess (254)
+[2025.04.08-01.38.13:311][223]LogModuleManager: Shutting down and abandoning module HeadMountedDisplay (252)
+[2025.04.08-01.38.13:311][223]LogModuleManager: Shutting down and abandoning module LiveCoding (250)
+[2025.04.08-01.38.13:328][223]LogModuleManager: Shutting down and abandoning module Networking (248)
+[2025.04.08-01.38.13:328][223]LogModuleManager: Shutting down and abandoning module Core (246)
+[2025.04.08-01.38.13:328][223]LogModuleManager: Shutting down and abandoning module AssetDefinition (244)
+[2025.04.08-01.38.13:328][223]LogModuleManager: Shutting down and abandoning module MovieSceneTools (242)
+[2025.04.08-01.38.13:331][223]LogModuleManager: Shutting down and abandoning module CurveEditor (241)
+[2025.04.08-01.38.13:332][223]LogModuleManager: Shutting down and abandoning module Sequencer (239)
+[2025.04.08-01.38.13:334][223]LogModuleManager: Shutting down and abandoning module KismetCompiler (236)
+[2025.04.08-01.38.13:334][223]LogModuleManager: Shutting down and abandoning module MeshBuilder (234)
+[2025.04.08-01.38.13:335][223]LogModuleManager: Shutting down and abandoning module NaniteBuilder (232)
+[2025.04.08-01.38.13:335][223]LogModuleManager: Shutting down and abandoning module MeshUtilities (230)
+[2025.04.08-01.38.13:336][223]LogModuleManager: Shutting down and abandoning module MeshMergeUtilities (229)
+[2025.04.08-01.38.13:336][223]LogModuleManager: Shutting down and abandoning module StaticMeshDescription (228)
+[2025.04.08-01.38.13:336][223]LogModuleManager: Shutting down and abandoning module GeometryProcessingInterfaces (227)
+[2025.04.08-01.38.13:336][223]LogModuleManager: Shutting down and abandoning module MeshReductionInterface (224)
+[2025.04.08-01.38.13:336][223]LogModuleManager: Shutting down and abandoning module MeshBoneReduction (223)
+[2025.04.08-01.38.13:337][223]LogModuleManager: Shutting down and abandoning module SkeletalMeshReduction (221)
+[2025.04.08-01.38.13:337][223]LogModuleManager: Shutting down and abandoning module ProxyLODMeshReduction (219)
+[2025.04.08-01.38.13:341][223]LogModuleManager: Shutting down and abandoning module QuadricMeshReduction (217)
+[2025.04.08-01.38.13:341][223]LogModuleManager: Shutting down and abandoning module MaterialBaking (213)
+[2025.04.08-01.38.13:342][223]LogModuleManager: Shutting down and abandoning module TargetDeviceServices (210)
+[2025.04.08-01.38.13:354][223]LogModuleManager: Shutting down and abandoning module TelemetryUtils (207)
+[2025.04.08-01.38.13:354][223]LogModuleManager: Shutting down and abandoning module NullInstallBundleManager (204)
+[2025.04.08-01.38.13:354][223]LogModuleManager: Shutting down and abandoning module ShaderPreprocessor (202)
+[2025.04.08-01.38.13:354][223]LogModuleManager: Shutting down and abandoning module DerivedDataCache (200)
+[2025.04.08-01.38.13:369][223]LogModuleManager: Shutting down and abandoning module TargetPlatform (198)
+[2025.04.08-01.38.13:369][223]LogModuleManager: Shutting down and abandoning module MetalShaderFormat (197)
+[2025.04.08-01.38.13:370][223]LogModuleManager: Shutting down and abandoning module VulkanShaderFormat (195)
+[2025.04.08-01.38.13:373][223]LogModuleManager: Shutting down and abandoning module ShaderFormatOpenGL (193)
+[2025.04.08-01.38.13:373][223]LogModuleManager: Shutting down and abandoning module ShaderFormatD3D (191)
+[2025.04.08-01.38.13:373][223]LogModuleManager: Shutting down and abandoning module ShaderFormatVectorVM (189)
+[2025.04.08-01.38.13:373][223]LogModuleManager: Shutting down and abandoning module AudioFormatBINK (187)
+[2025.04.08-01.38.13:373][223]LogModuleManager: Shutting down and abandoning module AudioFormatADPCM (185)
+[2025.04.08-01.38.13:374][223]LogModuleManager: Shutting down and abandoning module AudioFormatOGG (183)
+[2025.04.08-01.38.13:374][223]LogModuleManager: Shutting down and abandoning module AudioFormatOPUS (181)
+[2025.04.08-01.38.13:374][223]LogModuleManager: Shutting down and abandoning module WindowsTargetPlatform (179)
+[2025.04.08-01.38.13:374][223]LogModuleManager: Shutting down and abandoning module TVOSTargetPlatform (177)
+[2025.04.08-01.38.13:375][223]LogModuleManager: Shutting down and abandoning module MacTargetPlatform (175)
+[2025.04.08-01.38.13:375][223]LogModuleManager: Shutting down and abandoning module LinuxArm64TargetPlatform (173)
+[2025.04.08-01.38.13:376][223]LogModuleManager: Shutting down and abandoning module LinuxTargetPlatform (171)
+[2025.04.08-01.38.13:376][223]LogModuleManager: Shutting down and abandoning module IOSTargetPlatform (169)
+[2025.04.08-01.38.13:376][223]LogModuleManager: Shutting down and abandoning module AndroidTargetPlatform (167)
+[2025.04.08-01.38.13:376][223]LogModuleManager: Shutting down and abandoning module TextureFormat (165)
+[2025.04.08-01.38.13:376][223]LogModuleManager: Shutting down and abandoning module ImageWrapper (164)
+[2025.04.08-01.38.13:376][223]LogModuleManager: Shutting down and abandoning module TextureFormatOodle (162)
+[2025.04.08-01.38.13:381][223]LogModuleManager: Shutting down and abandoning module TextureFormatUncompressed (160)
+[2025.04.08-01.38.13:382][223]LogModuleManager: Shutting down and abandoning module TextureFormatIntelISPCTexComp (158)
+[2025.04.08-01.38.13:382][223]LogModuleManager: Shutting down and abandoning module TextureFormatETC2 (156)
+[2025.04.08-01.38.13:382][223]LogModuleManager: Shutting down and abandoning module TextureFormatDXT (154)
+[2025.04.08-01.38.13:382][223]LogModuleManager: Shutting down and abandoning module TextureFormatASTC (152)
+[2025.04.08-01.38.13:382][223]LogModuleManager: Shutting down and abandoning module TurnkeySupport (149)
+[2025.04.08-01.38.13:383][223]LogModuleManager: Shutting down and abandoning module InputCore (146)
+[2025.04.08-01.38.13:383][223]LogModuleManager: Shutting down and abandoning module Settings (144)
+[2025.04.08-01.38.13:383][223]LogModuleManager: Shutting down and abandoning module DirectoryWatcher (142)
+[2025.04.08-01.38.13:384][223]LogModuleManager: Shutting down and abandoning module ChaosSolverEngine (140)
+[2025.04.08-01.38.13:384][223]LogModuleManager: Shutting down and abandoning module FieldSystemEngine (139)
+[2025.04.08-01.38.13:384][223]LogModuleManager: Shutting down and abandoning module Chaos (136)
+[2025.04.08-01.38.13:384][223]LogModuleManager: Shutting down and abandoning module GeometryCore (135)
+[2025.04.08-01.38.13:384][223]LogModuleManager: Shutting down and abandoning module WindowsPlatformFeatures (132)
+[2025.04.08-01.38.13:385][223]LogModuleManager: Shutting down and abandoning module GameplayMediaEncoder (131)
+[2025.04.08-01.38.13:385][223]LogModuleManager: Shutting down and abandoning module AVEncoder (130)
+[2025.04.08-01.38.13:385][223]LogModuleManager: Shutting down and abandoning module D3D12RHI (126)
+[2025.04.08-01.38.13:385][223]LogModuleManager: Shutting down and abandoning module VariantManagerContent (124)
+[2025.04.08-01.38.13:385][223]LogModuleManager: Shutting down and abandoning module GLTFExporter (122)
+[2025.04.08-01.38.13:385][223]LogModuleManager: Shutting down and abandoning module DatasmithContent (120)
+[2025.04.08-01.38.13:386][223]LogModuleManager: Shutting down and abandoning module AISupportModule (118)
+[2025.04.08-01.38.13:386][223]LogModuleManager: Shutting down and abandoning module LauncherChunkInstaller (116)
+[2025.04.08-01.38.13:386][223]LogModuleManager: Shutting down and abandoning module WmfMedia (114)
+[2025.04.08-01.38.13:392][223]LogModuleManager: Shutting down and abandoning module Media (113)
+[2025.04.08-01.38.13:396][223]LogModuleManager: Shutting down and abandoning module ExrReaderGpu (110)
+[2025.04.08-01.38.13:396][223]LogModuleManager: Shutting down and abandoning module ACLPlugin (108)
+[2025.04.08-01.38.13:396][223]LogModuleManager: Shutting down and abandoning module OnlineSubsystem (106)
+[2025.04.08-01.38.13:399][223]LogModuleManager: Shutting down and abandoning module XMPP (101)
+[2025.04.08-01.38.13:400][223]LogModuleManager: Shutting down and abandoning module WebSockets (100)
+[2025.04.08-01.38.13:426][223]LogModuleManager: Shutting down and abandoning module HTTP (97)
+[2025.04.08-01.38.13:427][223]LogHttp: Warning: [FHttpManager::Shutdown] Unbinding delegates for 1 outstanding Http Requests:
+[2025.04.08-01.38.13:427][223]LogHttp: Warning: 	verb=[POST] url=[https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7BB607A7FC-4900-6E8F-F56D-F3827157E93C%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.3.2-29314046%2B%2B%2BUE5%2BRelease-5.3&UserID=8fd3bc2a4f9da4542390b4bb010f1a7b%7Cf1ae5053462f44bc9a48f26a3ceafa15%7C3cce3dbe-4732-49c9-9a7f-060f6a9684c9&AppEnvironment=datacollector-binary&UploadType=eteventstream] refs=[1] status=Processing
+[2025.04.08-01.38.13:469][223]LogModuleManager: Shutting down and abandoning module SSL (96)
+[2025.04.08-01.38.13:483][223]LogModuleManager: Shutting down and abandoning module RenderDocPlugin (92)
+[2025.04.08-01.38.13:483][223]RenderDocPlugin: plugin has been unloaded.
+[2025.04.08-01.38.13:483][223]LogModuleManager: Shutting down and abandoning module OnlineBlueprintSupport (90)
+[2025.04.08-01.38.13:483][223]LogModuleManager: Shutting down and abandoning module OnlineSubsystemUtils (88)
+[2025.04.08-01.38.13:484][223]LogModuleManager: Shutting down and abandoning module PixWinPlugin (86)
+[2025.04.08-01.38.13:484][223]LogModuleManager: Shutting down and abandoning module EOSShared (84)
+[2025.04.08-01.38.14:029][223]LogEOSSDK: FEOSSDKManager::Shutdown EOS_Shutdown Result=[EOS_Success]
+[2025.04.08-01.38.14:029][223]LogModuleManager: Shutting down and abandoning module OnlineServicesCommonEngineUtils (82)
+[2025.04.08-01.38.14:030][223]LogModuleManager: Shutting down and abandoning module OnlineServicesCommon (80)
+[2025.04.08-01.38.14:030][223]LogModuleManager: Shutting down and abandoning module OnlineServicesInterface (78)
+[2025.04.08-01.38.14:030][223]LogModuleManager: Shutting down and abandoning module ChaosCloth (76)
+[2025.04.08-01.38.14:030][223]LogModuleManager: Shutting down and abandoning module WindowsDeviceProfileSelector (74)
+[2025.04.08-01.38.14:030][223]LogModuleManager: Shutting down and abandoning module ExampleDeviceProfileSelector (72)
+[2025.04.08-01.38.14:031][223]LogModuleManager: Shutting down and abandoning module ChunkDownloader (70)
+[2025.04.08-01.38.14:031][223]LogModuleManager: Shutting down and abandoning module NiagaraVertexFactories (68)
+[2025.04.08-01.38.14:031][223]LogModuleManager: Shutting down and abandoning module NiagaraShader (66)
+[2025.04.08-01.38.14:031][223]LogModuleManager: Shutting down and abandoning module DesktopPlatform (64)
+[2025.04.08-01.38.14:032][223]LogModuleManager: Shutting down and abandoning module PlasticSourceControl (62)
+[2025.04.08-01.38.14:033][223]LogModuleManager: Shutting down and abandoning module PerforceSourceControl (60)
+[2025.04.08-01.38.14:035][223]LogModuleManager: Shutting down and abandoning module SourceControl (59)
+[2025.04.08-01.38.14:036][223]LogModuleManager: Shutting down and abandoning module PythonScriptPluginPreload (56)
+[2025.04.08-01.38.14:037][223]LogModuleManager: Shutting down and abandoning module PlatformCryptoOpenSSL (54)
+[2025.04.08-01.38.14:037][223]LogModuleManager: Shutting down and abandoning module PlatformCryptoTypes (52)
+[2025.04.08-01.38.14:037][223]LogModuleManager: Shutting down and abandoning module PlatformCrypto (50)
+[2025.04.08-01.38.14:037][223]LogModuleManager: Shutting down and abandoning module XGEController (48)
+[2025.04.08-01.38.14:038][223]LogModuleManager: Shutting down and abandoning module FastBuildController (46)
+[2025.04.08-01.38.14:039][223]LogModuleManager: Shutting down and abandoning module IoStoreOnDemand (44)
+[2025.04.08-01.38.14:039][223]LogModuleManager: Shutting down and abandoning module AnimationModifiers (42)
+[2025.04.08-01.38.14:041][223]LogModuleManager: Shutting down and abandoning module AudioEditor (40)
+[2025.04.08-01.38.14:045][223]LogModuleManager: Shutting down and abandoning module PropertyEditor (39)
+[2025.04.08-01.38.14:046][223]LogModuleManager: Shutting down and abandoning module Virtualization (36)
+[2025.04.08-01.38.14:047][223]LogModuleManager: Shutting down and abandoning module MessageLog (35)
+[2025.04.08-01.38.14:047][223]LogModuleManager: Shutting down and abandoning module TextureCompressor (32)
+[2025.04.08-01.38.14:047][223]LogModuleManager: Shutting down and abandoning module OpenColorIOWrapper (31)
+[2025.04.08-01.38.14:047][223]LogModuleManager: Shutting down and abandoning module RenderCore (28)
+[2025.04.08-01.38.14:047][223]LogModuleManager: Shutting down and abandoning module Landscape (26)
+[2025.04.08-01.38.14:047][223]LogModuleManager: Shutting down and abandoning module SlateRHIRenderer (24)
+[2025.04.08-01.38.14:050][223]LogModuleManager: Shutting down and abandoning module AnimGraphRuntime (22)
+[2025.04.08-01.38.14:051][223]LogModuleManager: Shutting down and abandoning module Renderer (20)
+[2025.04.08-01.38.14:052][223]LogModuleManager: Shutting down and abandoning module Engine (18)
+[2025.04.08-01.38.14:052][223]LogModuleManager: Shutting down and abandoning module CoreUObject (16)
+[2025.04.08-01.38.14:052][223]LogModuleManager: Shutting down and abandoning module SandboxFile (14)
+[2025.04.08-01.38.14:052][223]LogModuleManager: Shutting down and abandoning module PakFile (12)
+[2025.04.08-01.38.14:053][223]LogPakFile: Destroying PakPlatformFile
+[2025.04.08-01.38.14:054][223]LogModuleManager: Shutting down and abandoning module RSA (11)
+[2025.04.08-01.38.14:054][223]LogModuleManager: Shutting down and abandoning module NetworkFile (8)
+[2025.04.08-01.38.14:054][223]LogModuleManager: Shutting down and abandoning module StreamingFile (6)
+[2025.04.08-01.38.14:054][223]LogModuleManager: Shutting down and abandoning module CookOnTheFly (4)
+[2025.04.08-01.38.14:054][223]LogModuleManager: Shutting down and abandoning module StorageServerClient (2)
+[2025.04.08-01.38.14:551][223]LogD3D12RHI: ~FD3D12DynamicRHI
+[2025.04.08-01.38.14:626][223]LogExit: Exiting.
+[2025.04.08-01.38.14:718][223]Log file closed, 04/07/25 19:38:14
