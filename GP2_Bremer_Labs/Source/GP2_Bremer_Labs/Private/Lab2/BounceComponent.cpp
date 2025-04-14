@@ -21,6 +21,9 @@ void UBounceComponent::BeginPlay()
 
 	AActor* OwningActor = GetOwner();
 	OwningActor->SetActorLocation(Position1);
+
+	Position2 = Position1 + FVector(0.f, 0.f, BounceDistance);
+
 	Destination = Position2;
 	
 }
@@ -30,6 +33,9 @@ void UBounceComponent::BeginPlay()
 void UBounceComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	// Change BounceDistance if it's changed in the editor?
+	Position2 = Position1 + FVector(0.f, 0.f, BounceDistance);
 
 	AActor* OwningActor = GetOwner();
 	FVector CurrentPosition = OwningActor->GetActorLocation();

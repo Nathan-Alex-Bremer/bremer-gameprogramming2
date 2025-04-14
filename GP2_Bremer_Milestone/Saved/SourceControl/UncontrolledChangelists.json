@@ -1,0 +1,13 @@
+{
+	"version": 1,
+	"changelists": [
+		{
+			"guid": "00000000000000000000000000000000",
+			"description": "Default Uncontrolled Changelist",
+			"files": [
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/StarterContent/Architecture/Floor_400x400.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/Milestone1.umap"
+			]
+		}
+	]
+}
