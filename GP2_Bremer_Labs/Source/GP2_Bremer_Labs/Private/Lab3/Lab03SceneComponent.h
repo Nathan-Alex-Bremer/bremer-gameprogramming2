@@ -27,4 +27,10 @@ public:
 private:
 	UPROPERTY(EditAnywhere, Category = "Movement")
 	float MoveSpeed = 10.f;
+
+	UPROPERTY(VisibleAnywhere, Category = "Movement")
+	FRotator BaseRotation;
+
+	UPROPERTY(VisibleAnywhere, Category = "Movement")
+	float TotalRotation = 0.f;
 };

@@ -31,7 +31,12 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Movement")
 	TArray<FVector> Waypoints;
 
+	UPROPERTY(VisibleAnywhere, Category = "Movement")
 	FVector Destination;
+
+	UPROPERTY(VisibleAnywhere, Category = "Movement")
 	int WaypointCount = 0;
+
+	UPROPERTY(VisibleAnywhere, Category = "Movement")
 	int CurrentWaypoint = 0;
 };
