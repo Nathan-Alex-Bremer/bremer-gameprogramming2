@@ -27,6 +27,10 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+		/** Fires on completion of an orbit aound a target body */
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable, Category = "Gameplay", DisplayName = "Orbit Completion Function")
+	void OrbitCompletionEvent();
+
 private:
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<UStaticMeshComponent> StaticMesh;

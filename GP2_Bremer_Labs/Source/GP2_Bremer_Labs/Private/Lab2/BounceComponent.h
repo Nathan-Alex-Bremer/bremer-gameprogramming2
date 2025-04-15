@@ -26,7 +26,7 @@ public:
 
 private:
 	UPROPERTY(EditAnywhere, Category = "Movement")
-	float MoveSpeed = 1.f;
+	float MoveSpeed = 30.f;
 
 	// Positions to move between
 	UPROPERTY(VisibleAnywhere, Category = "Movement")
@@ -36,7 +36,7 @@ private:
 	// FVector Position2 = FVector(100.f, 200.f, 1000.f);
 	FVector Position2;
 
-	UPROPERTY(VisibleAnywhere, Category = "Movement")
+	UPROPERTY(EditAnywhere, Category = "Movement")
 	float BounceDistance = 500.f;
 
 	UPROPERTY(VisibleAnywhere, Category = "Movement")

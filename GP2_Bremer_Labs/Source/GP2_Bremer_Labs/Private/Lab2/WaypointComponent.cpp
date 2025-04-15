@@ -69,7 +69,7 @@ void UWaypointComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 		Destination = Waypoints[CurrentWaypoint];
 	}
 
-	ULabsBPLib::MoveTowards(CurrentLocation, Destination, (MoveSpeed * DeltaTime));
+	OwningActor->SetActorLocation(ULabsBPLib::MoveTowards(CurrentLocation, Destination, (MoveSpeed * DeltaTime)));
 	// ...
 }
 
