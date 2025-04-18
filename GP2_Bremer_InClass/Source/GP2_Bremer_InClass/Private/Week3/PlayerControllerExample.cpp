@@ -31,4 +31,8 @@ void APlayerControllerExample::SetupInputComponent()
 void APlayerControllerExample::PauseCallback(const FInputActionValue& Value) 
 {
 	UE_LOG(LogTemp, Display, TEXT("Pause Input"));
+
+	// APlayerController functions that pause the game
+	if (IsPaused()) { SetPause(false); }
+	else { Pause(); }
 }
