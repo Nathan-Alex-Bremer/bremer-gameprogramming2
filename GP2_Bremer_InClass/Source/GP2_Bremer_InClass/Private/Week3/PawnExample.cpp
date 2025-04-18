@@ -4,6 +4,8 @@
 #include "Week3/PawnExample.h"
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "Camera/CameraComponent.h"
 
 // Sets default values
 APawnExample::APawnExample()
@@ -15,6 +17,17 @@ APawnExample::APawnExample()
 	StaticMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Static Mesh"));
 	SetRootComponent(StaticMesh);
 
+	TurretMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Turret Mesh"));
+	TurretMesh->SetupAttachment(StaticMesh);
+
+	// Create Spring Arm, attach to root, and rotate with Control Rotation
+	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("Spring Arm"));
+	SpringArm->SetupAttachment(GetRootComponent());
+	SpringArm->bUsePawnControlRotation = true;
+
+	// Create camera and attach it to the Spring Arm
+	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
+	Camera->SetupAttachment(SpringArm);
 }
 
 // Called when the game starts or when spawned
@@ -60,10 +73,48 @@ void APawnExample::MoveCallback(const FInputActionValue& Value)
 	FVector2D MoveInput = Value.Get<FVector2D>();
 
 	UE_LOG(LogTemp, Display, TEXT("Move Input: %s"), *MoveInput.ToString()); // Don't forget that *
+	
+	// Get DeltaTime from the World object
+	float DeltaTime = GetWorld()->GetDeltaSeconds();
+
+	//Pawn Movement
+	// GetActorForwardVector tells us actor's forward direction
+	FVector MoveDirection = (GetActorForwardVector() * MoveInput.Y * MoveSpeed * DeltaTime);
+	AddActorWorldOffset(MoveDirection, true); // Second arg is bSweep, which when true checks for nearby physics objects to stop clipping and such
+
+	// Pawn Rotation
+	FQuat RotationAmount = FQuat(GetActorUpVector(), FMath::DegreesToRadians(RotationSpeed) * MoveInput.X * DeltaTime);
+	AddActorWorldRotation(RotationAmount, true);
+
+	// Update rotation of tank turret
+	RotateTurret();
 }
 
 void APawnExample::LookCallback(const FInputActionValue& Value) 
 {
 	FVector2D LookInput = Value.Get<FVector2D>();
 	UE_LOG(LogTemp, Display, TEXT("Look Input: %s"), *LookInput.ToString());
+
+	AddControllerPitchInput(LookInput.Y); // Look up/down
+	AddControllerYawInput(LookInput.X); // Look left/right
+
+	// Update rotation of tank turret
+	RotateTurret();
+}
+
+void APawnExample::RotateTurret()
+{
+	// Do nothing if not possessed by a controller
+	if (Controller == nullptr) {
+		return;
+	}
+
+	// Treat Rotator as Matrix, get the X axis from that Matrix
+	// Getting forward direction of control rotation (without vertical offset)
+	FVector ForwardDirection = FRotationMatrix(Controller->GetControlRotation()).GetScaledAxis(EAxis::X);
+	ForwardDirection.Z = 0.f; // Get rid of vector's verticality
+	ForwardDirection.Normalize();
+
+	TurretMesh->SetWorldRotation(ForwardDirection.Rotation());
+
 }

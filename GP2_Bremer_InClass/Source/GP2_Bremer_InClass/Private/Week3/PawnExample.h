@@ -9,6 +9,8 @@
 class UInputMappingContext;
 class UInputAction;
 struct FInputActionValue;
+class USpringArmComponent;
+class UCameraComponent;
 
 UCLASS()
 class APawnExample : public APawn
@@ -34,6 +36,16 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<UStaticMeshComponent> StaticMesh;
 
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UStaticMeshComponent> TurretMesh;
+
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<USpringArmComponent> SpringArm;
+
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UCameraComponent> Camera;
+
+
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> PawnContext;
 
@@ -43,9 +55,19 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> LookAction;
 
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	float MoveSpeed = 400.f;
+
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	float RotationSpeed = 180.f; // Rotation of the body of the tank
+
+
+	
+
 private:
 	// Defining callback functions
 	// Passing in data via Value variable
 	void MoveCallback(const FInputActionValue& Value); // const = it's not being modified, & = we're passing in the object itself not a copy
 	void LookCallback(const FInputActionValue& Value);
+	void RotateTurret();
 };
