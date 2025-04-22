@@ -19,6 +19,9 @@ AM1_TankPawn::AM1_TankPawn()
 	TurretMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Turret Mesh"));
 	TurretMesh->SetupAttachment(StaticMesh);
 
+	BarrelPosition = CreateDefaultSubobject<USceneComponent>(TEXT("Barrel Position"));
+	BarrelPosition->SetupAttachment(TurretMesh);
+
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("Spring Arm"));
 	SpringArm->SetupAttachment(GetRootComponent());
 	SpringArm->bUsePawnControlRotation = true;
@@ -101,6 +104,7 @@ void AM1_TankPawn::MoveCallback(const FInputActionValue& Value)
 
 void AM1_TankPawn::ShootCallback(const FInputActionValue& Value)
 {
+
 	UE_LOG(LogTemp, Display, TEXT("Shooting!"));
 }
 

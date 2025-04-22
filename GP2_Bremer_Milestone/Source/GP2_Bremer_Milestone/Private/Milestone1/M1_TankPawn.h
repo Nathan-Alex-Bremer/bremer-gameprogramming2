@@ -41,6 +41,10 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<UStaticMeshComponent> TurretMesh;
 
+	// Location where projectiles are spawned
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<USceneComponent> BarrelPosition;
+
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<USpringArmComponent> SpringArm;
 

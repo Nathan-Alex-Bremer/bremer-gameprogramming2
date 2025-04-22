@@ -12,6 +12,7 @@
 
 class UInputMappingContext;
 class UInputAction;
+class UM1_TankProjectile;
 struct FInputActionValue;
 
 UCLASS()
@@ -36,5 +37,8 @@ private:
 
 private:
 	void PauseCallback(const FInputActionValue& Value);
-	
+
+protected:
+	UPROPERTY(EditDefaultsOnly, Category = "Projectile")
+	TSubclassOf<UM1_TankProjectile> ProjectileClass;
 };
