@@ -10,7 +10,7 @@ FVector UTankGameBPLib::MoveTowards(const FVector& StartPos, const FVector& EndP
 		return EndPos;
 	}
 
-	FVector NewDirection = (EndPos - StartPos).Normalize();
+	FVector NewDirection = (EndPos - StartPos).GetSafeNormal();
 	FVector NewPosition = StartPos + (NewDirection * MaxDistance);
 
 	return NewPosition;
