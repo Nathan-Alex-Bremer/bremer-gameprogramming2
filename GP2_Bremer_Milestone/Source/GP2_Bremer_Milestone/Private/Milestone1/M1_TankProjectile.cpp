@@ -36,3 +36,10 @@ void AM1_TankProjectile::Tick(float DeltaTime)
 	
 }
 
+// Called when the object is created
+// Taken from Unreal Engine's projectile tutorial, I feel like this should be doable in the constructor though!
+void AM1_TankProjectile::FireInDirection(const FVector& ShootDirection)
+{
+	ProjectileMovement->Velocity = ShootDirection * MoveSpeed;
+}
+

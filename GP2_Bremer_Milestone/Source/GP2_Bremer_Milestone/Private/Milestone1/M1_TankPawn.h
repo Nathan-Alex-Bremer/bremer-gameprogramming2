@@ -11,6 +11,7 @@ class USpringArmComponent;
 class UCameraComponent;
 class UInputMappingContext;
 class UInputAction;
+class AM1_TankProjectile;
 struct FInputActionValue;
 
 UCLASS()
@@ -34,6 +35,8 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 private:
+
+	// Components
 
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<UStaticMeshComponent> StaticMesh;
@@ -72,6 +75,11 @@ private:
 
 	UPROPERTY(EditAnywhere, Category = "Movement")
 	float RotateSpeed = 180.f;
+
+	// Spawnable classes
+
+	UPROPERTY(EditAnywhere, Category = "Projectile")
+	TSubclassOf<AM1_TankProjectile> ProjectileClass;
 
 private:
 

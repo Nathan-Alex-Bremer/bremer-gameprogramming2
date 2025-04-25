@@ -60,6 +60,7 @@ void UM1WaypointComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 		}
 
 		Destination = Waypoints[CurrentWaypoint];
+		UE_LOG(LogTemp, Display, TEXT("Destination reached, next destination: %s"), *Destination.ToString());
 	}
 
 	OwningActor->SetActorLocation(UTankGameBPLib::MoveTowards(CurrentLocation, Destination, (MoveSpeed * DeltaTime)));

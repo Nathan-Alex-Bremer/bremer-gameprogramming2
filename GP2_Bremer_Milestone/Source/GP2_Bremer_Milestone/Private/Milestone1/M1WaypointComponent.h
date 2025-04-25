@@ -34,5 +34,7 @@ private:
 
 	FVector Destination;
 	int WaypointCount;
+
+	UPROPERTY(VisibleAnywhere, Category = "Movement")
 	int CurrentWaypoint = 0;
 };

@@ -26,6 +26,9 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	// Called when the projectile is fired
+	void FireInDirection(const FVector& ShootDirection);
+
 private:
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	TObjectPtr<UStaticMeshComponent> StaticMesh;
@@ -33,6 +36,6 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	TObjectPtr<UProjectileMovementComponent> ProjectileMovement;
 
-	UPROPERTY(VisibleAnywhere, Category = "Movement")
-	float MoveSpeed = 200.f;
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	float MoveSpeed = 300.f;
 };
