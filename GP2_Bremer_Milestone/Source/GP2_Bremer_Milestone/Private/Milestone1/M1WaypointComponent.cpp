@@ -50,7 +50,7 @@ void UM1WaypointComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 	AActor* OwningActor = GetOwner();
 	FVector CurrentLocation = OwningActor->GetActorLocation();
 
-	if (FVector::Dist(CurrentLocation, Destination) < 0.5f) {
+	if (FVector::Dist(CurrentLocation, Destination) < 2.f) {
 		// Set up next destination waypoint
 		if (CurrentWaypoint == (WaypointCount - 1)) {
 			CurrentWaypoint = 0;
