@@ -23,7 +23,10 @@
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/Meshes/Tank_Body.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/Meshes/Tank_Turret.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/Blueprints/BP_M1TankPawn.uasset",
-				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/Blueprints/BP_M1TankController.uasset"
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/Blueprints/BP_M1TankController.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/Blueprints/BP_M1GameModeBase.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/Blueprints/BP_M1TankProjectile.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/Blueprints/BP_M1EnemyTankActor.uasset"
 			]
 		}
 	]

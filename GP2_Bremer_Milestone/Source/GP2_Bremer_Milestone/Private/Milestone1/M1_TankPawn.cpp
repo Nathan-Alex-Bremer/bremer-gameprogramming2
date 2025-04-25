@@ -5,6 +5,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "M1_TankProjectile.h"
 #include "Camera/CameraComponent.h"
 
 // Sets default values
@@ -104,6 +105,16 @@ void AM1_TankPawn::MoveCallback(const FInputActionValue& Value)
 
 void AM1_TankPawn::ShootCallback(const FInputActionValue& Value)
 {
+	FVector BarrelLocation = BarrelPosition->GetComponentLocation();
+	FRotator BarrelRotation = BarrelPosition->GetComponentRotation();
+
+	AM1_TankProjectile* TankProjectile = GetWorld()->SpawnActor<AM1_TankProjectile>(ProjectileClass, BarrelLocation, BarrelRotation);
+	if (TankProjectile) {
+		FVector LaunchDirection = BarrelRotation.Vector();
+		LaunchDirection.Z = 0.f;
+		LaunchDirection = LaunchDirection.GetSafeNormal();
+		TankProjectile->FireInDirection(LaunchDirection);
+	}
 
 	UE_LOG(LogTemp, Display, TEXT("Shooting!"));
 }
