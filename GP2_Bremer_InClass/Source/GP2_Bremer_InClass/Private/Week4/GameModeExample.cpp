@@ -7,6 +7,7 @@
 #include "Week4/GameStateExample.h"
 #include "Kismet/GameplayStatics.h" // Kismet is the old name for Blueprints
 #include "Week4/GameInstanceExample.h"
+#include "Week4/PlayerStateExample.h"
 
 AGameModeExample::AGameModeExample()
 {
@@ -18,6 +19,7 @@ AGameModeExample::AGameModeExample()
 	DefaultPawnClass = APawnExample::StaticClass();
 	PlayerControllerClass = APlayerControllerExample::StaticClass();
 	GameStateClass = AGameStateExample::StaticClass();
+	PlayerStateClass = APlayerStateExample::StaticClass();
 }
 
 void AGameModeExample::BeginPlay()
