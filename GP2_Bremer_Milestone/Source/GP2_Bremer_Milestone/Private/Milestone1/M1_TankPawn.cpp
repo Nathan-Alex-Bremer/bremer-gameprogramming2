@@ -7,6 +7,8 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "M1_TankProjectile.h"
 #include "Camera/CameraComponent.h"
+#include "Milestone2/M2_GameModeBase.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 AM1_TankPawn::AM1_TankPawn()
@@ -44,6 +46,10 @@ void AM1_TankPawn::BeginPlay()
 			EILPSubsystem->AddMappingContext(TankPawnContext, 0);
 		}
 
+	}
+
+	if (!(GameMode = Cast<AM2_GameModeBase>(UGameplayStatics::GetGameMode(this)))) {
+		UE_LOG(LogTemp, Display, TEXT("Unable to get GameMode AM2_GameModeBase"));
 	}
 }
 
@@ -117,6 +123,7 @@ void AM1_TankPawn::ShootCallback(const FInputActionValue& Value)
 	}
 
 	UE_LOG(LogTemp, Display, TEXT("Shooting!"));
+	GameMode->ReduceAmmo();
 }
 
 void AM1_TankPawn::RotateTurret()

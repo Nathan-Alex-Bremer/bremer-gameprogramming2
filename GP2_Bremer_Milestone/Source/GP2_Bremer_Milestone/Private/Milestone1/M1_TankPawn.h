@@ -12,6 +12,7 @@ class UCameraComponent;
 class UInputMappingContext;
 class UInputAction;
 class AM1_TankProjectile;
+class AM2_GameModeBase;
 struct FInputActionValue;
 
 UCLASS()
@@ -35,6 +36,10 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 private:
+
+	// GameMode Reference
+
+	TObjectPtr<AM2_GameModeBase> GameMode;
 
 	// Components
 
