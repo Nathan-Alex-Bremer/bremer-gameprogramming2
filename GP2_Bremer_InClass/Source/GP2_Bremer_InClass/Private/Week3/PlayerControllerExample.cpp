@@ -4,6 +4,7 @@
 #include "Week3/PlayerControllerExample.h"
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
+#include "Blueprint/UserWidget.h"
 
 void APlayerControllerExample::BeginPlay()
 {
@@ -15,6 +16,17 @@ void APlayerControllerExample::BeginPlay()
 		// Use subsystem to add our mapping context with a higher priority this time
 		EILPSubsystem->AddMappingContext(ControllerContext, 100);
 	}
+
+	// Create our HUD UI
+	HUDWidget = CreateWidget(this, HUDClass);
+
+	// Add created UI to our Player's Viewport
+	if (HUDWidget) {
+		HUDWidget->AddToViewport();
+	}
+
+	// If we want to hide our HUD, we can also remove it from the viewport
+	// HUDWidget->RemoveFromParent();
 }
 
 void APlayerControllerExample::SetupInputComponent() 

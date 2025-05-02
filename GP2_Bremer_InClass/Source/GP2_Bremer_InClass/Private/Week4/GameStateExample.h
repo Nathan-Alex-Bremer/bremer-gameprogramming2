@@ -14,7 +14,7 @@ class AGameStateExample : public AGameStateBase
 {
 	GENERATED_BODY()
 public:
-	UPROPERTY(VisibleAnywhere, Category = "Game Rules")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
 	float TimeRemaining = -1.f;
 
 	UPROPERTY(VisibleAnywhere, Category = "Game Rules")
