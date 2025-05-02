@@ -35,6 +35,7 @@ void AM2_GameModeBase::Tick(float DeltaTime)
 
 		if (M2GameState->TimeRemaining <= 0) {
 			UE_LOG(LogTemp, Display, TEXT("Time's Up!"));
+			M2GameState->GameStatus = 1;
 		}
 	}
 }
@@ -45,6 +46,7 @@ void AM2_GameModeBase::ReduceAmmo()
 	UE_LOG(LogTemp, Display, TEXT("Ammo: %d"), M2GameState->AmmoRemaining);
 	if (M2GameState->AmmoRemaining == 0) {
 		UE_LOG(LogTemp, Display, TEXT("Out of ammo!"));
+		M2GameState->GameStatus = 1;
 	}
 }
 
@@ -54,5 +56,6 @@ void AM2_GameModeBase::ReduceEnemyCount()
 	UE_LOG(LogTemp, Display, TEXT("Enemies left: %d"), M2GameState->EnemiesRemaining);
 	if (M2GameState->EnemiesRemaining == 0) {
 		UE_LOG(LogTemp, Display, TEXT("You win!"));
+		M2GameState->GameStatus = 2;
 	}
 }

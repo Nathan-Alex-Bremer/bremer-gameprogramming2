@@ -6,6 +6,7 @@
 #include "EnhancedInputComponent.h"
 #include "Milestone2/M2_GameModeBase.h"
 #include "Kismet/GameplayStatics.h"
+#include "Blueprint/UserWidget.h"
 
 void AM1_TankPlayerController::BeginPlay()
 {
@@ -20,6 +21,12 @@ void AM1_TankPlayerController::BeginPlay()
 
 	
 	GameMode = Cast<AM2_GameModeBase>(UGameplayStatics::GetGameMode(this));
+
+	HUDWidget = CreateWidget(this, HUDClass);
+
+	if (HUDWidget) {
+		HUDWidget->AddToViewport();
+	}
 }
 
 void AM1_TankPlayerController::SetupInputComponent()

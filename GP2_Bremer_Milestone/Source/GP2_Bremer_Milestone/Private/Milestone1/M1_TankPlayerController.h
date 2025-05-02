@@ -13,6 +13,7 @@
 class UInputMappingContext;
 class UInputAction;
 class AM2_GameModeBase;
+class UUserWidget;
 struct FInputActionValue;
 
 UCLASS()
@@ -39,4 +40,11 @@ private:
 
 private:
 	void PauseCallback(const FInputActionValue& Value);
+
+private:
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UUserWidget> HUDClass;
+
+	UPROPERTY()
+	TObjectPtr<UUserWidget> HUDWidget;
 };

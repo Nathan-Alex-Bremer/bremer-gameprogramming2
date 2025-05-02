@@ -23,4 +23,7 @@ public:
 
 	UPROPERTY(VisibleAnywhere, Category = "Game Rules")
 	int32 AmmoRemaining = -1;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
+	int32 GameStatus = 0;
 };
