@@ -35,13 +35,11 @@ void ULab06HierarchyComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
 	if (Parent) {
-		if (ULab06HierarchyComponent* ParentTransform = Parent->FindComponentByClass<ULab06HierarchyComponent>()) {
-			FTransform NewActorTransform = GetOwner()->GetActorTransform();
-
-			NewActorTransform = ParentTransform->LocalTransform * NewActorTransform;
-			GetOwner()->SetActorTransform(NewActorTransform);
-		}
+		FTransform ParentTransform = Parent->GetActorTransform();
+		FTransform NewActorTransform = ParentTransform * LocalTransform;
+		GetOwner()->SetActorTransform(NewActorTransform);
 	}
+
 }
 
 void ULab06HierarchyComponent::TransformScale(FTransform ScaleMatrix)
