@@ -10,6 +10,7 @@
 // Forward declarations
 class UInputMappingContext;
 class UInputAction;
+class UUserWidget;
 struct FInputActionValue;
 
 /**
@@ -34,4 +35,11 @@ private:
 
 private:
 	void PauseCallback(const FInputActionValue& Value);
+
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UUserWidget> HUDClass;
+
+	// We want to keep hold of this pointer and we want it to be garbage collected properly, so we're marking it as UPROPERTY
+	UPROPERTY()
+	TObjectPtr<UUserWidget> HUDWidget;
 };
