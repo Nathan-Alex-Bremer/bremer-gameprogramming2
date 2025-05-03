@@ -4,6 +4,9 @@
 #include "Milestone1/M1_TankPlayerController.h"
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
+#include "Milestone2/M2_GameModeBase.h"
+#include "Kismet/GameplayStatics.h"
+#include "Blueprint/UserWidget.h"
 
 void AM1_TankPlayerController::BeginPlay()
 {
@@ -14,6 +17,15 @@ void AM1_TankPlayerController::BeginPlay()
 	{
 		// Use subsystem to add our mapping context with a higher priority this time
 		EILPSubsystem->AddMappingContext(TankControllerContext, 100);
+	}
+
+	
+	GameMode = Cast<AM2_GameModeBase>(UGameplayStatics::GetGameMode(this));
+
+	HUDWidget = CreateWidget(this, HUDClass);
+
+	if (HUDWidget) {
+		HUDWidget->AddToViewport();
 	}
 }
 
