@@ -21,8 +21,11 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Game Rules")
 	int32 EnemiesRemaining = -1;
 
-	UPROPERTY(VisibleAnywhere, Category = "Game Rules")
-	int32 AmmoRemaining = -1;
+	// UPROPERTY(VisibleAnywhere, Category = "Game Rules")
+	// int32 AmmoRemaining = -1;
+
+	// UPROPERTY(VisibleAnywhere, Category = "Game Rules")
+	// float GasRemaining = -1.f;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
 	int32 GameStatus = 0;

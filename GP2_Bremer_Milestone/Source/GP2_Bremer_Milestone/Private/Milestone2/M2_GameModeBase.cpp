@@ -5,6 +5,7 @@
 #include "Milestone1/M1_TankPawn.h"
 #include "Milestone1/M1_TankPlayerController.h"
 #include "Milestone2/M2_GameStateBase.h"
+#include "Milestone2/M2_PlayerState.h"
 #include "Kismet/GameplayStatics.h"
 
 AM2_GameModeBase::AM2_GameModeBase()
@@ -22,9 +23,18 @@ void AM2_GameModeBase::BeginPlay()
 
 	M2GameState = GetGameState<AM2_GameStateBase>();
 
+	// Setting up PlayerState stuff
+	M2PlayerState = Cast<AM2_PlayerState>(M2GameState->PlayerArray[0]); // TODO: Does this even work
+
 	M2GameState->TimeRemaining = GameTime;
 	M2GameState->EnemiesRemaining = StartingEnemies;
-	M2GameState->AmmoRemaining = StartingAmmo;
+
+	
+	M2PlayerState->AmmoRemaining = StartingAmmo;
+	M2PlayerState->GasRemaining = StartingGas;
+
+	// M2GameState->AmmoRemaining = StartingAmmo;
+	// M2GameState->GasRemaining = StartingGas;
 }
 
 void AM2_GameModeBase::Tick(float DeltaTime)
@@ -42,9 +52,9 @@ void AM2_GameModeBase::Tick(float DeltaTime)
 
 void AM2_GameModeBase::ReduceAmmo()
 {
-	M2GameState->AmmoRemaining -= 1;
-	UE_LOG(LogTemp, Display, TEXT("Ammo: %d"), M2GameState->AmmoRemaining);
-	if (M2GameState->AmmoRemaining == 0) {
+	M2PlayerState->AmmoRemaining -= 1;
+	UE_LOG(LogTemp, Display, TEXT("Ammo: %d"), M2PlayerState->AmmoRemaining);
+	if (M2PlayerState->AmmoRemaining == 0) {
 		UE_LOG(LogTemp, Display, TEXT("Out of ammo!"));
 		M2GameState->GameStatus = 1;
 	}
@@ -57,5 +67,28 @@ void AM2_GameModeBase::ReduceEnemyCount()
 	if (M2GameState->EnemiesRemaining == 0) {
 		UE_LOG(LogTemp, Display, TEXT("You win!"));
 		M2GameState->GameStatus = 2;
+	}
+}
+
+void AM2_GameModeBase::IncreaseEnemyCount()
+{
+	M2GameState->EnemiesRemaining += 1;
+}
+
+void AM2_GameModeBase::UpdateGas(bool IsBoosting)
+{
+	float DeltaTime = GetWorld()->GetDeltaSeconds();
+	if (IsBoosting) {
+		M2PlayerState->GasRemaining -= (30.f * DeltaTime);
+		if (M2PlayerState->GasRemaining < 0.f) {
+			M2PlayerState->GasRemaining = 0.f;
+		}
+		UE_LOG(LogTemp, Display, TEXT("Gas Remaining: %f"), M2PlayerState->GasRemaining);
+	}
+	else {
+		M2PlayerState->GasRemaining += (15.f * DeltaTime);
+		if (M2PlayerState->GasRemaining > 100.f) {
+			M2PlayerState->GasRemaining = 100.f;
+		}
 	}
 }

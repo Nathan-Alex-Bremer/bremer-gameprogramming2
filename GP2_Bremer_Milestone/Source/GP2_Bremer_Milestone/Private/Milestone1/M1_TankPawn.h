@@ -13,6 +13,8 @@ class UInputMappingContext;
 class UInputAction;
 class AM1_TankProjectile;
 class AM2_GameModeBase;
+class AM2_GameStateBase;
+class AM2_PlayerState;
 struct FInputActionValue;
 
 UCLASS()
@@ -40,6 +42,10 @@ private:
 	// GameMode Reference
 
 	TObjectPtr<AM2_GameModeBase> GameMode;
+
+	TObjectPtr<AM2_GameStateBase> GameState;
+
+	TObjectPtr<AM2_PlayerState> PlayerState;
 
 	// Components
 
@@ -73,6 +79,12 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> ShootAction;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> JumpAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> BoostAction;
+
 	// Movement
 
 	UPROPERTY(EditAnywhere, Category = "Movement")
@@ -80,6 +92,24 @@ private:
 
 	UPROPERTY(EditAnywhere, Category = "Movement")
 	float RotateSpeed = 180.f;
+
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	float JumpSpeed = 300.f;
+
+	UPROPERTY(VisibleAnywhere, Category = "Movement")
+	float CurrentJumpSpeed = 0.f;
+
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	float JumpCooldown = 10.f;
+
+	UPROPERTY(VisibleAnywhere, Category = "Movement")
+	float CurrentJumpCooldown = 0.f;
+
+	UPROPERTY()
+	bool IsJumping = false;
+
+	UPROPERTY()
+	bool IsBoosting = false;
 
 	// Spawnable classes
 
@@ -91,5 +121,8 @@ private:
 	void LookCallback(const FInputActionValue& Value);
 	void MoveCallback(const FInputActionValue& Value);
 	void ShootCallback(const FInputActionValue& Value);
+	void BoostOngoingCallback(const FInputActionValue& Value);
+	void BoostTriggeredCallback(const FInputActionValue& Value);
+	void JumpCallback(const FInputActionValue& Value);
 	void RotateTurret();
 };

@@ -30,7 +30,11 @@
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone1/_GENERATED/nopec/CubeGridToolOutput_8C1F9E44.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/BP_M2GameModeBase.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/BP_M2GameStateBase.uasset",
-				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/Widgets/M2_WinScreenWidgetBP.uasset"
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/Widgets/M2_WinScreenWidgetBP.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/Inputs/IMC_Milestone2_TankPawn.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/Inputs/M2_TankBoostAction.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/Inputs/M2_TankJumpAction.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/BP_M2PlayerState.uasset"
 			]
 		}
 	]

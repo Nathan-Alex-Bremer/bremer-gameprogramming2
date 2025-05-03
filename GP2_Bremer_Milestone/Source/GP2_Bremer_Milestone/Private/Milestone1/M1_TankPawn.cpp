@@ -8,6 +8,8 @@
 #include "M1_TankProjectile.h"
 #include "Camera/CameraComponent.h"
 #include "Milestone2/M2_GameModeBase.h"
+#include "Milestone2/M2_GameStateBase.h"
+#include "Milestone2/M2_PlayerState.h"
 #include "Kismet/GameplayStatics.h"
 
 // Sets default values
@@ -45,11 +47,19 @@ void AM1_TankPawn::BeginPlay()
 		if (UEnhancedInputLocalPlayerSubsystem* EILPSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer())) {
 			EILPSubsystem->AddMappingContext(TankPawnContext, 0);
 		}
-
+		if (!(PlayerState = PlayerController->GetPlayerState<AM2_PlayerState>())) {
+			UE_LOG(LogTemp, Display, TEXT("Unable to get GameMode AM2_PlayerState"));
+		}
 	}
+
+	
 
 	if (!(GameMode = Cast<AM2_GameModeBase>(UGameplayStatics::GetGameMode(this)))) {
 		UE_LOG(LogTemp, Display, TEXT("Unable to get GameMode AM2_GameModeBase"));
+	}
+
+	if (!(GameState = Cast<AM2_GameStateBase>(UGameplayStatics::GetGameState(this)))) {
+		UE_LOG(LogTemp, Display, TEXT("Unable to get GameState AM2_GameStateBase"));
 	}
 }
 
@@ -58,6 +68,35 @@ void AM1_TankPawn::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+	// Update current Gas based on whether or not we're boosting
+	// We can't do this in the callback functions because otherwise our gas won't recharge when we're not pressing the button!
+	GameMode->UpdateGas(IsBoosting);
+
+	// Handle jumping movement
+	if (IsJumping) {
+		// Calculate movement
+		CurrentJumpSpeed = CurrentJumpSpeed - (980.f * DeltaTime);
+		FVector MoveDirection = (GetActorUpVector() * CurrentJumpSpeed);
+
+		// Add player movement and check grounded
+		FHitResult Hit;
+		AddActorWorldOffset(MoveDirection, true, &Hit);
+
+		// If we hit something and it's an upward-facing surface, we're on the ground again
+		if (Hit.Normal.Z > 0) {
+			IsJumping = false;
+			CurrentJumpSpeed = 0.f;
+		}
+
+	}
+
+	// Handle jump cooldown
+	if (CurrentJumpCooldown > 0.f) {
+		CurrentJumpCooldown -= DeltaTime;
+		if (CurrentJumpCooldown < 0.f) {
+			CurrentJumpCooldown = 0.f;
+		}
+	}
 }
 
 // Called to bind functionality to input
@@ -69,6 +108,9 @@ void AM1_TankPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AM1_TankPawn::LookCallback);
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AM1_TankPawn::MoveCallback);
 		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Triggered, this, &AM1_TankPawn::ShootCallback);
+		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Triggered, this, &AM1_TankPawn::JumpCallback);
+		EnhancedInputComponent->BindAction(BoostAction, ETriggerEvent::Ongoing, this, &AM1_TankPawn::BoostOngoingCallback);
+		EnhancedInputComponent->BindAction(BoostAction, ETriggerEvent::Triggered, this, &AM1_TankPawn::BoostTriggeredCallback);
 	}
 }
 
@@ -97,8 +139,14 @@ void AM1_TankPawn::MoveCallback(const FInputActionValue& Value)
 	// Get DeltaTime
 	float DeltaTime = GetWorld()->GetDeltaSeconds();
 
+	// Apply boost modifier
+	float AdjustedMoveSpeed = MoveSpeed;
+	if (IsBoosting && PlayerState->GasRemaining > 0.f) {
+		AdjustedMoveSpeed *= 2;
+	}
+
 	// Pawn movement
-	FVector MoveDirection = (GetActorForwardVector() * MoveInput.Y * MoveSpeed * DeltaTime);
+	FVector MoveDirection = (GetActorForwardVector() * MoveInput.Y * AdjustedMoveSpeed * DeltaTime);
 	AddActorWorldOffset(MoveDirection, true);
 
 	// Pawn rotation
@@ -124,6 +172,34 @@ void AM1_TankPawn::ShootCallback(const FInputActionValue& Value)
 
 	UE_LOG(LogTemp, Display, TEXT("Shooting!"));
 	GameMode->ReduceAmmo();
+}
+
+void AM1_TankPawn::BoostOngoingCallback(const FInputActionValue& Value)
+{
+	UE_LOG(LogTemp, Display, TEXT("Start boosting"));
+	IsBoosting = true;
+}
+
+void AM1_TankPawn::BoostTriggeredCallback(const FInputActionValue& Value)
+{
+	UE_LOG(LogTemp, Display, TEXT("Stop boosting"));
+	IsBoosting = false;
+}
+
+void AM1_TankPawn::JumpCallback(const FInputActionValue& Value)
+{
+	AActor* OwningActor = GetOwner();
+
+	if (CurrentJumpCooldown == 0.f) {
+		UE_LOG(LogTemp, Display, TEXT("Jump!"));
+
+		IsJumping = true;
+
+		CurrentJumpSpeed = JumpSpeed;
+
+		CurrentJumpCooldown = JumpCooldown;
+	}
+
 }
 
 void AM1_TankPawn::RotateTurret()
