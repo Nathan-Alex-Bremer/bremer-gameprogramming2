@@ -40,4 +40,7 @@ private:
 	void TransformRotation(FTransform RotationMatrix);
 
 	void TransformTranslation(FTransform TranslationMatrix);
+
+public:
+	FTransform GetLocalTransform();
 };

@@ -34,12 +34,28 @@ void ULab06HierarchyComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
+	// The method explained to me, the parent's transform times the child's local transform
 	if (Parent) {
 		FTransform ParentTransform = Parent->GetActorTransform();
-		FTransform NewActorTransform = ParentTransform * LocalTransform;
+		FTransform NewActorTransform = LocalTransform * ParentTransform;
 		GetOwner()->SetActorTransform(NewActorTransform);
 	}
+	else {
+		GetOwner()->SetActorTransform(LocalTransform);
+	}
 
+	// Alternate setup (what Lab 6 says to do)
+	/*
+	if (Parent) {
+
+		if (ULab06HierarchyComponent* ParentLocalTransform = Parent->GetComponentByClass<ULab06HierarchyComponent>()) {
+			FTransform ParentTransform = ParentLocalTransform->GetLocalTransform();
+			FTransform NewActorTransform = ParentTransform * GetOwner()->GetActorTransform();
+
+			GetOwner()->SetActorTransform(NewActorTransform);
+		}
+	}
+	*/
 }
 
 void ULab06HierarchyComponent::TransformScale(FTransform ScaleMatrix)
@@ -55,5 +71,10 @@ void ULab06HierarchyComponent::TransformRotation(FTransform RotationMatrix)
 void ULab06HierarchyComponent::TransformTranslation(FTransform TranslationMatrix)
 {
 	LocalTransform = TranslationMatrix * LocalTransform;
+}
+
+FTransform ULab06HierarchyComponent::GetLocalTransform()
+{
+	return LocalTransform;
 }
 
