@@ -43,6 +43,12 @@ void AGameModeExample::BeginPlay()
 
 	// Update GameState to reflect the number of lives carried over from last level
 	GameStateExample->CurrentPlayerLives = GameInstanceExample->PersistentPlayerLives;
+
+	// Bind delegates when we generate our CBOs(?), not at runtime
+	// Kind of like binding from input system, because this is actually the same exact thing
+
+	// Bind OnGameOverCallback to FGameOver (single delegate)
+	OnGameOver.BindUObject(this, &AGameModeExample::OnGameOverCallback);
 }
 
 void AGameModeExample::Tick(float DeltaTime)
@@ -59,6 +65,9 @@ void AGameModeExample::Tick(float DeltaTime)
 			// End the game (restart level)
 			GameStateExample->TimeRemaining = 0.f;
 			UE_LOG(LogTemp, Display, TEXT("Ran out of time!"));
+
+			// End the game
+			OnGameOver.Execute(); // Alt, ExecuteIfBound() only executes if there's something listening
 
 			// Decrement the number of lives
 			UGameInstanceExample* GameInstanceExample = GetWorld()->GetGameInstance<UGameInstanceExample>();
@@ -82,4 +91,9 @@ void AGameModeExample::Tick(float DeltaTime)
 			}
 		}
 	}
+}
+
+void AGameModeExample::OnGameOverCallback()
+{
+	UE_LOG(LogTemp, Display, TEXT("Game Over Callback"));
 }
