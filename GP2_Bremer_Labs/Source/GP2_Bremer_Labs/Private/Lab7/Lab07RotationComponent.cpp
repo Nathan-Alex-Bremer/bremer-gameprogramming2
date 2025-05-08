@@ -37,6 +37,8 @@ void ULab07RotationComponent::TickComponent(float DeltaTime, ELevelTick TickType
 
 	if (AActor* OwningActor = GetOwner()) {
 		FQuat RotationChange = FQuat(RotationAxis.GetSafeNormal(), RotationSpeed * DeltaTime);
+
+		OwningActor->AddActorWorldRotation(RotationChange, true);
 	}
 }
 
