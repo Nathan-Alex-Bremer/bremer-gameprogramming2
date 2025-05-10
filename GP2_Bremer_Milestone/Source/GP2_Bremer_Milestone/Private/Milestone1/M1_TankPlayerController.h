@@ -47,4 +47,9 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UUserWidget> HUDWidget;
+
+	/*
+	void OnGameWin();
+	void OnGameLose();
+	*/
 };

@@ -21,17 +21,7 @@ void AM2_GameModeBase::BeginPlay()
 {
 	Super::BeginPlay();
 
-	M2GameState = GetGameState<AM2_GameStateBase>();
-
-	// Setting up PlayerState stuff
-	M2PlayerState = Cast<AM2_PlayerState>(M2GameState->PlayerArray[0]); // TODO: Does this even work
-
-	M2GameState->TimeRemaining = GameTime;
-	M2GameState->EnemiesRemaining = StartingEnemies;
-
-	
-	M2PlayerState->AmmoRemaining = StartingAmmo;
-	M2PlayerState->GasRemaining = StartingGas;
+	if (!M2GameState) { AM2_GameModeBase::SetupGameComponents(); }
 
 	// M2GameState->AmmoRemaining = StartingAmmo;
 	// M2GameState->GasRemaining = StartingGas;
@@ -46,6 +36,9 @@ void AM2_GameModeBase::Tick(float DeltaTime)
 		if (M2GameState->TimeRemaining <= 0) {
 			UE_LOG(LogTemp, Display, TEXT("Time's Up!"));
 			M2GameState->GameStatus = 1;
+
+			// OnGameLose.Broadcast();
+			UGameplayStatics::SetGamePaused(this, true);
 		}
 	}
 }
@@ -57,6 +50,9 @@ void AM2_GameModeBase::ReduceAmmo()
 	if (M2PlayerState->AmmoRemaining == 0) {
 		UE_LOG(LogTemp, Display, TEXT("Out of ammo!"));
 		M2GameState->GameStatus = 1;
+
+		// OnGameLose.Broadcast();
+		UGameplayStatics::SetGamePaused(this, true);
 	}
 }
 
@@ -67,12 +63,17 @@ void AM2_GameModeBase::ReduceEnemyCount()
 	if (M2GameState->EnemiesRemaining == 0) {
 		UE_LOG(LogTemp, Display, TEXT("You win!"));
 		M2GameState->GameStatus = 2;
+
+		// OnGameWin.Broadcast();
+		UGameplayStatics::SetGamePaused(this, true);
 	}
 }
 
 void AM2_GameModeBase::IncreaseEnemyCount()
 {
+	if (!M2GameState) { AM2_GameModeBase::SetupGameComponents(); }
 	M2GameState->EnemiesRemaining += 1;
+	UE_LOG(LogTemp, Display, TEXT("Added enemy! Enemies left: %d"), M2GameState->EnemiesRemaining);
 }
 
 void AM2_GameModeBase::UpdateGas(bool IsBoosting)
@@ -91,4 +92,22 @@ void AM2_GameModeBase::UpdateGas(bool IsBoosting)
 			M2PlayerState->GasRemaining = 100.f;
 		}
 	}
+}
+
+void AM2_GameModeBase::SetupGameComponents()
+{
+	if (!M2GameState) {
+		M2GameState = GetGameState<AM2_GameStateBase>();
+
+		// Setting up PlayerState stuff
+		M2PlayerState = Cast<AM2_PlayerState>(M2GameState->PlayerArray[0]); // TODO: Does this even work
+
+		M2GameState->TimeRemaining = GameTime;
+		M2GameState->EnemiesRemaining = StartingEnemies;
+
+
+		M2PlayerState->AmmoRemaining = StartingAmmo;
+		M2PlayerState->GasRemaining = StartingGas;
+	}
+	
 }

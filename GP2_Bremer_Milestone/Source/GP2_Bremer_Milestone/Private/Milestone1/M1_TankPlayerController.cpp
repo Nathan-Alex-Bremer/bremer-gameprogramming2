@@ -19,14 +19,21 @@ void AM1_TankPlayerController::BeginPlay()
 		EILPSubsystem->AddMappingContext(TankControllerContext, 100);
 	}
 
-	
 	GameMode = Cast<AM2_GameModeBase>(UGameplayStatics::GetGameMode(this));
+	/*
+	if (GameMode = Cast<AM2_GameModeBase>(UGameplayStatics::GetGameMode(this))) {
+		GameMode->OnGameWin.AddUObject(this, &AM1_TankPlayerController::OnGameWin);
+	}
+	*/
+	
 
 	HUDWidget = CreateWidget(this, HUDClass);
 
 	if (HUDWidget) {
 		HUDWidget->AddToViewport();
 	}
+
+	
 }
 
 void AM1_TankPlayerController::SetupInputComponent()
@@ -43,3 +50,16 @@ void AM1_TankPlayerController::PauseCallback(const FInputActionValue& Value)
 	if (IsPaused()) { SetPause(false); }
 	else { Pause(); }
 }
+
+/*
+void AM1_TankPlayerController::OnGameWin()
+{
+
+}
+
+void AM1_TankPlayerController::OnGameLose()
+{
+
+}
+*/
+
