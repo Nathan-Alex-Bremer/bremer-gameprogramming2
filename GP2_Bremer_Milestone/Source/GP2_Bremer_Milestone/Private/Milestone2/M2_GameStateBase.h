@@ -15,10 +15,10 @@ class AM2_GameStateBase : public AGameStateBase
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(VisibleAnywhere, Category = "Game Rules")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
 	float TimeRemaining = -1.f;
 
-	UPROPERTY(VisibleAnywhere, Category = "Game Rules")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
 	int32 EnemiesRemaining = -1;
 
 	// UPROPERTY(VisibleAnywhere, Category = "Game Rules")

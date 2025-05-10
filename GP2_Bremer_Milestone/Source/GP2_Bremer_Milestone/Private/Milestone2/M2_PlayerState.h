@@ -16,9 +16,9 @@ class AM2_PlayerState : public APlayerState
 	
 public:
 
-	UPROPERTY(VisibleAnywhere, Category = "Game Rules")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
 	int32 AmmoRemaining = -1;
 
-	UPROPERTY(VisibleAnywhere, Category = "Game Rules")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
 	float GasRemaining = -1.f;
 };

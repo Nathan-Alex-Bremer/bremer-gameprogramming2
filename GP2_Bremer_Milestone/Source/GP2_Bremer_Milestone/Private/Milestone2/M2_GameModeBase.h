@@ -6,6 +6,9 @@
 #include "GameFramework/GameModeBase.h"
 #include "M2_GameModeBase.generated.h"
 
+// DECLARE_MULTICAST_DELEGATE(FOnGameChangeSignature);
+
+
 class AM2_GameStateBase;
 class AM2_PlayerState;
 /**
@@ -54,4 +57,11 @@ public:
 	virtual void IncreaseEnemyCount();
 	
 	virtual void UpdateGas(bool IsBoosting);
+
+	// FOnGameChangeSignature OnGameLose;
+
+	// FOnGameChangeSignature OnGameWin;
+
+private:
+	void SetupGameComponents();
 };
