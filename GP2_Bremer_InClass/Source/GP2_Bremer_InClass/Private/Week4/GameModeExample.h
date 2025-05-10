@@ -6,6 +6,9 @@
 #include "GameFramework/GameModeBase.h"
 #include "GameModeExample.generated.h"
 
+// Delegate declarations
+DECLARE_DELEGATE(FGameOver);
+
 // Forward dec
 class AGameStateExample;
 
@@ -38,4 +41,12 @@ public:
 
 	UPROPERTY(EditAnywhere, Category = "Game Rules")
 	int32 InitialPlayerLives = 3;
+
+	// The Delegate that will broadcast when the game ends
+	FGameOver OnGameOver; // Name of instance of delegate
+
+private:
+	// Callback function bound to OnGameOver
+	// Some types of delegates, like single Delegates, can be handled by C++ directly
+	void OnGameOverCallback();
 };
