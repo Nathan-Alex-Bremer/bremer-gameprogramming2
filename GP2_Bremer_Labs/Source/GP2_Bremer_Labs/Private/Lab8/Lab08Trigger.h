@@ -6,6 +6,8 @@
 #include "GameFramework/Actor.h"
 #include "Lab08Trigger.generated.h"
 
+class UBoxComponent;
+
 UCLASS()
 class ALab08Trigger : public AActor
 {
@@ -23,4 +25,15 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+private:
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UBoxComponent> BoxComponent;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Custom Collision")
+	FCollisionProfileName CollisionProfile;
+
+private:
+	UFUNCTION()
+	void OnActorBeginOverlapCallback(AActor* OverlappedActor, AActor* OtherActor);
+	
 };

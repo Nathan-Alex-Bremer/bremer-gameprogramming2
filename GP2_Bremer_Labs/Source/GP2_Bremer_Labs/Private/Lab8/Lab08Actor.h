@@ -23,4 +23,11 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+private:
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UStaticMeshComponent> StaticMesh;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Custom Collision")
+	FCollisionProfileName CollisionProfile;
+
 };
