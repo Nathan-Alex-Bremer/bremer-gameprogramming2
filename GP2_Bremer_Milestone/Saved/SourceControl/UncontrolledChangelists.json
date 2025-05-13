@@ -34,7 +34,16 @@
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/Inputs/IMC_Milestone2_TankPawn.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/Inputs/M2_TankBoostAction.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/Inputs/M2_TankJumpAction.uasset",
-				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/BP_M2PlayerState.uasset"
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/Milestone2/BP_M2PlayerState.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/MyGame_Level1.umap",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/IMC_MyGame_PlayerController.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/IMC_MyGame_PlayerCharacter.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_Attack1Action.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Controller_PauseAction.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Controller_SwapAction.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_MoveAction.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_JumpAction.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_LookAction.uasset"
 			]
 		}
 	]
