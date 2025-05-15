@@ -8,6 +8,7 @@
 
 class AMyGame_GameStateBase;
 class AMyGame_PlayerStateBase;
+class AMyGame_PlayerCharacter;
 
 /**
  * 
@@ -34,7 +35,16 @@ private:
 public:
 	// Variables - I don't think we have any yet!
 
-private:
+public:
 	// Functions - None needed yet
+
+	void PlayerChangeHealth(int32 Player, int32 HealthChange);
 	
+	void SwapPlayer(int32 NewPlayer);
+
+	void PlayerSetCooldown(int32 Player, float Cooldown);
+
+	void SetGameState(int32 NewState);
+
+	void AddPlayerCharacter(AMyGame_PlayerCharacter* Character);
 };
