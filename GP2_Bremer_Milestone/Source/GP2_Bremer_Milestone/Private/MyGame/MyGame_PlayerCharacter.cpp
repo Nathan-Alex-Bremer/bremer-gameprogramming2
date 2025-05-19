@@ -9,6 +9,7 @@
 #include "InputActionValue.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
+#include "MyGame/MyGame_GameModeBase.h"
 
 // Sets default values
 AMyGame_PlayerCharacter::AMyGame_PlayerCharacter()
@@ -39,6 +40,8 @@ void AMyGame_PlayerCharacter::BeginPlay()
 		}
 
 	}
+
+	// Get reference to GameMode for cooldown stuff mainly
 	
 }
 
@@ -47,6 +50,30 @@ void AMyGame_PlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+	// Handle general cooldown stuff
+
+	if (Cooldown > 0.f) {
+		Cooldown -= DeltaTime;
+		if (Cooldown < 0.f) {
+			Cooldown = 0.f;
+		}
+	}
+	
+	// Update Cooldown in PlayerState
+	if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+		GameMode->PlayerSetCooldown(CharacterID, -DeltaTime);
+	}
+
+	// Handle Attack timing
+	if (CurrentAttack > 0) {
+		AttackTimer -= DeltaTime;
+		if (AttackTimer <= 0.f) {
+			AttackTimer = 0.f;
+			ResetAttack(CurrentAttack);
+			CurrentAttack = 0;
+			
+		}
+	}
 }
 
 // Called to bind functionality to input
@@ -60,6 +87,9 @@ void AMyGame_PlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerI
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AMyGame_PlayerCharacter::MoveCallback);
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AMyGame_PlayerCharacter::LookCallback);
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Triggered, this, &AMyGame_PlayerCharacter::JumpCallback);
+		EnhancedInputComponent->BindAction(Attack1Action, ETriggerEvent::Triggered, this, &AMyGame_PlayerCharacter::Attack1Callback);
+		EnhancedInputComponent->BindAction(Attack2Action, ETriggerEvent::Triggered, this, &AMyGame_PlayerCharacter::Attack2Callback);
+		EnhancedInputComponent->BindAction(Attack3Action, ETriggerEvent::Triggered, this, &AMyGame_PlayerCharacter::Attack3Callback);
 	}
 }
 
@@ -78,6 +108,11 @@ void AMyGame_PlayerCharacter::ChangeCooldown(float NewCooldown)
 	Cooldown += NewCooldown;
 }
 
+void AMyGame_PlayerCharacter::SetCharacterID(int32 NewID)
+{
+	CharacterID = NewID;
+}
+
 int32 AMyGame_PlayerCharacter::GetHealth()
 {
 	return CurrentHealth;
@@ -93,7 +128,7 @@ float AMyGame_PlayerCharacter::GetCooldown()
 	return Cooldown;
 }
 
-int32 AMyGame_PlayerCharacter::GetID()
+int32 AMyGame_PlayerCharacter::GetCharacterID()
 {
 	return CharacterID;
 }
@@ -127,5 +162,21 @@ void AMyGame_PlayerCharacter::JumpCallback(const FInputActionValue& Value)
 {
 	// ACharacter has a jump function already!
 	Jump(); // ACharacter::Jump();
+}
+
+void AMyGame_PlayerCharacter::Attack1Callback(const FInputActionValue& Value)
+{
+}
+
+void AMyGame_PlayerCharacter::Attack2Callback(const FInputActionValue& Value)
+{
+}
+
+void AMyGame_PlayerCharacter::Attack3Callback(const FInputActionValue& Value)
+{
+}
+
+void AMyGame_PlayerCharacter::ResetAttack(int32 AttackValue)
+{
 }
 
