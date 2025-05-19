@@ -43,7 +43,15 @@
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Controller_SwapAction.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_MoveAction.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_JumpAction.uasset",
-				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_LookAction.uasset"
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_LookAction.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BPMyGame_WarriorCharacter.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_Attack3Action.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Inputs/MyGame_Character_Attack2Action.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BP_MyGamePlayerController.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BP_MyGame_GameModeBase.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BPMyGame_MageCharacter.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BP_MyGame_MageProjectile2.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BP_MyGame_MageProjectile1.uasset"
 			]
 		}
 	]

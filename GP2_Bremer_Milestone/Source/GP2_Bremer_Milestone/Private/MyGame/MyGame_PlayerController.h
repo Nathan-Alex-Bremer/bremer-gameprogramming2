@@ -31,7 +31,12 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> PauseAction;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> SwapAction;
+
 private:
 	void PauseCallback(const FInputActionValue& Value);
+
+	void SwapCallback(const FInputActionValue& Value);
 
 };

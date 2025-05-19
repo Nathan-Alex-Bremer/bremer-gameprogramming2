@@ -4,6 +4,7 @@
 #include "MyGame/MyGame_PlayerController.h"
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
+#include "MyGame/MyGame_GameModeBase.h"
 
 void AMyGame_PlayerController::BeginPlay()
 {
@@ -24,6 +25,8 @@ void AMyGame_PlayerController::SetupInputComponent()
 	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(InputComponent))
 	{
 		EnhancedInputComponent->BindAction(PauseAction, ETriggerEvent::Triggered, this, &AMyGame_PlayerController::PauseCallback);
+		EnhancedInputComponent->BindAction(SwapAction, ETriggerEvent::Triggered, this, &AMyGame_PlayerController::SwapCallback);
+		UE_LOG(LogTemp, Display, TEXT("Action should be bound!"));
 	}
 }
 
@@ -34,4 +37,13 @@ void AMyGame_PlayerController::PauseCallback(const FInputActionValue& Value)
 	// APlayerController functions that pause the game
 	if (IsPaused()) { SetPause(false); }
 	else { Pause(); }
+}
+
+void AMyGame_PlayerController::SwapCallback(const FInputActionValue& Value)
+{
+	UE_LOG(LogTemp, Display, TEXT("Swap Input"));
+	if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+		GameMode->SwapPlayer();
+	}
+
 }
