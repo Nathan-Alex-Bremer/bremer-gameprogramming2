@@ -6,6 +6,13 @@
 #include "GameFramework/Character.h"
 #include "MyGame_PlayerCharacter.generated.h"
 
+class USpringArmComponent;
+class UCameraComponent;
+class UInputMappingContext;
+class UInputAction;
+class AMyGame_GameModeBase;
+struct FInputActionValue;
+
 UCLASS()
 class AMyGame_PlayerCharacter : public ACharacter
 {
@@ -26,4 +33,93 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+private:
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<USpringArmComponent> SpringArm;
+
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UCameraComponent> Camera;
+
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputMappingContext> PawnContext;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> MoveAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> LookAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> JumpAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> Attack1Action;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> Attack2Action;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> Attack3Action;
+	
+	// TODO: Just keep one reference to the GameMode if we see a big performance drain
+	/*
+	UPROPERTY(VisibleAnywhere, Category = "References")
+	TObjectPtr<AMyGame_GameModeBase> GameMode;
+	*/
+	
+
+private:
+	UPROPERTY(VisibleAnywhere, Category = "Data")
+	int32 CharacterID;
+	
+	UPROPERTY(EditAnywhere, Category = "Data")
+	int32 BaseHealth;
+
+	UPROPERTY(EditAnywhere, Category = "Data")
+	int32 CurrentHealth;
+
+	UPROPERTY(EditAnywhere, Category = "Data")
+	float Cooldown;
+
+	UPROPERTY(EditAnywhere, Category = "Data")
+	int32 State;
+
+protected:
+	UPROPERTY(VisibleAnywhere, Category = "Attack Data")
+	int32 CurrentAttack = 0;
+
+	UPROPERTY(VisibleAnywhere, Category = "Attack Data")
+	float AttackTimer = 0.f;
+
+public:
+	void ChangeHealth(int32 HealthChange);
+
+	void ChangeState(int32 StateChange);
+
+	void ChangeCooldown(float NewCooldown);
+
+	void SetCharacterID(int32 NewID);
+
+	int32 GetHealth();
+
+	int32 GetState();
+
+	float GetCooldown();
+
+	int32 GetCharacterID();
+
+private:
+	// Defining callback functions
+	// Passing in data via Value variable
+	void MoveCallback(const FInputActionValue& Value); // const = it's not being modified, & = we're passing in the object itself not a copy
+	void LookCallback(const FInputActionValue& Value);
+	void JumpCallback(const FInputActionValue& Value);
+
+protected:
+	virtual void Attack1Callback(const FInputActionValue& Value);
+	virtual void Attack2Callback(const FInputActionValue& Value);
+	virtual void Attack3Callback(const FInputActionValue& Value);
+
+	virtual void ResetAttack(int32 AttackValue);
 };

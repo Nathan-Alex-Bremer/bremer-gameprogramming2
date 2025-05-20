@@ -7,7 +7,11 @@
 #include "MyGame_GameModeBase.generated.h"
 
 class AMyGame_GameStateBase;
-class AMyGame_PlayerStateBase;
+class AMyGame_PlayerState;
+class AMyGame_PlayerController;
+class AMyGame_PlayerCharacter;
+class AMyGame_WarriorCharacter;
+class AMyGame_MageCharacter;
 
 /**
  * 
@@ -28,13 +32,46 @@ public:
 
 private:
 	// References to Game State stuff
-	AMyGame_GameStateBase* GameState;
-	AMyGame_PlayerState* PlayerState;
+	TObjectPtr<AMyGame_GameStateBase> GameState;
+	TObjectPtr<AMyGame_PlayerState> PlayerState;
+	TObjectPtr<AMyGame_PlayerController> PlayerController;
 
 public:
 	// Variables - I don't think we have any yet!
 
-private:
+public:
 	// Functions - None needed yet
+
+	void PlayerChangeHealth(int32 Player, int32 HealthChange);
 	
+	void SwapPlayer(); // TODO: See if this can be made to work with requests to swap to a specific character
+
+	void PlayerSetCooldown(int32 Player, float Cooldown);
+
+	void SetGameState(int32 NewState);
+
+	void AddPlayerCharacter(AMyGame_PlayerCharacter* Character);
+
+private:
+
+	// Character type references to spawn!
+	UPROPERTY(EditAnywhere, Category = "Character Spawning")
+	TSubclassOf<AMyGame_WarriorCharacter> WarriorCharacterType;
+
+	UPROPERTY(EditAnywhere, Category = "Character Spawning")
+	TSubclassOf<AMyGame_MageCharacter> MageCharacterType;
+
+	UPROPERTY(EditAnywhere, Category = "Character Spawning")
+	TArray<TSubclassOf<AMyGame_PlayerCharacter>> PlayerCharacterTypes;
+
+	// TODO: Some way to define an array of characters to spawn in? Would be nicer to have an array of TSubclassOf
+
+	UPROPERTY(EditAnywhere, Category = "Character Spawning")
+	FVector FirstSpawnLocation = FVector(0.f, 0.f, 0.f);
+
+	UPROPERTY(EditAnywhere, Category = "Character Spawning")
+	FRotator FirstSpawnRotation = FRotator(0.f, 0.f, 0.f);
+
+	UPROPERTY()
+	int32 CurrentID = 0;
 };
