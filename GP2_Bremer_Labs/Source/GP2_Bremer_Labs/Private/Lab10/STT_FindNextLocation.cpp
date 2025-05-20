@@ -12,8 +12,10 @@ EStateTreeRunStatus USTT_FindNextLocation::EnterState(FStateTreeExecutionContext
 	// Grab current navigation system
 	UNavigationSystemV1* NavSys = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 
-	if (NavSys && NavSys->GetRandomReachablePointInRadius(ActorLocation, WanderRadius, NewRandomLocation)) {
-		UE_LOG(LogTemp, Log, TEXT("Random Reachable Point: %s"), *NewRandomLocation.Location.ToString());
+	FNavLocation Output;
+	if (NavSys && NavSys->GetRandomReachablePointInRadius(ActorLocation, WanderRadius, Output)) {
+		UE_LOG(LogTemp, Log, TEXT("Random Reachable Point: %s"), *Output.Location.ToString());
+		NewRandomLocation = Output.Location;
 		return EStateTreeRunStatus::Succeeded;
 	}
 	else {

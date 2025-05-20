@@ -2,11 +2,11 @@
 
 #pragma once
 
-#include "CoreMinimal.h"
+#include "AI/Navigation/NavigationTypes.h"
 #include "Blueprint/StateTreeTaskBlueprintBase.h"
+#include "CoreMinimal.h"
 #include "STT_FindNextLocation.generated.h"
 
-class FNavLocation;
 /**
  * 
  */
@@ -23,7 +23,7 @@ public:
 	float WanderRadius;
 
 	UPROPERTY(EditAnywhere, Category = "Output")
-	FNavLocation NewRandomLocation;
+	FVector NewRandomLocation;
 
 public:
 	virtual EStateTreeRunStatus EnterState(FStateTreeExecutionContext& Context, const FStateTreeTransitionResult& Transition) override;

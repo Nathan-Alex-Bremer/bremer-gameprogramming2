@@ -6,12 +6,16 @@
 #include "Lab10/Lab10EnemyController.h"
 #include "Lab10/BP_Lab10Enemy.h"
 
-EStateTreeRunStatus USTE_FindCollectible::Tick(FStateTreeExecutionContext& Context, const float DeltaTime)
+void USTE_FindCollectible::Tick(FStateTreeExecutionContext& Context, const float DeltaTime)
 {
+	/*
 	if (ABP_Lab10Enemy* Enemy = Cast<ABP_Lab10Enemy>(ThisActor)) {
 		if (ALab10EnemyController* AIController = Cast<ALab10EnemyController>(Enemy->GetController()) {
+			if (AIController->bHasLineOfSight) {
 
+			}
 		}
 	}
+	*/
 	
 }

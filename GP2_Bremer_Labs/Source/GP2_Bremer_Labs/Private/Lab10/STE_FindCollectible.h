@@ -26,6 +26,6 @@ public:
 
 
 public:
-	virtual EStateTreeRunStatus Tick(FStateTreeExecutionContext& Context, const float DeltaTime) override;
+	virtual void Tick(FStateTreeExecutionContext& Context, const float DeltaTime) override;
 	
 };
