@@ -18,6 +18,9 @@ class ALab10EnemyController : public AAIController
 public:
 	ALab10EnemyController();
 	
+public:
+	// virtual void UAIPerceptionComponent::OnTargetPerceptionUpdated()
+
 private:
 	UPROPERTY(EditAnywhere, Category = "Perception")
 	TObjectPtr<UAIPerceptionComponent> Perception;
