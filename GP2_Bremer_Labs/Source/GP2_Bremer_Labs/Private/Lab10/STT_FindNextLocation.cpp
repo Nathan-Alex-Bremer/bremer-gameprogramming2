@@ -16,7 +16,7 @@ EStateTreeRunStatus USTT_FindNextLocation::EnterState(FStateTreeExecutionContext
 	if (NavSys && NavSys->GetRandomReachablePointInRadius(ActorLocation, WanderRadius, Output)) {
 		UE_LOG(LogTemp, Log, TEXT("Random Reachable Point: %s"), *Output.Location.ToString());
 		NewRandomLocation = Output.Location;
-		return EStateTreeRunStatus::Succeeded;
+		return EStateTreeRunStatus::Running;
 	}
 	else {
 		UE_LOG(LogTemp, Warning, TEXT("Failed to find a reachable point."));

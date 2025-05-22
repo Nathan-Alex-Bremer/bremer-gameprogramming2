@@ -24,4 +24,11 @@ public:
 private:
 	UPROPERTY(EditAnywhere, Category = "Perception")
 	TObjectPtr<UAIPerceptionComponent> Perception;
+
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Variables")
+	bool bHasLineOfSight = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Variables")
+	TObjectPtr<AActor> CollectibleActor;
 };

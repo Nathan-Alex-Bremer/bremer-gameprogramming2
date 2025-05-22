@@ -19,10 +19,13 @@ public:
 	TObjectPtr<AActor> ThisActor;
 
 	UPROPERTY(EditAnywhere, Category = "Output")
-	bool bPlayerFound;
+	bool bCollectibleFound;
 
 	UPROPERTY(EditAnywhere, Category = "Output")
 	TObjectPtr<AActor> FoundCollectible;
+
+	UPROPERTY(EditAnywhere, Category = "Output")
+	FVector FoundCollectibleLocation;
 
 
 public:
