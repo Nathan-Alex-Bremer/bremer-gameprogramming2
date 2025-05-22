@@ -8,14 +8,19 @@
 
 void USTE_FindCollectible::Tick(FStateTreeExecutionContext& Context, const float DeltaTime)
 {
-	/*
-	if (ABP_Lab10Enemy* Enemy = Cast<ABP_Lab10Enemy>(ThisActor)) {
-		if (ALab10EnemyController* AIController = Cast<ALab10EnemyController>(Enemy->GetController()) {
-			if (AIController->bHasLineOfSight) {
 
+	if (ABP_Lab10Enemy* Enemy = Cast<ABP_Lab10Enemy>(ThisActor)) {
+		if (ALab10EnemyController* AIController = Cast<ALab10EnemyController>(Enemy->GetController())) {
+			bCollectibleFound = AIController->bHasLineOfSight;
+			FoundCollectible = AIController->CollectibleActor;
+			if (FoundCollectible) {
+				FoundCollectibleLocation = FoundCollectible->GetActorLocation();
 			}
+			//else {
+			//	FoundCollectibleLocation = FVector(0.f, 0.f, 0.f); // TODO: Bad
+			//}
+			
 		}
 	}
-	*/
 	
 }

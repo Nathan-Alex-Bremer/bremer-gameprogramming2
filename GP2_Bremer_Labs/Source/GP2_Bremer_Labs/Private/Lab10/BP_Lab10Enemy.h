@@ -6,6 +6,8 @@
 #include "GameFramework/Character.h"
 #include "BP_Lab10Enemy.generated.h"
 
+class UStateTreeComponent;
+
 UCLASS()
 class ABP_Lab10Enemy : public ACharacter
 {
@@ -26,4 +28,7 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+public:
+	// UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Components")
+	// TObjectPtr<UStateTreeComponent> StateTree;
 };

@@ -19,7 +19,7 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<AActor> ThisActor;
 
-	UPROPERTY(EditAnywhere, Category = "Input")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "State Tree")
 	float WanderRadius;
 
 	UPROPERTY(EditAnywhere, Category = "Output")
