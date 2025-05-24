@@ -23,6 +23,9 @@ public:
 	TArray<AMyGame_PlayerCharacter*> PlayerCharacters;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
+	int32 NumPlayers;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
 	int32 CurrentPlayerHealth = -1;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")

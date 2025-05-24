@@ -47,6 +47,9 @@ void AMyGame_GameModeBase::BeginPlay()
 				
 				// Increment ID assigner variable
 				CurrentID++;
+
+				// Update number of player characters in PlayerState
+				PlayerState->NumPlayers += 1;
 			}
 
 			// Spawn in other characters manually
@@ -60,6 +63,9 @@ void AMyGame_GameModeBase::BeginPlay()
 
 					NewCharacter->SetCharacterID(CurrentID);
 					CurrentID++;
+
+					// Update number of player characters in PlayerState
+					PlayerState->NumPlayers += 1;
 
 					// Update next spawning position
 					FirstSpawnLocation.X += 100.f;
@@ -142,4 +148,15 @@ void AMyGame_GameModeBase::SetGameState(int32 NewState)
 
 void AMyGame_GameModeBase::AddPlayerCharacter(AMyGame_PlayerCharacter* Character)
 {
+}
+
+void AMyGame_GameModeBase::CheckWin(int32 CurrentSafePlayers)
+{
+	if (CurrentSafePlayers == PlayerState->NumPlayers) {
+		UE_LOG(LogTemp, Display, TEXT("All player characters have reached the end of the level!"));
+		GameState->GameStatus = 2;
+
+		// OnGameLose.Broadcast();
+		UGameplayStatics::SetGamePaused(this, true);
+	}
 }

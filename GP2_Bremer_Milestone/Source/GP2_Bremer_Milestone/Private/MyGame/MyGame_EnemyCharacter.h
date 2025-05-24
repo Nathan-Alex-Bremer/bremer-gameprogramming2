@@ -45,6 +45,18 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Hitboxes")
 	TObjectPtr<UStaticMeshComponent> AttackHitbox;
 
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UAudioComponent> AudioComponent;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> AttackSound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> HurtSound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundAttenuation> AttenuationSettings;
+
 	// Handling attack timing
 	bool bIsAttacking = false;
 	float AttackTimer = 0.f;

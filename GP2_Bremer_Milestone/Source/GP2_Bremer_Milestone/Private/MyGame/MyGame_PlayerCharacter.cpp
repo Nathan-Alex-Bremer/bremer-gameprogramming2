@@ -11,6 +11,7 @@
 #include "Camera/CameraComponent.h"
 #include "MyGame/MyGame_GameModeBase.h"
 #include "Perception/AIPerceptionStimuliSourceComponent.h"
+#include "Components/AudioComponent.h"
 
 // Sets default values
 AMyGame_PlayerCharacter::AMyGame_PlayerCharacter()
@@ -29,6 +30,9 @@ AMyGame_PlayerCharacter::AMyGame_PlayerCharacter()
 
 	// Create stimuli source so enemies can detect
 	StimuliSource = CreateDefaultSubobject<UAIPerceptionStimuliSourceComponent>(TEXT("Stimuli Source"));
+
+	AudioComponent = CreateDefaultSubobject<UAudioComponent>(TEXT("Audio Component"));
+	AudioComponent->SetupAttachment(GetRootComponent());
 
 }
 
@@ -101,6 +105,15 @@ void AMyGame_PlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerI
 void AMyGame_PlayerCharacter::ChangeHealth(int32 HealthChange)
 {
 	CurrentHealth += HealthChange;
+
+	// Play hurt sound if damaged
+	if (HealthChange < 0) {
+		// Play attack sound
+		if (HurtSound != nullptr) {
+			AudioComponent->SetSound(HurtSound);
+			AudioComponent->Play();
+		}
+	}
 }
 
 void AMyGame_PlayerCharacter::ChangeState(int32 StateChange)

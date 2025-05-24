@@ -72,6 +72,22 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "References")
 	TObjectPtr<AMyGame_GameModeBase> GameMode;
 	*/
+
+protected:
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UAudioComponent> AudioComponent;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> Attack1Sound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> Attack2Sound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> HurtSound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundAttenuation> AttenuationSettings;
 	
 
 private:

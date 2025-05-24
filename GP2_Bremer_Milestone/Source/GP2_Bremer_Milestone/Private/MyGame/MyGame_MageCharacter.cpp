@@ -5,6 +5,7 @@
 #include "MyGame/MyGame_GameModeBase.h"
 #include "MyGame/MyGame_MageProjectile1.h"
 #include "MyGame/MyGame_MageProjectile2.h"
+#include "Components/AudioComponent.h"
 
 AMyGame_MageCharacter::AMyGame_MageCharacter()
 {
@@ -44,10 +45,16 @@ void AMyGame_MageCharacter::Attack1Callback(const FInputActionValue& Value)
 			Attack1Projectile->FireInDirection(LaunchDirection);
 		}
 
+		// Play attack sound
+		if (Attack1Sound != nullptr) {
+			AudioComponent->SetSound(Attack1Sound);
+			AudioComponent->Play();
+		}
+
 		// Set current attack and cooldown
 		CurrentAttack = 1;
-		AttackTimer = 0.2f;
-		ChangeCooldown(2.f);
+		AttackTimer = 0.1f;
+		ChangeCooldown(0.3f);
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
@@ -75,10 +82,16 @@ void AMyGame_MageCharacter::Attack2Callback(const FInputActionValue& Value)
 			Attack2Projectile->FireInDirection(LaunchDirection);
 		}
 
+		// Play attack sound
+		if (Attack1Sound != nullptr) {
+			AudioComponent->SetSound(Attack2Sound);
+			AudioComponent->Play();
+		}
+
 		// Set current attack and cooldown
 		CurrentAttack = 1;
-		AttackTimer = 0.2f;
-		ChangeCooldown(2.f);
+		AttackTimer = 0.1f;
+		ChangeCooldown(0.5f);
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {

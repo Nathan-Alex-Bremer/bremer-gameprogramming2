@@ -5,6 +5,7 @@
 #include "MyGame/MyGame_GameModeBase.h"
 #include "MyGame/MyGame_EnemyCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Components/AudioComponent.h"
 
 AMyGame_WarriorCharacter::AMyGame_WarriorCharacter()
 {
@@ -21,6 +22,7 @@ AMyGame_WarriorCharacter::AMyGame_WarriorCharacter()
 	Attack2Hitbox->SetupAttachment(GetRootComponent());
 	Attack2Hitbox->SetCollisionProfileName(TEXT("NoCollision")); // Default to no collision, set to OverlapAllDynamic when active
 	Attack2Hitbox->SetVisibility(false); // Make invisible on start
+
 }
 
 void AMyGame_WarriorCharacter::BeginPlay()
@@ -48,10 +50,16 @@ void AMyGame_WarriorCharacter::Attack1Callback(const FInputActionValue& Value)
 		Attack1Hitbox->SetCollisionProfileName(TEXT("OverlapAllDynamic")); // Default to no collision, set to OverlapAllDynamic when active
 		Attack1Hitbox->SetVisibility(true); // Make invisible on start
 
+		// Play attack sound
+		if (Attack1Sound != nullptr) {
+			AudioComponent->SetSound(Attack1Sound);
+			AudioComponent->Play();
+		}
+
 		// Set current attack and cooldown
 		CurrentAttack = 1;
 		AttackTimer = 0.2f;
-		ChangeCooldown(2.f);
+		ChangeCooldown(0.25f);
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
@@ -72,10 +80,16 @@ void AMyGame_WarriorCharacter::Attack2Callback(const FInputActionValue& Value)
 		Attack2Hitbox->SetCollisionProfileName(TEXT("OverlapAllDynamic")); // Default to no collision, set to OverlapAllDynamic when active
 		Attack2Hitbox->SetVisibility(true); // Make invisible on start
 
+		// Play attack sound
+		if (Attack2Sound != nullptr) {
+			AudioComponent->SetSound(Attack2Sound);
+			AudioComponent->Play();
+		}
+
 		// Set current attack and cooldown
 		CurrentAttack = 2;
 		AttackTimer = 0.15f;
-		ChangeCooldown(3.f);
+		ChangeCooldown(0.3f);
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {

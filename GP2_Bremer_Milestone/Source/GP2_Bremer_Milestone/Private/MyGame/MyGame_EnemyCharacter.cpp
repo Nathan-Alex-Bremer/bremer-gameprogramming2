@@ -4,6 +4,7 @@
 #include "MyGame/MyGame_EnemyCharacter.h"
 #include "MyGame/MyGame_PlayerCharacter.h"
 #include "MyGame/MyGame_GameModeBase.h"
+#include "Components/AudioComponent.h"
 
 // Sets default values
 AMyGame_EnemyCharacter::AMyGame_EnemyCharacter()
@@ -14,11 +15,15 @@ AMyGame_EnemyCharacter::AMyGame_EnemyCharacter()
 	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-	// TODO: Initialize hitboxes for collision
+	// Initialize hitboxes for collision
 	AttackHitbox = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Attack Hitbox"));
 	AttackHitbox->SetupAttachment(GetRootComponent());
 	AttackHitbox->SetCollisionProfileName(TEXT("NoCollision")); // Default to no collision, set to OverlapAllDynamic when active
 	AttackHitbox->SetVisibility(false); // Make invisible on start
+
+	// Initialize Audio COmponent
+	AudioComponent = CreateDefaultSubobject<UAudioComponent>(TEXT("Audio Component"));
+	AudioComponent->SetupAttachment(GetRootComponent());
 
 }
 
@@ -85,6 +90,12 @@ void AMyGame_EnemyCharacter::Attack()
 	AttackHitbox->SetVisibility(true); // Make invisible on start
 	bIsAttacking = true;
 	AttackTimer = 0.1f;
+
+	// Play attack sound
+	if (AttackSound != nullptr) {
+		AudioComponent->SetSound(AttackSound);
+		AudioComponent->Play();
+	}
 }
 
 void AMyGame_EnemyCharacter::ChangeDamage(float DamageChange)
@@ -95,12 +106,16 @@ void AMyGame_EnemyCharacter::ChangeDamage(float DamageChange)
 	// Stun self on taking damage (TODO: If we add like a poison effect or something this should be changed)
 	if (DamageChange < 0) {
 		SetIsStunned(true);
+
+		// Play hurt sound if damaged
+		if (HurtSound != nullptr) {
+			AudioComponent->SetSound(HurtSound);
+			AudioComponent->Play();
+		}
 	}
 
-	// If Health reaches 0, destroy enemy
-	if (CurrentHealth <= 0) {
-		// TODO: Destroy enemy object
-	}
+	// Death is handled by State Tree!
+
 }
 
 bool AMyGame_EnemyCharacter::GetIsStunned()

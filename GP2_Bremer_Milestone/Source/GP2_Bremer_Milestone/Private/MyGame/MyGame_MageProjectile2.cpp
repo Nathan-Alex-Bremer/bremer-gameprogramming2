@@ -49,7 +49,7 @@ void AMyGame_MageProjectile2::OnPrimitiveComponentBeginOverlapCallback(UPrimitiv
 		// Apply damage based on hitbox type
 		if (OverlappedComponent->GetName() == TEXT("Static Mesh")) {
 			UE_LOG(LogTemp, Display, TEXT("Enemy colliding with projectile Hitbox!"));
-			Enemy->ChangeDamage(-3);
+			Enemy->ChangeDamage(-5);
 		}
 	}
 }
