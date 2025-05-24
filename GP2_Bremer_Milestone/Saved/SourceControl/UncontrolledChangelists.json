@@ -51,7 +51,12 @@
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BP_MyGame_GameModeBase.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BPMyGame_MageCharacter.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BP_MyGame_MageProjectile2.uasset",
-				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BP_MyGame_MageProjectile1.uasset"
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BP_MyGame_MageProjectile1.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BPMyGame_EnemyCharacter.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Blueprints/BP_MyGame_EnemyController.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/AI/ST_Enemy.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Widgets/WBP_MyGame_HUD.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Milestone/Content/MyGame/Widgets/WBP_MyGame_WinLose.uasset"
 			]
 		}
 	]

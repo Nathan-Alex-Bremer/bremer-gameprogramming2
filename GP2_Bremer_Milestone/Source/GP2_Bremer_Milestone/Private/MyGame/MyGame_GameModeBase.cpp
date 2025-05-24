@@ -9,6 +9,7 @@
 
 #include "MyGame/MyGame_WarriorCharacter.h"
 #include "MyGame/MyGame_MageCharacter.h"
+#include "Kismet/GameplayStatics.h"
 
 AMyGame_GameModeBase::AMyGame_GameModeBase()
 {
@@ -42,6 +43,7 @@ void AMyGame_GameModeBase::BeginPlay()
 				PlayerState->CurrentPlayerHealth = DefaultPlayerCharacter->GetHealth();
 				PlayerState->CurrentPlayerCooldown = DefaultPlayerCharacter->GetCooldown();
 				PlayerState->CurrentPlayerState = DefaultPlayerCharacter->GetState();
+				PlayerState->CurrentPlayerClass = DefaultPlayerCharacter->GetClass();
 				
 				// Increment ID assigner variable
 				CurrentID++;
@@ -79,12 +81,20 @@ void AMyGame_GameModeBase::PlayerChangeHealth(int32 Player, int32 HealthChange)
 {
 	AMyGame_PlayerCharacter* ChangePlayer = PlayerState->PlayerCharacters[Player];
 	ChangePlayer->ChangeHealth(HealthChange);
+	UE_LOG(LogTemp, Display, TEXT("Player %d Health: %d"), ChangePlayer->GetCharacterID(), ChangePlayer->GetHealth());
 
 	if (PlayerState->ActivePlayer == ChangePlayer->GetCharacterID()) {
 		PlayerState->CurrentPlayerHealth += HealthChange;
 	}
 
 	// TODO: Handle case where character dies!
+	if (ChangePlayer->GetHealth() <= 0) {
+		UE_LOG(LogTemp, Display, TEXT("A player has died!"));
+		GameState->GameStatus = 1;
+
+		// OnGameLose.Broadcast();
+		UGameplayStatics::SetGamePaused(this, true);
+	}
 }
 
 void AMyGame_GameModeBase::SwapPlayer()
@@ -102,6 +112,7 @@ void AMyGame_GameModeBase::SwapPlayer()
 		PlayerState->CurrentPlayerHealth = NewPlayerCharacter->GetHealth();
 		PlayerState->CurrentPlayerCooldown = NewPlayerCharacter->GetCooldown();
 		PlayerState->CurrentPlayerState = NewPlayerCharacter->GetState();
+		PlayerState->CurrentPlayerClass = NewPlayerCharacter->GetClass();
 	}
 }
 
@@ -117,7 +128,7 @@ void AMyGame_GameModeBase::PlayerSetCooldown(int32 Player, float Cooldown)
 	
 
 	if (PlayerState->ActivePlayer == ChangePlayer->GetCharacterID()) {
-		PlayerState->CurrentPlayerCooldown += Cooldown;
+		PlayerState->CurrentPlayerCooldown = Cooldown;
 	}
 }
 

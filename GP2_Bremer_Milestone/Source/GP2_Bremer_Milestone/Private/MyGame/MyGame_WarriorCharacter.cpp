@@ -3,6 +3,8 @@
 
 #include "MyGame/MyGame_WarriorCharacter.h"
 #include "MyGame/MyGame_GameModeBase.h"
+#include "MyGame/MyGame_EnemyCharacter.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 AMyGame_WarriorCharacter::AMyGame_WarriorCharacter()
 {
@@ -24,6 +26,10 @@ AMyGame_WarriorCharacter::AMyGame_WarriorCharacter()
 void AMyGame_WarriorCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Set up collision callback
+	Attack1Hitbox->OnComponentBeginOverlap.AddDynamic(this, &AMyGame_WarriorCharacter::OnPrimitiveComponentBeginOverlapCallback);
+	Attack2Hitbox->OnComponentBeginOverlap.AddDynamic(this, &AMyGame_WarriorCharacter::OnPrimitiveComponentBeginOverlapCallback);
 }
 
 void AMyGame_WarriorCharacter::Tick(float DeltaTime)
@@ -99,5 +105,24 @@ void AMyGame_WarriorCharacter::ResetAttack(int32 AttackValue)
 		break;
 	default:
 		break; // TODO: Figure out what to do with Case 3
+	}
+}
+
+void AMyGame_WarriorCharacter::OnPrimitiveComponentBeginOverlapCallback(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	// TODO: Check that enemy 
+	// If other actor is enemy
+	if (AMyGame_EnemyCharacter* Enemy = Cast<AMyGame_EnemyCharacter>(OtherActor)) {
+		// Apply damage based on hitbox type
+		if (OverlappedComponent->GetName() == TEXT("Attack 1 Hitbox")) {
+			UE_LOG(LogTemp, Display, TEXT("Enemy colliding with Attack 1 Hitbox!"));
+			Enemy->ChangeDamage(-3);
+			Enemy->FindComponentByClass<UCharacterMovementComponent>()->AddImpulse(GetActorForwardVector() * FVector(300.0f, 300.0f, 0.0f) + FVector(0.0f, 0.0f, 150.0f), true);
+		}
+		if (OverlappedComponent->GetName() == TEXT("Attack 2 Hitbox")) {
+			UE_LOG(LogTemp, Display, TEXT("Enemy colliding with Attack 2 Hitbox!"));
+			Enemy->ChangeDamage(-5);
+			Enemy->FindComponentByClass<UCharacterMovementComponent>()->AddImpulse(GetActorForwardVector() * FVector(450.0f, 450.0f, 0.0f) + FVector(0.0f, 0.0f, 120.0f), true);
+		}
 	}
 }

@@ -3,6 +3,7 @@
 
 #include "MyGame/MyGame_MageProjectile2.h"
 #include "GameFramework/ProjectileMovementComponent.h"
+#include "MyGame/MyGame_EnemyCharacter.h"
 
 // Sets default values
 AMyGame_MageProjectile2::AMyGame_MageProjectile2()
@@ -23,6 +24,9 @@ AMyGame_MageProjectile2::AMyGame_MageProjectile2()
 void AMyGame_MageProjectile2::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Set up collision callback
+	StaticMesh->OnComponentBeginOverlap.AddDynamic(this, &AMyGame_MageProjectile2::OnPrimitiveComponentBeginOverlapCallback);
 	
 }
 
@@ -36,5 +40,17 @@ void AMyGame_MageProjectile2::Tick(float DeltaTime)
 void AMyGame_MageProjectile2::FireInDirection(const FVector& ShootDirection)
 {
 	ProjectileMovement->Velocity = ShootDirection * MoveSpeed;
+}
+
+void AMyGame_MageProjectile2::OnPrimitiveComponentBeginOverlapCallback(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	// If other actor is enemy
+	if (AMyGame_EnemyCharacter* Enemy = Cast<AMyGame_EnemyCharacter>(OtherActor)) {
+		// Apply damage based on hitbox type
+		if (OverlappedComponent->GetName() == TEXT("Static Mesh")) {
+			UE_LOG(LogTemp, Display, TEXT("Enemy colliding with projectile Hitbox!"));
+			Enemy->ChangeDamage(-3);
+		}
+	}
 }
 

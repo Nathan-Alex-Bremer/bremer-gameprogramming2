@@ -10,6 +10,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
 #include "MyGame/MyGame_GameModeBase.h"
+#include "Perception/AIPerceptionStimuliSourceComponent.h"
 
 // Sets default values
 AMyGame_PlayerCharacter::AMyGame_PlayerCharacter()
@@ -25,6 +26,9 @@ AMyGame_PlayerCharacter::AMyGame_PlayerCharacter()
 	// Create Camera and attach it to SpringArm
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(SpringArm);
+
+	// Create stimuli source so enemies can detect
+	StimuliSource = CreateDefaultSubobject<UAIPerceptionStimuliSourceComponent>(TEXT("Stimuli Source"));
 
 }
 
@@ -54,14 +58,15 @@ void AMyGame_PlayerCharacter::Tick(float DeltaTime)
 
 	if (Cooldown > 0.f) {
 		Cooldown -= DeltaTime;
+
 		if (Cooldown < 0.f) {
 			Cooldown = 0.f;
 		}
-	}
-	
-	// Update Cooldown in PlayerState
-	if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
-		GameMode->PlayerSetCooldown(CharacterID, -DeltaTime);
+
+		// Update Cooldown in PlayerState
+		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+			GameMode->PlayerSetCooldown(CharacterID, Cooldown);
+		}
 	}
 
 	// Handle Attack timing
@@ -131,6 +136,16 @@ float AMyGame_PlayerCharacter::GetCooldown()
 int32 AMyGame_PlayerCharacter::GetCharacterID()
 {
 	return CharacterID;
+}
+
+void AMyGame_PlayerCharacter::SetClass(FString NewClass)
+{
+	PlayerClass = NewClass;
+}
+
+FString AMyGame_PlayerCharacter::GetClass()
+{
+	return PlayerClass;
 }
 
 void AMyGame_PlayerCharacter::MoveCallback(const FInputActionValue& Value)

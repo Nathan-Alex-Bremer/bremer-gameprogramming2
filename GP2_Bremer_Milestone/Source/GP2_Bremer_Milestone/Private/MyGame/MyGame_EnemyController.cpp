@@ -2,6 +2,7 @@
 
 
 #include "MyGame/MyGame_EnemyController.h"
+#include "Perception/AIPerceptionComponent.h"
 
 AMyGame_EnemyController::AMyGame_EnemyController()
 {

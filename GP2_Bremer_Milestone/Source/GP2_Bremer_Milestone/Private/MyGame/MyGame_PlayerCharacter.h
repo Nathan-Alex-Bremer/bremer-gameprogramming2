@@ -12,6 +12,7 @@ class UInputMappingContext;
 class UInputAction;
 class AMyGame_GameModeBase;
 struct FInputActionValue;
+class UAIPerceptionStimuliSourceComponent;
 
 UCLASS()
 class AMyGame_PlayerCharacter : public ACharacter
@@ -32,6 +33,10 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+public:
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UAIPerceptionStimuliSourceComponent> StimuliSource;
 
 private:
 	UPROPERTY(EditAnywhere, Category = "Components")
@@ -85,6 +90,9 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Data")
 	int32 State;
 
+	UPROPERTY(EditAnywhere, Category = "Data")
+	FString PlayerClass;
+
 protected:
 	UPROPERTY(VisibleAnywhere, Category = "Attack Data")
 	int32 CurrentAttack = 0;
@@ -108,6 +116,10 @@ public:
 	float GetCooldown();
 
 	int32 GetCharacterID();
+
+	void SetClass(FString NewClass);
+
+	FString GetClass();
 
 private:
 	// Defining callback functions

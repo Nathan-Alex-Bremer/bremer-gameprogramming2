@@ -30,4 +30,7 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
 	int32 CurrentPlayerState = -1;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
+	FString CurrentPlayerClass = "";
 };

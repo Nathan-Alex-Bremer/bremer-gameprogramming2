@@ -35,6 +35,19 @@ private:
 	TObjectPtr<UInputAction> SwapAction;
 
 private:
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UUserWidget> HUDClass;
+
+	UPROPERTY()
+	TObjectPtr<UUserWidget> HUDWidget;
+
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UUserWidget> WinLossClass;
+
+	UPROPERTY()
+	TObjectPtr<UUserWidget> WinLossWidget;
+
+private:
 	void PauseCallback(const FInputActionValue& Value);
 
 	void SwapCallback(const FInputActionValue& Value);
