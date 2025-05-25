@@ -166,13 +166,16 @@ void AMyGame_PlayerCharacter::MoveCallback(const FInputActionValue& Value)
 	FVector2D MoveInput = Value.Get<FVector2D>();
 
 	// Get the relative forward and right axes of ControlRotation
-	FVector ForwardDirection = FRotationMatrix(Controller->GetControlRotation()).GetScaledAxis(EAxis::X);
-	FVector RightDirection = FRotationMatrix(Controller->GetControlRotation()).GetScaledAxis(EAxis::Y);
+	if (IsValid(Controller)) {
+		FVector ForwardDirection = FRotationMatrix(Controller->GetControlRotation()).GetScaledAxis(EAxis::X);
+		FVector RightDirection = FRotationMatrix(Controller->GetControlRotation()).GetScaledAxis(EAxis::Y);
 
-	// Add movement
+		// Add movement
 	// Since right is Y axis, we're using A and D to move along right axis, but we stored that in X axis of our movement vector, so there's a bit of a swap!
-	AddMovementInput(ForwardDirection, MoveInput.Y);
-	AddMovementInput(RightDirection, MoveInput.X);
+		AddMovementInput(ForwardDirection, MoveInput.Y);
+		AddMovementInput(RightDirection, MoveInput.X);
+	}
+	
 }
 
 void AMyGame_PlayerCharacter::LookCallback(const FInputActionValue& Value)
