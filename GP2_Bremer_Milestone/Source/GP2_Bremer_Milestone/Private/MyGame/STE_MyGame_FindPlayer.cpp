@@ -7,6 +7,8 @@
 
 void USTE_MyGame_FindPlayer::Tick(FStateTreeExecutionContext& Context, const float DeltaTime)
 {
+	Super::Tick(Context, DeltaTime);
+
 	if (AMyGame_EnemyCharacter* Enemy = Cast<AMyGame_EnemyCharacter>(ThisActor)) {
 		if (AMyGame_EnemyController* AIController = Cast<AMyGame_EnemyController>(Enemy->GetController())) {
 			bPlayerFound = AIController->bHasLineOfSight;

@@ -3,6 +3,8 @@
 
 #include "MyGame/MyGame_MageProjectile1.h"
 #include "GameFramework/ProjectileMovementComponent.h"
+#include "MyGame/MyGame_EnemyCharacter.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 // Sets default values
 AMyGame_MageProjectile1::AMyGame_MageProjectile1()
@@ -23,6 +25,8 @@ AMyGame_MageProjectile1::AMyGame_MageProjectile1()
 void AMyGame_MageProjectile1::BeginPlay()
 {
 	Super::BeginPlay();
+
+	StaticMesh->OnComponentHit.AddDynamic(this, &AMyGame_MageProjectile1::OnHit);
 	
 }
 
@@ -36,5 +40,16 @@ void AMyGame_MageProjectile1::Tick(float DeltaTime)
 void AMyGame_MageProjectile1::FireInDirection(const FVector& ShootDirection)
 {
 	ProjectileMovement->Velocity = ShootDirection * MoveSpeed;
+}
+
+void AMyGame_MageProjectile1::OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
+{
+	if (AMyGame_EnemyCharacter* Enemy = Cast<AMyGame_EnemyCharacter>(OtherActor)) {
+		Enemy->ChangeDamage(-3);
+		Enemy->FindComponentByClass<UCharacterMovementComponent>()->AddImpulse(GetActorForwardVector() * FVector(300.0f, 300.0f, 0.0f) + FVector(0.0f, 0.0f, 150.0f), true);
+	}
+
+	// Destroy projectile, even if it didn't hit an enemy
+	Destroy();
 }
 

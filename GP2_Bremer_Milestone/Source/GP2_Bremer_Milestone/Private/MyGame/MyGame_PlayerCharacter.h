@@ -12,6 +12,7 @@ class UInputMappingContext;
 class UInputAction;
 class AMyGame_GameModeBase;
 struct FInputActionValue;
+class UAIPerceptionStimuliSourceComponent;
 
 UCLASS()
 class AMyGame_PlayerCharacter : public ACharacter
@@ -32,6 +33,10 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+public:
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UAIPerceptionStimuliSourceComponent> StimuliSource;
 
 private:
 	UPROPERTY(EditAnywhere, Category = "Components")
@@ -67,6 +72,22 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "References")
 	TObjectPtr<AMyGame_GameModeBase> GameMode;
 	*/
+
+protected:
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UAudioComponent> AudioComponent;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> Attack1Sound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> Attack2Sound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> HurtSound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundAttenuation> AttenuationSettings;
 	
 
 private:
@@ -84,6 +105,9 @@ private:
 
 	UPROPERTY(EditAnywhere, Category = "Data")
 	int32 State;
+
+	UPROPERTY(EditAnywhere, Category = "Data")
+	FString PlayerClass;
 
 protected:
 	UPROPERTY(VisibleAnywhere, Category = "Attack Data")
@@ -108,6 +132,10 @@ public:
 	float GetCooldown();
 
 	int32 GetCharacterID();
+
+	void SetClass(FString NewClass);
+
+	FString GetClass();
 
 private:
 	// Defining callback functions

@@ -27,15 +27,75 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 private:
+	UFUNCTION()
+	void OnPrimitiveComponentBeginOverlapCallback(UPrimitiveComponent* OverlappedComponent,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex,
+		bool bFromSweep,
+		const FHitResult& SweepResult);
+
+	UFUNCTION()
+	void ResetAttack();
+
+
+
+private:
 	// Unique components (hitboxes)
 	UPROPERTY(EditAnywhere, Category = "Hitboxes")
 	TObjectPtr<UStaticMeshComponent> AttackHitbox;
+
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<UAudioComponent> AudioComponent;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> AttackSound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> HurtSound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundAttenuation> AttenuationSettings;
+
+	// Handling attack timing
+	bool bIsAttacking = false;
+	float AttackTimer = 0.f;
+
+	bool bIsStunned = false;
+	UPROPERTY(EditAnywhere, Category = "Stats")
+	float StunLength = 1.0f;
 
 public:
 	UPROPERTY(EditAnywhere, Category = "Stats")
 	int32 BaseHealth = 10;
 
-	UPROPERTY(VisibleAnywhere, Category = "Stats")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stats")
 	int32 CurrentHealth;
+
+
+public:
+
+	// Custom Functions
+
+	UFUNCTION()
+	void Attack();
+
+	UFUNCTION()
+	void ChangeDamage(float DamageChange);
+
+	UFUNCTION()
+	bool GetIsStunned();
+
+	UFUNCTION()
+	void SetIsStunned(bool Stun);
+
+	UFUNCTION()
+	float GetStunLength();
+
+	UFUNCTION()
+	void DelayedDestroy();
+
+	UFUNCTION()
+	void DestroySelf();
 
 };

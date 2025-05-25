@@ -10,6 +10,8 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
 #include "MyGame/MyGame_GameModeBase.h"
+#include "Perception/AIPerceptionStimuliSourceComponent.h"
+#include "Components/AudioComponent.h"
 
 // Sets default values
 AMyGame_PlayerCharacter::AMyGame_PlayerCharacter()
@@ -25,6 +27,12 @@ AMyGame_PlayerCharacter::AMyGame_PlayerCharacter()
 	// Create Camera and attach it to SpringArm
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(SpringArm);
+
+	// Create stimuli source so enemies can detect
+	StimuliSource = CreateDefaultSubobject<UAIPerceptionStimuliSourceComponent>(TEXT("Stimuli Source"));
+
+	AudioComponent = CreateDefaultSubobject<UAudioComponent>(TEXT("Audio Component"));
+	AudioComponent->SetupAttachment(GetRootComponent());
 
 }
 
@@ -54,14 +62,15 @@ void AMyGame_PlayerCharacter::Tick(float DeltaTime)
 
 	if (Cooldown > 0.f) {
 		Cooldown -= DeltaTime;
+
 		if (Cooldown < 0.f) {
 			Cooldown = 0.f;
 		}
-	}
-	
-	// Update Cooldown in PlayerState
-	if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
-		GameMode->PlayerSetCooldown(CharacterID, -DeltaTime);
+
+		// Update Cooldown in PlayerState
+		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+			GameMode->PlayerSetCooldown(CharacterID, Cooldown);
+		}
 	}
 
 	// Handle Attack timing
@@ -96,6 +105,15 @@ void AMyGame_PlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerI
 void AMyGame_PlayerCharacter::ChangeHealth(int32 HealthChange)
 {
 	CurrentHealth += HealthChange;
+
+	// Play hurt sound if damaged
+	if (HealthChange < 0) {
+		// Play attack sound
+		if (HurtSound != nullptr) {
+			AudioComponent->SetSound(HurtSound);
+			AudioComponent->Play();
+		}
+	}
 }
 
 void AMyGame_PlayerCharacter::ChangeState(int32 StateChange)
@@ -133,18 +151,31 @@ int32 AMyGame_PlayerCharacter::GetCharacterID()
 	return CharacterID;
 }
 
+void AMyGame_PlayerCharacter::SetClass(FString NewClass)
+{
+	PlayerClass = NewClass;
+}
+
+FString AMyGame_PlayerCharacter::GetClass()
+{
+	return PlayerClass;
+}
+
 void AMyGame_PlayerCharacter::MoveCallback(const FInputActionValue& Value)
 {
 	FVector2D MoveInput = Value.Get<FVector2D>();
 
 	// Get the relative forward and right axes of ControlRotation
-	FVector ForwardDirection = FRotationMatrix(Controller->GetControlRotation()).GetScaledAxis(EAxis::X);
-	FVector RightDirection = FRotationMatrix(Controller->GetControlRotation()).GetScaledAxis(EAxis::Y);
+	if (IsValid(Controller)) {
+		FVector ForwardDirection = FRotationMatrix(Controller->GetControlRotation()).GetScaledAxis(EAxis::X);
+		FVector RightDirection = FRotationMatrix(Controller->GetControlRotation()).GetScaledAxis(EAxis::Y);
 
-	// Add movement
+		// Add movement
 	// Since right is Y axis, we're using A and D to move along right axis, but we stored that in X axis of our movement vector, so there's a bit of a swap!
-	AddMovementInput(ForwardDirection, MoveInput.Y);
-	AddMovementInput(RightDirection, MoveInput.X);
+		AddMovementInput(ForwardDirection, MoveInput.Y);
+		AddMovementInput(RightDirection, MoveInput.X);
+	}
+	
 }
 
 void AMyGame_PlayerCharacter::LookCallback(const FInputActionValue& Value)

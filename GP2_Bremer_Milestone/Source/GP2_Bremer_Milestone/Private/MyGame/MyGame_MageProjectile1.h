@@ -36,6 +36,10 @@ private:
 	TObjectPtr<UProjectileMovementComponent> ProjectileMovement;
 
 	UPROPERTY(EditAnywhere, Category = "Movement")
-	float MoveSpeed = 300.f;
+	float MoveSpeed = 1000.f;
+
+private:
+	UFUNCTION()
+	void OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
 
 };

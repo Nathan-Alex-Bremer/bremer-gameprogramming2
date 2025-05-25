@@ -5,6 +5,8 @@
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
 #include "MyGame/MyGame_GameModeBase.h"
+#include "Kismet/GameplayStatics.h"
+#include "Blueprint/UserWidget.h"
 
 void AMyGame_PlayerController::BeginPlay()
 {
@@ -15,6 +17,20 @@ void AMyGame_PlayerController::BeginPlay()
 	{
 		// Use subsystem to add our mapping context with a higher priority this time
 		EILPSubsystem->AddMappingContext(ControllerContext, 100);
+	}
+
+	// Set up HUD
+	HUDWidget = CreateWidget(this, HUDClass);
+
+	if (HUDWidget) {
+		HUDWidget->AddToViewport();
+	}
+
+	// Set up win/loss screen
+	WinLossWidget = CreateWidget(this, WinLossClass);
+
+	if (WinLossWidget) {
+		WinLossWidget->AddToViewport();
 	}
 }
 

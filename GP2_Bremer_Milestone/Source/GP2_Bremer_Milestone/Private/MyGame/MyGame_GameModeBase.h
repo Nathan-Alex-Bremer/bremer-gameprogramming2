@@ -52,6 +52,8 @@ public:
 
 	void AddPlayerCharacter(AMyGame_PlayerCharacter* Character);
 
+	void CheckWin(int32 CurrentSafePlayers);
+
 private:
 
 	// Character type references to spawn!

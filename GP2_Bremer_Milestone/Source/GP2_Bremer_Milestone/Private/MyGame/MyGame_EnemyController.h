@@ -27,5 +27,8 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Variables")
 	TObjectPtr<AActor> PlayerActor;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Variables")
+	float LineOfSightTimer = 5.f;
 	
 };

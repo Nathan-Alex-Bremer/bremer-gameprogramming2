@@ -9,6 +9,7 @@
 
 #include "MyGame/MyGame_WarriorCharacter.h"
 #include "MyGame/MyGame_MageCharacter.h"
+#include "Kismet/GameplayStatics.h"
 
 AMyGame_GameModeBase::AMyGame_GameModeBase()
 {
@@ -42,9 +43,13 @@ void AMyGame_GameModeBase::BeginPlay()
 				PlayerState->CurrentPlayerHealth = DefaultPlayerCharacter->GetHealth();
 				PlayerState->CurrentPlayerCooldown = DefaultPlayerCharacter->GetCooldown();
 				PlayerState->CurrentPlayerState = DefaultPlayerCharacter->GetState();
+				PlayerState->CurrentPlayerClass = DefaultPlayerCharacter->GetClass();
 				
 				// Increment ID assigner variable
 				CurrentID++;
+
+				// Update number of player characters in PlayerState
+				PlayerState->NumPlayers += 1;
 			}
 
 			// Spawn in other characters manually
@@ -58,6 +63,9 @@ void AMyGame_GameModeBase::BeginPlay()
 
 					NewCharacter->SetCharacterID(CurrentID);
 					CurrentID++;
+
+					// Update number of player characters in PlayerState
+					PlayerState->NumPlayers += 1;
 
 					// Update next spawning position
 					FirstSpawnLocation.X += 100.f;
@@ -79,12 +87,20 @@ void AMyGame_GameModeBase::PlayerChangeHealth(int32 Player, int32 HealthChange)
 {
 	AMyGame_PlayerCharacter* ChangePlayer = PlayerState->PlayerCharacters[Player];
 	ChangePlayer->ChangeHealth(HealthChange);
+	UE_LOG(LogTemp, Display, TEXT("Player %d Health: %d"), ChangePlayer->GetCharacterID(), ChangePlayer->GetHealth());
 
 	if (PlayerState->ActivePlayer == ChangePlayer->GetCharacterID()) {
 		PlayerState->CurrentPlayerHealth += HealthChange;
 	}
 
 	// TODO: Handle case where character dies!
+	if (ChangePlayer->GetHealth() <= 0) {
+		UE_LOG(LogTemp, Display, TEXT("A player has died!"));
+		GameState->GameStatus = 1;
+
+		// OnGameLose.Broadcast();
+		UGameplayStatics::SetGamePaused(this, true);
+	}
 }
 
 void AMyGame_GameModeBase::SwapPlayer()
@@ -102,6 +118,7 @@ void AMyGame_GameModeBase::SwapPlayer()
 		PlayerState->CurrentPlayerHealth = NewPlayerCharacter->GetHealth();
 		PlayerState->CurrentPlayerCooldown = NewPlayerCharacter->GetCooldown();
 		PlayerState->CurrentPlayerState = NewPlayerCharacter->GetState();
+		PlayerState->CurrentPlayerClass = NewPlayerCharacter->GetClass();
 	}
 }
 
@@ -117,7 +134,7 @@ void AMyGame_GameModeBase::PlayerSetCooldown(int32 Player, float Cooldown)
 	
 
 	if (PlayerState->ActivePlayer == ChangePlayer->GetCharacterID()) {
-		PlayerState->CurrentPlayerCooldown += Cooldown;
+		PlayerState->CurrentPlayerCooldown = Cooldown;
 	}
 }
 
@@ -131,4 +148,15 @@ void AMyGame_GameModeBase::SetGameState(int32 NewState)
 
 void AMyGame_GameModeBase::AddPlayerCharacter(AMyGame_PlayerCharacter* Character)
 {
+}
+
+void AMyGame_GameModeBase::CheckWin(int32 CurrentSafePlayers)
+{
+	if (CurrentSafePlayers == PlayerState->NumPlayers) {
+		UE_LOG(LogTemp, Display, TEXT("All player characters have reached the end of the level!"));
+		GameState->GameStatus = 2;
+
+		// OnGameLose.Broadcast();
+		UGameplayStatics::SetGamePaused(this, true);
+	}
 }
