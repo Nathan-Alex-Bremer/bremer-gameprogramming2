@@ -67,12 +67,15 @@ void AMyGame_EnemyCharacter::OnPrimitiveComponentBeginOverlapCallback(UPrimitive
 	// TODO: Check that enemy 
 	// If other actor is enemy
 	if (AMyGame_PlayerCharacter* Player = Cast<AMyGame_PlayerCharacter>(OtherActor)) {
-		// Apply damage based on hitbox type
-		if (OverlappedComponent->GetName() == TEXT("Attack Hitbox")) {
-			// Update Health via GameMode
-			if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
-				UE_LOG(LogTemp, Display, TEXT("Player colliding with Enemy attack hitbox!"));
-				GameMode->PlayerChangeHealth(Player->GetCharacterID(), -3);
+		// Make sure we're colliding with the target's body and not their hitbox!
+		if (OtherComp->GetName() == TEXT("CapsuleComponent")) {
+			// Apply damage based on hitbox type
+			if (OverlappedComponent->GetName() == TEXT("Attack Hitbox")) {
+				// Update Health via GameMode
+				if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+					UE_LOG(LogTemp, Display, TEXT("Player colliding with Enemy attack hitbox!"));
+					GameMode->PlayerChangeHealth(Player->GetCharacterID(), -3);
+				}
 			}
 		}
 	}
