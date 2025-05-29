@@ -12,6 +12,7 @@ class UInputAction;
 struct FInputActionValue;
 class USpringArmComponent;
 class UCameraComponent;
+class UAnimMontage;
 
 UCLASS()
 class ALab12Character : public ACharacter
@@ -39,6 +40,9 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<UCameraComponent> Camera;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Components")
+	TObjectPtr<UAnimMontage> FireReloadMontage;
+
 #pragma region Inputs
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
@@ -50,7 +54,18 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> LookAction;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> FireAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> ReloadAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> SprintAction;
+
 #pragma endregion
+
+	bool bIsSprinting = false;
 
 private:
 #pragma region Input Callbacks
@@ -58,6 +73,10 @@ private:
 	// Function used as a callback from an Input Action event
 	void MoveCallback(const FInputActionValue& Value);
 	void LookCallback(const FInputActionValue& Value);
+	void FireCallback(const FInputActionValue& Value);
+	void ReloadCallback(const FInputActionValue& Value);
+	void SprintOngoingCallback(const FInputActionValue& Value);
+	void SprintTriggeredCallback(const FInputActionValue& Value);
 
 #pragma endregion
 
