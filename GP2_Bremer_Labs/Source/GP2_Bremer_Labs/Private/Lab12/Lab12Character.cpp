@@ -8,6 +8,8 @@
 #include "InputActionValue.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
+#include "Animation/AnimMontage.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 
 // Sets default values
@@ -58,6 +60,10 @@ void ALab12Character::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
         // Bind Input Actions to Callback Functions
         EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ALab12Character::MoveCallback);
         EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &ALab12Character::LookCallback);
+        EnhancedInputComponent->BindAction(FireAction, ETriggerEvent::Triggered, this, &ALab12Character::FireCallback);
+        EnhancedInputComponent->BindAction(ReloadAction, ETriggerEvent::Triggered, this, &ALab12Character::ReloadCallback);
+        EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Ongoing, this, &ALab12Character::SprintOngoingCallback);
+        EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Triggered, this, &ALab12Character::SprintTriggeredCallback);
     }
 
 }
@@ -85,4 +91,33 @@ void ALab12Character::LookCallback(const FInputActionValue& Value)
 
     // LookRight
     AddControllerYawInput(LookInput.X);
+}
+
+void ALab12Character::FireCallback(const FInputActionValue& Value)
+{
+    if (IsValid(FireReloadMontage)) {
+        ACharacter::PlayAnimMontage(FireReloadMontage, 1.0f, TEXT("Fire"));
+    }
+}
+
+void ALab12Character::ReloadCallback(const FInputActionValue& Value)
+{
+    if (IsValid(FireReloadMontage)) {
+        ACharacter::PlayAnimMontage(FireReloadMontage, 1.0f, TEXT("Reload"));
+    }
+    
+}
+
+void ALab12Character::SprintOngoingCallback(const FInputActionValue& Value)
+{
+    if (not bIsSprinting) {
+        bIsSprinting = true;
+        GetCharacterMovement()->MaxWalkSpeed = 600.f;
+    }
+}
+
+void ALab12Character::SprintTriggeredCallback(const FInputActionValue& Value)
+{
+    bIsSprinting = false;
+    GetCharacterMovement()->MaxWalkSpeed = 250.f;
 }
