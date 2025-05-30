@@ -36,6 +36,9 @@ public:
 	UFUNCTION(Category = "Quest")
 	void StartQuest();
 
+	UFUNCTION(BlueprintPure, Category = "Quest")
+	virtual TArray<UObjectiveData*> GetObjectives() const { return Objectives; }
+
 private:
 	UPROPERTY(EditDefaultsOnly, Category = "Quest")
 	EProgressStatus QuestProgress = EProgressStatus::Inactive;
