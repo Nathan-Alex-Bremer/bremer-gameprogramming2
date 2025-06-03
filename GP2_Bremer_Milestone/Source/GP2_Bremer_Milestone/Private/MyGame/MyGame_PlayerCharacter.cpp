@@ -99,6 +99,7 @@ void AMyGame_PlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerI
 		EnhancedInputComponent->BindAction(Attack1Action, ETriggerEvent::Triggered, this, &AMyGame_PlayerCharacter::Attack1Callback);
 		EnhancedInputComponent->BindAction(Attack2Action, ETriggerEvent::Triggered, this, &AMyGame_PlayerCharacter::Attack2Callback);
 		EnhancedInputComponent->BindAction(Attack3Action, ETriggerEvent::Triggered, this, &AMyGame_PlayerCharacter::Attack3Callback);
+		EnhancedInputComponent->BindAction(Attack3Action, ETriggerEvent::Ongoing, this, &AMyGame_PlayerCharacter::Attack3OngoingCallback);
 	}
 }
 
@@ -204,6 +205,10 @@ void AMyGame_PlayerCharacter::Attack2Callback(const FInputActionValue& Value)
 }
 
 void AMyGame_PlayerCharacter::Attack3Callback(const FInputActionValue& Value)
+{
+}
+
+void AMyGame_PlayerCharacter::Attack3OngoingCallback(const FInputActionValue& Value)
 {
 }
 

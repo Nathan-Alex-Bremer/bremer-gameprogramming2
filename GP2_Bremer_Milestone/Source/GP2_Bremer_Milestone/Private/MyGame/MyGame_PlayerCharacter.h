@@ -148,6 +148,7 @@ protected:
 	virtual void Attack1Callback(const FInputActionValue& Value);
 	virtual void Attack2Callback(const FInputActionValue& Value);
 	virtual void Attack3Callback(const FInputActionValue& Value);
+	virtual void Attack3OngoingCallback(const FInputActionValue& Value); // Until I can figure out why this doesn't work in Warrior definition
 
 	virtual void ResetAttack(int32 AttackValue);
 };

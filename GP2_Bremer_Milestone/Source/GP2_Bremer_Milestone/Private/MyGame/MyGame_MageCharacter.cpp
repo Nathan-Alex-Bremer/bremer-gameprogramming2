@@ -54,7 +54,7 @@ void AMyGame_MageCharacter::Attack1Callback(const FInputActionValue& Value)
 		// Set current attack and cooldown
 		CurrentAttack = 1;
 		AttackTimer = 0.1f;
-		ChangeCooldown(0.3f);
+		ChangeCooldown(0.4f);
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
@@ -91,7 +91,7 @@ void AMyGame_MageCharacter::Attack2Callback(const FInputActionValue& Value)
 		// Set current attack and cooldown
 		CurrentAttack = 1;
 		AttackTimer = 0.1f;
-		ChangeCooldown(0.5f);
+		ChangeCooldown(0.75f);
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {

@@ -54,6 +54,8 @@ public:
 
 	void CheckWin(int32 CurrentSafePlayers);
 
+	void UpdatePuzzleTrigger(int32 TriggerID, int32 Change);
+
 private:
 
 	// Character type references to spawn!
