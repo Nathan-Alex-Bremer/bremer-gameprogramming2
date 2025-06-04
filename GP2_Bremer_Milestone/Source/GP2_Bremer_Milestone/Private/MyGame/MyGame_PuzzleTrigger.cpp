@@ -4,6 +4,7 @@
 #include "MyGame/MyGame_PuzzleTrigger.h"
 #include "MyGame/MyGame_PlayerCharacter.h"
 #include "MyGame/MyGame_GameModeBase.h"
+#include "MyGame/MyGame_PuzzleRecipientBase.h"
 
 // Sets default values
 AMyGame_PuzzleTrigger::AMyGame_PuzzleTrigger()
@@ -38,11 +39,17 @@ void AMyGame_PuzzleTrigger::Tick(float DeltaTime)
 void AMyGame_PuzzleTrigger::OnActorBeginOverlapCallback(AActor* OverlappedActor, AActor* OtherActor)
 {
 	if (AMyGame_PlayerCharacter* Player = Cast<AMyGame_PlayerCharacter>(OtherActor)) {
-		CurrentOverlappingPlayers += 1;
+		
 		UE_LOG(LogTemp, Display, TEXT("Player has entered win box, num players in box is now: %d"), CurrentOverlappingPlayers);
-		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
-			GameMode->UpdatePuzzleTrigger(TriggerID, 1);
+
+		// If no player was in the trigger before, tell recipient the trigger is active
+		if (CurrentOverlappingPlayers == 0) {
+			if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+				Recipient->UpdateInputs(1);
+			}
 		}
+
+		CurrentOverlappingPlayers += 1;
 	}
 }
 
@@ -51,8 +58,12 @@ void AMyGame_PuzzleTrigger::OnActorEndOverlapCallback(AActor* OverlappedActor, A
 	if (AMyGame_PlayerCharacter* Player = Cast<AMyGame_PlayerCharacter>(OtherActor)) {
 		CurrentOverlappingPlayers -= 1;
 		UE_LOG(LogTemp, Display, TEXT("Player has exited win box, num players in box is now: %d"), CurrentOverlappingPlayers);
-		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
-			GameMode->UpdatePuzzleTrigger(TriggerID, -1);
+
+		// If there is no longer a player in the trigger box, tell recipient the trigger is no longer active
+		if (CurrentOverlappingPlayers == 0) {
+			if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+				Recipient->UpdateInputs(-1);
+			}
 		}
 	}
 }

@@ -6,6 +6,8 @@
 #include "GameFramework/Actor.h"
 #include "MyGame_PuzzleTrigger.generated.h"
 
+class AMyGame_PuzzleRecipientBase;
+
 UCLASS()
 class AMyGame_PuzzleTrigger : public AActor
 {
@@ -32,8 +34,8 @@ private:
 
 	int32 CurrentOverlappingPlayers = 0;
 
-	UPROPERTY(EditAnywhere, Category = "Puzzle Trigger")
-	int32 TriggerID = 0;
+	UPROPERTY(EditAnywhere, Category = "Components")
+	TObjectPtr<AMyGame_PuzzleRecipientBase> Recipient;
 
 private:
 	UFUNCTION()

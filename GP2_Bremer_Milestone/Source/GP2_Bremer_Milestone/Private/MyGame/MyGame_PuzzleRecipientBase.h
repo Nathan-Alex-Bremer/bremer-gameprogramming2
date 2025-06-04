@@ -23,4 +23,18 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+private:
+	UPROPERTY(VisibleAnywhere, Category = "Puzzle Control")
+	int32 CurrentInputs = 0;
+
+	UPROPERTY(EditAnywhere, Category = "Puzzle Control")
+	int32 InputThreshold = 1;
+
+public:
+	UFUNCTION()
+	void UpdateInputs(int32 InputChange);
+
+	UFUNCTION()
+	virtual void OnInputThresholdReached();
+
 };

@@ -25,3 +25,17 @@ void AMyGame_PuzzleRecipientBase::Tick(float DeltaTime)
 
 }
 
+void AMyGame_PuzzleRecipientBase::UpdateInputs(int32 InputChange)
+{
+	CurrentInputs += InputChange;
+
+	if (CurrentInputs >= InputThreshold) {
+		OnInputThresholdReached();
+	}
+}
+
+void AMyGame_PuzzleRecipientBase::OnInputThresholdReached()
+{
+	UE_LOG(LogTemp, Display, TEXT("Input Threshold reached!"));
+}
+
