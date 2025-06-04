@@ -5,6 +5,10 @@
 #include "MyGame/MyGame_GameModeBase.h"
 #include "MyGame/MyGame_EnemyCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Components/InputComponent.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "InputActionValue.h"
 #include "Components/AudioComponent.h"
 
 AMyGame_WarriorCharacter::AMyGame_WarriorCharacter()
@@ -23,6 +27,11 @@ AMyGame_WarriorCharacter::AMyGame_WarriorCharacter()
 	Attack2Hitbox->SetCollisionProfileName(TEXT("NoCollision")); // Default to no collision, set to OverlapAllDynamic when active
 	Attack2Hitbox->SetVisibility(false); // Make invisible on start
 
+	Attack3Hitbox = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Attack 3 Hitbox"));
+	Attack3Hitbox->SetupAttachment(GetRootComponent());
+	Attack3Hitbox->SetCollisionProfileName(TEXT("NoCollision")); // Default to no collision, set to OverlapAllDynamic when active
+	Attack3Hitbox->SetVisibility(false); // Make invisible on start
+
 }
 
 void AMyGame_WarriorCharacter::BeginPlay()
@@ -32,6 +41,7 @@ void AMyGame_WarriorCharacter::BeginPlay()
 	// Set up collision callback
 	Attack1Hitbox->OnComponentBeginOverlap.AddDynamic(this, &AMyGame_WarriorCharacter::OnPrimitiveComponentBeginOverlapCallback);
 	Attack2Hitbox->OnComponentBeginOverlap.AddDynamic(this, &AMyGame_WarriorCharacter::OnPrimitiveComponentBeginOverlapCallback);
+	Attack3Hitbox->OnComponentBeginOverlap.AddDynamic(this, &AMyGame_WarriorCharacter::OnPrimitiveComponentBeginOverlapCallback);
 }
 
 void AMyGame_WarriorCharacter::Tick(float DeltaTime)
@@ -59,11 +69,11 @@ void AMyGame_WarriorCharacter::Attack1Callback(const FInputActionValue& Value)
 		// Set current attack and cooldown
 		CurrentAttack = 1;
 		AttackTimer = 0.2f;
-		ChangeCooldown(0.25f);
+		ChangeCooldown(0.35f);
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
-			GameMode->PlayerSetCooldown(GetCharacterID(), 2.0f);
+			GameMode->PlayerSetCooldown(GetCharacterID(), 0.35f);
 		}
 	}
 	
@@ -89,19 +99,73 @@ void AMyGame_WarriorCharacter::Attack2Callback(const FInputActionValue& Value)
 		// Set current attack and cooldown
 		CurrentAttack = 2;
 		AttackTimer = 0.15f;
-		ChangeCooldown(0.3f);
+		ChangeCooldown(0.4f);
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
-			GameMode->PlayerSetCooldown(GetCharacterID(), 3.0f);
+			GameMode->PlayerSetCooldown(GetCharacterID(), 0.4f);
 		}
 	}
 }
 
-void AMyGame_WarriorCharacter::Attack3Callback(const FInputActionValue& Value)
+void AMyGame_WarriorCharacter::Attack3OngoingCallback(const FInputActionValue& Value)
 {
 	Super::Attack3Callback(Value);
-	UE_LOG(LogTemp, Display, TEXT("Warrior Attack 3!"));
+	UE_LOG(LogTemp, Display, TEXT("Warrior Defend?"));
+
+	if (GetCooldown() == 0.f or CurrentAttack == 3) {
+		if (CurrentAttack == 0) {
+			UE_LOG(LogTemp, Display, TEXT("Warrior Defend ongoing!"));
+			// Enable attack hitbox and visibility
+			Attack3Hitbox->SetCollisionProfileName(TEXT("BlockAllDynamic")); // Default to no collision, set to OverlapAllDynamic when active
+			Attack3Hitbox->SetVisibility(true); // Make invisible on start
+
+			// Play attack sound
+			if (Attack1Sound != nullptr) {
+				AudioComponent->SetSound(Attack1Sound);
+				AudioComponent->Play();
+			}
+
+			// Set current attack and cooldown
+			CurrentAttack = 3;
+		}
+		
+		AttackTimer = 0.2f;
+		ChangeCooldown(GetWorld()->GetDeltaSeconds()); // Reset cooldown essentially
+
+		// Update Cooldown in PlayerState
+		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+			GameMode->PlayerSetCooldown(GetCharacterID(), GetWorld()->GetDeltaSeconds());
+		}
+	}
+}
+
+void AMyGame_WarriorCharacter::Attack3Callback(const FInputActionValue& Value) // Fires on Triggered
+{
+	Super::Attack3Callback(Value);
+	UE_LOG(LogTemp, Display, TEXT("Warrior Defend?"));
+
+	if (GetCooldown() == 0.f) {
+		UE_LOG(LogTemp, Display, TEXT("Warrior Defend finished!"));
+		// Enable attack hitbox and visibility
+		Attack3Hitbox->SetCollisionProfileName(TEXT("NoCollision")); // Default to no collision, set to OverlapAllDynamic when active
+		Attack3Hitbox->SetVisibility(false); // Make invisible on start
+
+		// Play attack sound
+		if (Attack1Sound != nullptr) {
+			AudioComponent->SetSound(Attack1Sound);
+			AudioComponent->Play();
+		}
+
+		// Set current attack and cooldown
+		AttackTimer = 0.2f;
+		ChangeCooldown(0.5f);
+
+		// Update Cooldown in PlayerState
+		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+			GameMode->PlayerSetCooldown(GetCharacterID(), 0.5f);
+		}
+	}
 }
 
 void AMyGame_WarriorCharacter::ResetAttack(int32 AttackValue)
@@ -128,7 +192,7 @@ void AMyGame_WarriorCharacter::OnPrimitiveComponentBeginOverlapCallback(UPrimiti
 	// If other actor is enemy
 	if (AMyGame_EnemyCharacter* Enemy = Cast<AMyGame_EnemyCharacter>(OtherActor)) {
 		// Make sure we're hitting the enemy and not their hitboxes
-		if (OtherComp->GetName() == TEXT("CapsuleComponent")) {
+		if (OtherComp->GetName() == TEXT("CollisionCylinder")) {
 			// Apply damage based on hitbox type
 			if (OverlappedComponent->GetName() == TEXT("Attack 1 Hitbox")) {
 				UE_LOG(LogTemp, Display, TEXT("Enemy colliding with Attack 1 Hitbox!"));
@@ -139,6 +203,10 @@ void AMyGame_WarriorCharacter::OnPrimitiveComponentBeginOverlapCallback(UPrimiti
 				UE_LOG(LogTemp, Display, TEXT("Enemy colliding with Attack 2 Hitbox!"));
 				Enemy->ChangeDamage(-5);
 				Enemy->FindComponentByClass<UCharacterMovementComponent>()->AddImpulse(GetActorForwardVector() * FVector(450.0f, 450.0f, 0.0f) + FVector(0.0f, 0.0f, 120.0f), true);
+			}
+			if (OverlappedComponent->GetName() == TEXT("Attack 3 Hitbox")) {
+				UE_LOG(LogTemp, Display, TEXT("Enemy colliding with Defend Hitbox!"));
+				Enemy->FindComponentByClass<UCharacterMovementComponent>()->AddImpulse(GetActorForwardVector() * FVector(600.0f, 600.0f, 0.0f) + FVector(0.0f, 0.0f, 150.0f), true);
 			}
 		}
 		

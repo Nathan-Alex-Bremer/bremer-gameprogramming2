@@ -7,6 +7,7 @@
 #include "MyGame_WarriorCharacter.generated.h"
 
 class UBoxComponent;
+class UInputComponent;
 /**
  * 
  */
@@ -27,12 +28,19 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	// Called to bind functionality to input
+	// virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
 protected:
 	virtual void Attack1Callback(const FInputActionValue& Value) override;
 	virtual void Attack2Callback(const FInputActionValue& Value) override;
 	virtual void Attack3Callback(const FInputActionValue& Value) override;
+	virtual void Attack3OngoingCallback(const FInputActionValue& Value) override; // Why can't I just define this here without needing to override???
 
 	virtual void ResetAttack(int32 AttackValue) override;
+
+public:
+	
 	
 private:
 	// Unique components (hitboxes)
@@ -41,6 +49,9 @@ private:
 
 	UPROPERTY(EditAnywhere, Category = "Hitboxes")
 	TObjectPtr<UStaticMeshComponent> Attack2Hitbox;
+
+	UPROPERTY(EditAnywhere, Category = "Hitboxes")
+	TObjectPtr<UStaticMeshComponent> Attack3Hitbox;
 
 private:
 	UFUNCTION()

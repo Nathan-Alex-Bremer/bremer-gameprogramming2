@@ -160,3 +160,8 @@ void AMyGame_GameModeBase::CheckWin(int32 CurrentSafePlayers)
 		UGameplayStatics::SetGamePaused(this, true);
 	}
 }
+
+void AMyGame_GameModeBase::UpdatePuzzleTrigger(int32 TriggerID, int32 Change)
+{
+
+}
