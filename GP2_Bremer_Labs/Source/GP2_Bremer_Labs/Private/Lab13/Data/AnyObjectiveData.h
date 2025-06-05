@@ -6,6 +6,7 @@
 #include "Lab13/Data/ObjectiveData.h"
 #include "AnyObjectiveData.generated.h"
 
+class UObjectiveData;
 /**
  * 
  */
@@ -15,10 +16,19 @@ class UAnyObjectiveData : public UObjectiveData
 	GENERATED_BODY()
 
 public:
-	void ResetObjective();
+	void ResetObjective() override;
 
-	void StartObjective();
+	void StartObjective() override;
 
-	void CompleteObjective();
+	void CompleteObjective() override;
+
+private:
+	UPROPERTY(EditDefaultsOnly, Category = "Objective")
+	TArray < TObjectPtr<UObjectiveData> > Objectives;
+
+private:
+	// Callback function that will subscribe to current objective's OnProgressChanged
+	UFUNCTION(Category = "Objective")
+	void OnObjectiveCompleted(EProgressStatus NewProgress);
 	
 };

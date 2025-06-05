@@ -334,6 +334,17 @@
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/Input/IA_Lab13_Move.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/Input/IA_Lab13_Jump.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/Lab13.umap",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/BP_TriggerArea.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/BP_QuestTrigger.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/BP_ObjectiveTrigger.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/BP_ObjectiveActorDistance.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/Quest/FirstQuest.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/Quest/Objective_AnyTrigger.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/Quest/Objective_Trigger1.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/Quest/Objective_Trigger2.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/Quest/Objective_Trigger3.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/Quest/Objective_Push.uasset",
+				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/Lab13/BP_Lab13_ObjectiveActor.uasset",
 				"C:/Users/nopec/Documents/School/Game Programming II/Git Cloning/GP2_Bremer_Labs/Content/__ExternalActors__/Lab2/Lab2/D/79/UHNEJY8CKY6XKGAN9FHKOM.uasset"
 			]
 		}
