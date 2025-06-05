@@ -32,13 +32,13 @@ public:
 
 public:
 	UFUNCTION(Category = "Objective")
-	void ResetObjective();
+	virtual void ResetObjective();
 
 	UFUNCTION(Category = "Objective")
-	void StartObjective();
+	virtual void StartObjective();
 
 	UFUNCTION(Category = "Objective")
-	void CompleteObjective();
+	virtual void CompleteObjective();
 
 private:
 	UPROPERTY(EditDefaultsOnly, Category = "Objective")
