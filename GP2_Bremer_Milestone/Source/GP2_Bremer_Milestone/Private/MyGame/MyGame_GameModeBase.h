@@ -56,6 +56,15 @@ public:
 
 	void UpdatePuzzleTrigger(int32 TriggerID, int32 Change);
 
+	UFUNCTION(BlueprintCallable, Category = "UI Interaction")
+	void UnpauseButton();
+
+	UFUNCTION(BlueprintCallable, Category = "UI Interaction")
+	void QuitButton();
+
+	UFUNCTION(BlueprintCallable, Category = "UI Interaction")
+	void RestartButton();
+
 private:
 
 	// Character type references to spawn!

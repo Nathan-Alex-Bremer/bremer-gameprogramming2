@@ -8,6 +8,7 @@
 
 class AMyGame_MageProjectile1;
 class AMyGame_MageProjectile2;
+class AMyGame_MageProjectileHeal;
 /**
  * 
  */
@@ -46,5 +47,8 @@ private:
 
 	UPROPERTY(EditAnywhere, Category = "Projectiles")
 	TSubclassOf<AMyGame_MageProjectile2> Attack2ProjectileClass;
+
+	UPROPERTY(EditAnywhere, Category = "Projectiles")
+	TSubclassOf<AMyGame_MageProjectileHeal> Attack3ProjectileClass;
 	
 };

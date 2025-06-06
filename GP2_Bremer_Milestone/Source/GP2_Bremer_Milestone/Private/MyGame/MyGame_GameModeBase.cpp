@@ -6,7 +6,7 @@
 #include "MyGame/MyGame_PlayerState.h"
 #include "MyGame/MyGame_PlayerCharacter.h"
 #include "MyGame/MyGame_PlayerController.h"
-
+#include "Blueprint/UserWidget.h"
 #include "MyGame/MyGame_WarriorCharacter.h"
 #include "MyGame/MyGame_MageCharacter.h"
 #include "Kismet/GameplayStatics.h"
@@ -164,4 +164,34 @@ void AMyGame_GameModeBase::CheckWin(int32 CurrentSafePlayers)
 void AMyGame_GameModeBase::UpdatePuzzleTrigger(int32 TriggerID, int32 Change)
 {
 
+}
+
+void AMyGame_GameModeBase::UnpauseButton()
+{
+	
+	if (IsPaused()) { 
+		UGameplayStatics::SetGamePaused(this, false); 
+		PlayerController->PauseMenuWidget->SetVisibility(ESlateVisibility::Collapsed);
+		PlayerController->SetShowMouseCursor(false);
+	}
+
+	// TODO: Hide pause menu
+}
+
+void AMyGame_GameModeBase::QuitButton()
+{
+	// TODO: Go to main menu, hide pause menu
+	PlayerController->PauseMenuWidget->SetVisibility(ESlateVisibility::Collapsed);
+	PlayerController->SetShowMouseCursor(false);
+	UGameplayStatics::OpenLevel(this, TEXT("MyGame_Level1"));
+	
+}
+
+void AMyGame_GameModeBase::RestartButton()
+{
+	// TODO: Hide pause menu
+	PlayerController->PauseMenuWidget->SetVisibility(ESlateVisibility::Collapsed);
+	PlayerController->SetShowMouseCursor(false);
+	UGameplayStatics::SetGamePaused(this, false); // TODO: Is this necessary
+	UGameplayStatics::OpenLevel(this, TEXT("MyGame_Level1"));
 }

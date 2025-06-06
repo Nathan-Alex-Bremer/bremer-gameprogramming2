@@ -107,6 +107,11 @@ void AMyGame_PlayerCharacter::ChangeHealth(int32 HealthChange)
 {
 	CurrentHealth += HealthChange;
 
+	// Prevent overheal
+	if (CurrentHealth > BaseHealth) {
+		CurrentHealth = BaseHealth;
+	}
+
 	// Play hurt sound if damaged
 	if (HealthChange < 0) {
 		// Play attack sound

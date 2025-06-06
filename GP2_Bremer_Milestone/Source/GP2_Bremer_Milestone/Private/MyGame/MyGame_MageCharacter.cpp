@@ -5,6 +5,7 @@
 #include "MyGame/MyGame_GameModeBase.h"
 #include "MyGame/MyGame_MageProjectile1.h"
 #include "MyGame/MyGame_MageProjectile2.h"
+#include "MyGame/MyGame_MageProjectileHeal.h"
 #include "Components/AudioComponent.h"
 
 AMyGame_MageCharacter::AMyGame_MageCharacter()
@@ -58,7 +59,7 @@ void AMyGame_MageCharacter::Attack1Callback(const FInputActionValue& Value)
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
-			GameMode->PlayerSetCooldown(GetCharacterID(), 2.0f);
+			GameMode->PlayerSetCooldown(GetCharacterID(), 0.4f);
 		}
 	}
 }
@@ -95,7 +96,7 @@ void AMyGame_MageCharacter::Attack2Callback(const FInputActionValue& Value)
 
 		// Update Cooldown in PlayerState
 		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
-			GameMode->PlayerSetCooldown(GetCharacterID(), 2.0f);
+			GameMode->PlayerSetCooldown(GetCharacterID(), 0.75f);
 		}
 	}
 }
@@ -103,7 +104,38 @@ void AMyGame_MageCharacter::Attack2Callback(const FInputActionValue& Value)
 void AMyGame_MageCharacter::Attack3Callback(const FInputActionValue& Value)
 {
 	Super::Attack3Callback(Value);
-	UE_LOG(LogTemp, Display, TEXT("Mage Attack 3!"));
+	UE_LOG(LogTemp, Display, TEXT("Mage Attack 3?"));
+
+	if (GetCooldown() == 0.f) {
+		UE_LOG(LogTemp, Display, TEXT("Mage Attack 3 fired!"));
+		// Spawn projectile
+		FVector SpellLocation = SpellPosition->GetComponentLocation();
+		FRotator SpellRotation = SpellPosition->GetComponentRotation();
+
+		AMyGame_MageProjectileHeal* AttackHealProjectile = GetWorld()->SpawnActor<AMyGame_MageProjectileHeal>(Attack3ProjectileClass, SpellLocation, SpellRotation);
+		if (AttackHealProjectile) {
+			FVector LaunchDirection = SpellRotation.Vector();
+			LaunchDirection.Z = 0.f;
+			LaunchDirection = LaunchDirection.GetSafeNormal();
+			AttackHealProjectile->FireInDirection(LaunchDirection);
+		}
+
+		// Play attack sound
+		if (Attack1Sound != nullptr) {
+			AudioComponent->SetSound(Attack1Sound);
+			AudioComponent->Play();
+		}
+
+		// Set current attack and cooldown
+		CurrentAttack = 1;
+		AttackTimer = 0.1f;
+		ChangeCooldown(1.0f);
+
+		// Update Cooldown in PlayerState
+		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+			GameMode->PlayerSetCooldown(GetCharacterID(), 1.0f);
+		}
+	}
 }
 
 void AMyGame_MageCharacter::ResetAttack(int32 AttackValue)
