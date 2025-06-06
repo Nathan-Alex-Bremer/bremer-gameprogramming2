@@ -117,7 +117,7 @@ void AMyGame_WarriorCharacter::Attack3OngoingCallback(const FInputActionValue& V
 		if (CurrentAttack == 0) {
 			UE_LOG(LogTemp, Display, TEXT("Warrior Defend ongoing!"));
 			// Enable attack hitbox and visibility
-			Attack3Hitbox->SetCollisionProfileName(TEXT("BlockAllDynamic")); // Default to no collision, set to OverlapAllDynamic when active
+			Attack3Hitbox->SetCollisionProfileName(TEXT("BlockNonWalls")); // Default to no collision, set to OverlapAllDynamic when active
 			Attack3Hitbox->SetVisibility(true); // Make invisible on start
 
 			// Play attack sound

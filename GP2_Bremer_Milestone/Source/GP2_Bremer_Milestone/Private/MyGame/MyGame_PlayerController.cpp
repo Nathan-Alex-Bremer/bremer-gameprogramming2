@@ -32,6 +32,14 @@ void AMyGame_PlayerController::BeginPlay()
 	if (WinLossWidget) {
 		WinLossWidget->AddToViewport();
 	}
+
+	// Set up win/loss screen
+	PauseMenuWidget = CreateWidget(this, PauseMenuClass);
+
+	if (PauseMenuWidget) {
+		PauseMenuWidget->AddToViewport();
+		PauseMenuWidget->SetVisibility(ESlateVisibility::Collapsed);
+	}
 }
 
 void AMyGame_PlayerController::SetupInputComponent()
@@ -51,8 +59,16 @@ void AMyGame_PlayerController::PauseCallback(const FInputActionValue& Value)
 	UE_LOG(LogTemp, Display, TEXT("Pause Input"));
 
 	// APlayerController functions that pause the game
-	if (IsPaused()) { SetPause(false); }
-	else { Pause(); }
+	if (IsPaused()) { 
+		SetPause(false);
+		PauseMenuWidget->SetVisibility(ESlateVisibility::Collapsed);
+		SetShowMouseCursor(false);
+	}
+	else { 
+		Pause(); 
+		PauseMenuWidget->SetVisibility(ESlateVisibility::Visible);
+		SetShowMouseCursor(true);
+	}
 }
 
 void AMyGame_PlayerController::SwapCallback(const FInputActionValue& Value)

@@ -47,6 +47,13 @@ private:
 	UPROPERTY()
 	TObjectPtr<UUserWidget> WinLossWidget;
 
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UUserWidget> PauseMenuClass;
+
+public:
+	UPROPERTY()
+	TObjectPtr<UUserWidget> PauseMenuWidget;
+
 private:
 	void PauseCallback(const FInputActionValue& Value);
 
