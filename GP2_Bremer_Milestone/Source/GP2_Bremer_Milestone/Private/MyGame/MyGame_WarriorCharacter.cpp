@@ -4,6 +4,7 @@
 #include "MyGame/MyGame_WarriorCharacter.h"
 #include "MyGame/MyGame_GameModeBase.h"
 #include "MyGame/MyGame_EnemyCharacter.h"
+#include "MyGame/MyGame_EnemySpawner.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/InputComponent.h"
 #include "EnhancedInputComponent.h"
@@ -47,7 +48,20 @@ void AMyGame_WarriorCharacter::BeginPlay()
 void AMyGame_WarriorCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-}
+
+	// Keep cooldown updating here for shield instead
+	// This is ugly but OH WELL
+	if (bIsShielding) {
+		AttackTimer = 0.2f;
+		ChangeCooldown(GetWorld()->GetDeltaSeconds()); // Reset cooldown essentially
+
+		// Update Cooldown in PlayerState
+		if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+			GameMode->PlayerSetCooldown(GetCharacterID(), GetWorld()->GetDeltaSeconds());
+		}
+	}
+	}
+	
 
 void AMyGame_WarriorCharacter::Attack1Callback(const FInputActionValue& Value)
 {
@@ -111,6 +125,7 @@ void AMyGame_WarriorCharacter::Attack2Callback(const FInputActionValue& Value)
 void AMyGame_WarriorCharacter::Attack3OngoingCallback(const FInputActionValue& Value)
 {
 	Super::Attack3Callback(Value);
+	/*
 	UE_LOG(LogTemp, Display, TEXT("Warrior Defend?"));
 
 	if (GetCooldown() == 0.f or CurrentAttack == 3) {
@@ -121,8 +136,8 @@ void AMyGame_WarriorCharacter::Attack3OngoingCallback(const FInputActionValue& V
 			Attack3Hitbox->SetVisibility(true); // Make invisible on start
 
 			// Play attack sound
-			if (Attack1Sound != nullptr) {
-				AudioComponent->SetSound(Attack1Sound);
+			if (Attack3Sound != nullptr) {
+				AudioComponent->SetSound(Attack3Sound);
 				AudioComponent->Play();
 			}
 
@@ -138,6 +153,8 @@ void AMyGame_WarriorCharacter::Attack3OngoingCallback(const FInputActionValue& V
 			GameMode->PlayerSetCooldown(GetCharacterID(), GetWorld()->GetDeltaSeconds());
 		}
 	}
+	*/
+	
 }
 
 void AMyGame_WarriorCharacter::Attack3Callback(const FInputActionValue& Value) // Fires on Triggered
@@ -145,17 +162,45 @@ void AMyGame_WarriorCharacter::Attack3Callback(const FInputActionValue& Value) /
 	Super::Attack3Callback(Value);
 	UE_LOG(LogTemp, Display, TEXT("Warrior Defend?"));
 
-	if (GetCooldown() == 0.f) {
+	// If not currently shielding, toggle on
+	if (not bIsShielding) {
+		if (GetCooldown() == 0.f or CurrentAttack == 3) {
+			if (CurrentAttack == 0) {
+				UE_LOG(LogTemp, Display, TEXT("Warrior Defend ongoing!"));
+				bIsShielding = true;
+				// Enable attack hitbox and visibility
+				Attack3Hitbox->SetCollisionProfileName(TEXT("BlockNonWalls")); // Default to no collision, set to OverlapAllDynamic when active
+				Attack3Hitbox->SetVisibility(true); // Make invisible on start
+
+				// Play attack sound
+				if (Attack3Sound != nullptr) {
+					AudioComponent->SetSound(Attack3Sound);
+					AudioComponent->Play();
+				}
+
+				// Set current attack and cooldown
+				CurrentAttack = 3;
+			}
+
+			AttackTimer = 0.2f;
+			ChangeCooldown(GetWorld()->GetDeltaSeconds()); // Reset cooldown essentially
+
+			// Update Cooldown in PlayerState
+			if (AMyGame_GameModeBase* GameMode = Cast<AMyGame_GameModeBase>(GetWorld()->GetAuthGameMode())) {
+				GameMode->PlayerSetCooldown(GetCharacterID(), GetWorld()->GetDeltaSeconds());
+			}
+		}
+	}
+	
+	else {
 		UE_LOG(LogTemp, Display, TEXT("Warrior Defend finished!"));
+		bIsShielding = false;
 		// Enable attack hitbox and visibility
 		Attack3Hitbox->SetCollisionProfileName(TEXT("NoCollision")); // Default to no collision, set to OverlapAllDynamic when active
 		Attack3Hitbox->SetVisibility(false); // Make invisible on start
 
 		// Play attack sound
-		if (Attack1Sound != nullptr) {
-			AudioComponent->SetSound(Attack1Sound);
-			AudioComponent->Play();
-		}
+		AudioComponent->Stop();
 
 		// Set current attack and cooldown
 		AttackTimer = 0.2f;
@@ -166,6 +211,7 @@ void AMyGame_WarriorCharacter::Attack3Callback(const FInputActionValue& Value) /
 			GameMode->PlayerSetCooldown(GetCharacterID(), 0.5f);
 		}
 	}
+	
 }
 
 void AMyGame_WarriorCharacter::ResetAttack(int32 AttackValue)
@@ -210,5 +256,24 @@ void AMyGame_WarriorCharacter::OnPrimitiveComponentBeginOverlapCallback(UPrimiti
 			}
 		}
 		
+	}
+
+	// Alternatively, check for EnemySpawner
+	// This is dumb, I should have made this more modular
+	if (AMyGame_EnemySpawner* EnemySpawner = Cast<AMyGame_EnemySpawner>(OtherActor)) {
+
+		// Apply damage based on hitbox type
+		if (OverlappedComponent->GetName() == TEXT("Attack 1 Hitbox")) {
+			UE_LOG(LogTemp, Display, TEXT("Enemy Spawner colliding with Attack 1 Hitbox!"));
+			EnemySpawner->ChangeHealth(-3);
+		}
+		if (OverlappedComponent->GetName() == TEXT("Attack 2 Hitbox")) {
+			UE_LOG(LogTemp, Display, TEXT("Enemy Spawner colliding with Attack 2 Hitbox!"));
+			EnemySpawner->ChangeHealth(-5);
+		}
+		if (OverlappedComponent->GetName() == TEXT("Attack 3 Hitbox")) {
+			UE_LOG(LogTemp, Display, TEXT("Enemy Spawner colliding with Defend Hitbox!"));
+		}
+
 	}
 }

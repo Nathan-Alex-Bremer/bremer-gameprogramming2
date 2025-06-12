@@ -53,6 +53,9 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Hitboxes")
 	TObjectPtr<UStaticMeshComponent> Attack3Hitbox;
 
+	UPROPERTY(VisibleAnywhere, Category = "Variables")
+	bool bIsShielding = false;
+
 private:
 	UFUNCTION()
 	void OnPrimitiveComponentBeginOverlapCallback(UPrimitiveComponent* OverlappedComponent,

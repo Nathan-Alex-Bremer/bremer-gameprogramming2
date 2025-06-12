@@ -39,11 +39,14 @@ public:
 	TObjectPtr<UAIPerceptionStimuliSourceComponent> StimuliSource;
 
 private:
+	/*
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<USpringArmComponent> SpringArm;
 
 	UPROPERTY(EditAnywhere, Category = "Components")
 	TObjectPtr<UCameraComponent> Camera;
+	*/
+	
 
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
@@ -82,6 +85,9 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Audio")
 	TObjectPtr<USoundBase> Attack2Sound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> Attack3Sound;
 
 	UPROPERTY(EditAnywhere, Category = "Audio")
 	TObjectPtr<USoundBase> HurtSound;

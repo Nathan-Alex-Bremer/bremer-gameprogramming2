@@ -6,6 +6,8 @@
 #include "GameFramework/Character.h"
 #include "MyGame_EnemyCharacter.generated.h"
 
+class AMyGame_EnemySpawner;
+
 UCLASS()
 class AMyGame_EnemyCharacter : public ACharacter
 {
@@ -40,7 +42,7 @@ private:
 
 
 
-private:
+protected:
 	// Unique components (hitboxes)
 	UPROPERTY(EditAnywhere, Category = "Hitboxes")
 	TObjectPtr<UStaticMeshComponent> AttackHitbox;
@@ -53,6 +55,9 @@ private:
 
 	UPROPERTY(EditAnywhere, Category = "Audio")
 	TObjectPtr<USoundBase> HurtSound;
+
+	UPROPERTY(EditAnywhere, Category = "Audio")
+	TObjectPtr<USoundBase> DetectSound;
 
 	UPROPERTY(EditAnywhere, Category = "Audio")
 	TObjectPtr<USoundAttenuation> AttenuationSettings;
@@ -72,13 +77,19 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stats")
 	int32 CurrentHealth;
 
+	UPROPERTY(VisibleAnywhere, Category = "References")
+	TObjectPtr<AMyGame_EnemySpawner> OwningSpawner;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stats")
+	float TrackingTime = 1.5f;
+
 
 public:
 
 	// Custom Functions
 
 	UFUNCTION()
-	void Attack();
+	virtual void Attack();
 
 	UFUNCTION()
 	void ChangeDamage(float DamageChange);
@@ -97,5 +108,11 @@ public:
 
 	UFUNCTION()
 	void DestroySelf();
+
+	UFUNCTION()
+	void DetectPlayer();
+
+	UFUNCTION()
+	void SetOwningSpawner(AMyGame_EnemySpawner* Spawner);
 
 };

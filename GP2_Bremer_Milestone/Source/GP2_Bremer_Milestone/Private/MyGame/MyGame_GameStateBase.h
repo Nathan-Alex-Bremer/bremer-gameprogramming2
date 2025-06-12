@@ -17,5 +17,8 @@ class AMyGame_GameStateBase : public AGameStateBase
 public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
 	int32 GameStatus = 0;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Game Rules")
+	int32 DefeatedSpawners = 0;
 	
 };

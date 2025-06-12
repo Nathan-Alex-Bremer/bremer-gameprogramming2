@@ -4,6 +4,7 @@
 #include "MyGame/MyGame_MageProjectile2.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "MyGame/MyGame_EnemyCharacter.h"
+#include "MyGame/MyGame_EnemySpawner.h"
 
 // Sets default values
 AMyGame_MageProjectile2::AMyGame_MageProjectile2()
@@ -51,6 +52,13 @@ void AMyGame_MageProjectile2::OnPrimitiveComponentBeginOverlapCallback(UPrimitiv
 			UE_LOG(LogTemp, Display, TEXT("Enemy colliding with projectile Hitbox!"));
 			Enemy->ChangeDamage(-5);
 		}
+	}
+
+	if (AMyGame_EnemySpawner* EnemySpawner = Cast<AMyGame_EnemySpawner>(OtherActor)) {
+
+		EnemySpawner->ChangeHealth(-3);
+		UE_LOG(LogTemp, Display, TEXT("Enemy Spawner colliding with Projectile Hitbox!"));
+
 	}
 }
 
