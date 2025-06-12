@@ -5,6 +5,7 @@
 #include "MyGame/MyGame_PlayerCharacter.h"
 #include "MyGame/MyGame_GameModeBase.h"
 #include "Components/AudioComponent.h"
+#include "MyGame/MyGame_EnemySpawner.h"
 
 // Sets default values
 AMyGame_EnemyCharacter::AMyGame_EnemyCharacter()
@@ -147,6 +148,23 @@ void AMyGame_EnemyCharacter::DestroySelf()
 {
 	UE_LOG(LogTemp, Display, TEXT("Running DestroySelf!"));
 	// Is this even necessary?
+	if (OwningSpawner) {
+		OwningSpawner->CurrentSpawns -= 1;
+	}
 	Destroy();
+}
+
+void AMyGame_EnemyCharacter::DetectPlayer()
+{
+	// Play detection sound
+	if (DetectSound != nullptr) {
+		AudioComponent->SetSound(DetectSound);
+		AudioComponent->Play();
+	}
+}
+
+void AMyGame_EnemyCharacter::SetOwningSpawner(AMyGame_EnemySpawner* Spawner)
+{
+	OwningSpawner = Spawner;
 }
 

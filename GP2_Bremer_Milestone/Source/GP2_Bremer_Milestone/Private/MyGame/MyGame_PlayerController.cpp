@@ -31,6 +31,7 @@ void AMyGame_PlayerController::BeginPlay()
 
 	if (WinLossWidget) {
 		WinLossWidget->AddToViewport();
+		WinLossWidget->SetVisibility(ESlateVisibility::Collapsed);
 	}
 
 	// Set up win/loss screen

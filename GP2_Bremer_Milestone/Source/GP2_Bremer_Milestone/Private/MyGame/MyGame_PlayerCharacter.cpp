@@ -19,6 +19,7 @@ AMyGame_PlayerCharacter::AMyGame_PlayerCharacter()
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+	/*
 	// Create SpringArm, attach it to Root, and rotate it with Pawn control rotation
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("Spring Arm"));
 	SpringArm->SetupAttachment(GetRootComponent());
@@ -27,6 +28,7 @@ AMyGame_PlayerCharacter::AMyGame_PlayerCharacter()
 	// Create Camera and attach it to SpringArm
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(SpringArm);
+	*/
 
 	// Create stimuli source so enemies can detect
 	StimuliSource = CreateDefaultSubobject<UAIPerceptionStimuliSourceComponent>(TEXT("Stimuli Source"));
@@ -178,8 +180,8 @@ void AMyGame_PlayerCharacter::MoveCallback(const FInputActionValue& Value)
 
 		// Add movement
 	// Since right is Y axis, we're using A and D to move along right axis, but we stored that in X axis of our movement vector, so there's a bit of a swap!
-		AddMovementInput(ForwardDirection, MoveInput.Y);
-		AddMovementInput(RightDirection, MoveInput.X);
+		AddMovementInput(FVector(1.f, 0.f, 0.f), MoveInput.Y);
+		AddMovementInput(FVector(0.f, 1.f, 0.f), MoveInput.X);
 	}
 	
 }

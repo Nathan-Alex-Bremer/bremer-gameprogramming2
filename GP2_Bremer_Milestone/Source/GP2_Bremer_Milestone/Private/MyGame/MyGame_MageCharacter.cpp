@@ -121,8 +121,8 @@ void AMyGame_MageCharacter::Attack3Callback(const FInputActionValue& Value)
 		}
 
 		// Play attack sound
-		if (Attack1Sound != nullptr) {
-			AudioComponent->SetSound(Attack1Sound);
+		if (Attack3Sound != nullptr) {
+			AudioComponent->SetSound(Attack3Sound);
 			AudioComponent->Play();
 		}
 

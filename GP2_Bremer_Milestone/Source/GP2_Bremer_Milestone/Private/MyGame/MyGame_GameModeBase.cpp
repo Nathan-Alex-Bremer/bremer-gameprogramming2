@@ -10,6 +10,7 @@
 #include "MyGame/MyGame_WarriorCharacter.h"
 #include "MyGame/MyGame_MageCharacter.h"
 #include "Kismet/GameplayStatics.h"
+#include "MyGame/MyGame_CameraActor.h"
 
 AMyGame_GameModeBase::AMyGame_GameModeBase()
 {
@@ -25,55 +26,8 @@ void AMyGame_GameModeBase::BeginPlay()
 	Super::BeginPlay();
 
 	if (!GameState) {
-		GameState = GetGameState<AMyGame_GameStateBase>();
-
-		// Setting up PlayerState stuff
-		PlayerState = Cast<AMyGame_PlayerState>(GameState->PlayerArray[0]); // TODO: Does this even work
-
-		PlayerController = Cast<AMyGame_PlayerController>(PlayerState->GetOwner());
-
-		// Getting PlayerController (apparently owns the PlayerState)
-		if (PlayerController) {
-
-			// Spawn in first character
-			if (AMyGame_PlayerCharacter* DefaultPlayerCharacter = Cast<AMyGame_PlayerCharacter>(PlayerController->GetPawn())) {
-				// Initialize GameState variables
-				PlayerState->ActivePlayer = DefaultPlayerCharacter->GetCharacterID();
-				PlayerState->PlayerCharacters.Add(DefaultPlayerCharacter);
-				PlayerState->CurrentPlayerHealth = DefaultPlayerCharacter->GetHealth();
-				PlayerState->CurrentPlayerCooldown = DefaultPlayerCharacter->GetCooldown();
-				PlayerState->CurrentPlayerState = DefaultPlayerCharacter->GetState();
-				PlayerState->CurrentPlayerClass = DefaultPlayerCharacter->GetClass();
-				
-				// Increment ID assigner variable
-				CurrentID++;
-
-				// Update number of player characters in PlayerState
-				PlayerState->NumPlayers += 1;
-			}
-
-			// Spawn in other characters manually
-
-			for (int i = 0; i < PlayerCharacterTypes.Num(); i++) {
-				AMyGame_PlayerCharacter* NewCharacter = GetWorld()->SpawnActor<AMyGame_PlayerCharacter>(PlayerCharacterTypes[i], FirstSpawnLocation, FirstSpawnRotation);
-
-				// Initialize and attach to list of current characters
-				if (NewCharacter) {
-					PlayerState->PlayerCharacters.Add(NewCharacter);
-
-					NewCharacter->SetCharacterID(CurrentID);
-					CurrentID++;
-
-					// Update number of player characters in PlayerState
-					PlayerState->NumPlayers += 1;
-
-					// Update next spawning position
-					FirstSpawnLocation.X += 100.f;
-				}
-			}
-
-		}
-
+		
+		InitializeValues();
 		
 	}
 }
@@ -81,6 +35,70 @@ void AMyGame_GameModeBase::BeginPlay()
 void AMyGame_GameModeBase::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	// TODO: So inefficient! Fix later!
+	if (AMyGame_PlayerCharacter* ActivePlayer = PlayerState->PlayerCharacters[PlayerState->ActivePlayer]) {
+		CameraActor->SetActorLocation(FVector(ActivePlayer->GetActorLocation().X - 300, ActivePlayer->GetActorLocation().Y, ActivePlayer->GetActorLocation().Z + 880));
+	}
+	
+}
+
+void AMyGame_GameModeBase::InitializeValues()
+{
+	// In its own function so everything can be initialized as soon as is necessary
+	GameState = GetGameState<AMyGame_GameStateBase>();
+
+	// Setting up PlayerState stuff
+	PlayerState = Cast<AMyGame_PlayerState>(GameState->PlayerArray[0]); // TODO: Does this even work
+
+	PlayerController = Cast<AMyGame_PlayerController>(PlayerState->GetOwner());
+
+	// Getting PlayerController (apparently owns the PlayerState)
+	if (PlayerController) {
+
+		// Spawn in first character
+		if (AMyGame_PlayerCharacter* DefaultPlayerCharacter = Cast<AMyGame_PlayerCharacter>(PlayerController->GetPawn())) {
+			// Initialize GameState variables
+			PlayerState->ActivePlayer = DefaultPlayerCharacter->GetCharacterID();
+			PlayerState->PlayerCharacters.Add(DefaultPlayerCharacter);
+			PlayerState->CurrentPlayerHealth = DefaultPlayerCharacter->GetHealth();
+			PlayerState->CurrentPlayerCooldown = DefaultPlayerCharacter->GetCooldown();
+			PlayerState->CurrentPlayerState = DefaultPlayerCharacter->GetState();
+			PlayerState->CurrentPlayerClass = DefaultPlayerCharacter->GetClass();
+
+			// Increment ID assigner variable
+			CurrentID++;
+
+			// Update number of player characters in PlayerState
+			PlayerState->NumPlayers += 1;
+
+			// Spawn in camera
+			FVector CameraSpawnLocation = FVector(DefaultPlayerCharacter->GetActorLocation().X - 300, DefaultPlayerCharacter->GetActorLocation().Y, DefaultPlayerCharacter->GetActorLocation().Z + 880);
+			if (CameraActorType) {
+				CameraActor = GetWorld()->SpawnActor<AMyGame_CameraActor>(CameraActorType, CameraSpawnLocation, FirstSpawnRotation);
+			}
+		}
+
+		// Spawn in other characters manually
+
+		for (int i = 0; i < PlayerCharacterTypes.Num(); i++) {
+			AMyGame_PlayerCharacter* NewCharacter = GetWorld()->SpawnActor<AMyGame_PlayerCharacter>(PlayerCharacterTypes[i], FirstSpawnLocation, FirstSpawnRotation);
+
+			// Initialize and attach to list of current characters
+			if (NewCharacter) {
+				PlayerState->PlayerCharacters.Add(NewCharacter);
+
+				NewCharacter->SetCharacterID(CurrentID);
+				CurrentID++;
+
+				// Update number of player characters in PlayerState
+				PlayerState->NumPlayers += 1;
+
+				// Update next spawning position
+				FirstSpawnLocation.X += 100.f;
+			}
+		}
+
+	}
 }
 
 void AMyGame_GameModeBase::PlayerChangeHealth(int32 Player, int32 HealthChange)
@@ -99,6 +117,7 @@ void AMyGame_GameModeBase::PlayerChangeHealth(int32 Player, int32 HealthChange)
 		GameState->GameStatus = 1;
 
 		// OnGameLose.Broadcast();
+		PlayerController->WinLossWidget->SetVisibility(ESlateVisibility::Visible);
 		UGameplayStatics::SetGamePaused(this, true);
 	}
 }
@@ -153,17 +172,26 @@ void AMyGame_GameModeBase::AddPlayerCharacter(AMyGame_PlayerCharacter* Character
 void AMyGame_GameModeBase::CheckWin(int32 CurrentSafePlayers)
 {
 	if (CurrentSafePlayers == PlayerState->NumPlayers) {
-		UE_LOG(LogTemp, Display, TEXT("All player characters have reached the end of the level!"));
-		GameState->GameStatus = 2;
+		if (GameState->DefeatedSpawners >= SpawnersToWin) {
+			UE_LOG(LogTemp, Display, TEXT("All player characters have reached the end of the level!"));
+			GameState->GameStatus = 2;
 
-		// OnGameLose.Broadcast();
-		UGameplayStatics::SetGamePaused(this, true);
+			// OnGameLose.Broadcast();
+			PlayerController->WinLossWidget->SetVisibility(ESlateVisibility::Visible);
+			UGameplayStatics::SetGamePaused(this, true);
+		}
+		
 	}
 }
 
 void AMyGame_GameModeBase::UpdatePuzzleTrigger(int32 TriggerID, int32 Change)
 {
 
+}
+
+void AMyGame_GameModeBase::UpdateDefeatedSpawners()
+{
+	GameState->DefeatedSpawners += 1;
 }
 
 void AMyGame_GameModeBase::UnpauseButton()
@@ -182,8 +210,9 @@ void AMyGame_GameModeBase::QuitButton()
 {
 	// TODO: Go to main menu, hide pause menu
 	PlayerController->PauseMenuWidget->SetVisibility(ESlateVisibility::Collapsed);
+	PlayerController->WinLossWidget->SetVisibility(ESlateVisibility::Collapsed);
 	PlayerController->SetShowMouseCursor(false);
-	UGameplayStatics::OpenLevel(this, TEXT("MyGame_Level1"));
+	UGameplayStatics::OpenLevel(this, TEXT("MyGame_MainMenu"));
 	
 }
 
@@ -191,7 +220,19 @@ void AMyGame_GameModeBase::RestartButton()
 {
 	// TODO: Hide pause menu
 	PlayerController->PauseMenuWidget->SetVisibility(ESlateVisibility::Collapsed);
+	PlayerController->WinLossWidget->SetVisibility(ESlateVisibility::Collapsed);
 	PlayerController->SetShowMouseCursor(false);
 	UGameplayStatics::SetGamePaused(this, false); // TODO: Is this necessary
-	UGameplayStatics::OpenLevel(this, TEXT("MyGame_Level1"));
+	UGameplayStatics::OpenLevel(this, TEXT("MyGame_ForestLevel"));
+}
+
+TArray<AMyGame_PlayerCharacter*> AMyGame_GameModeBase::GetPlayerCharacters()
+{
+	// Safeguarding against nonexistant PlayerState
+	// This is really dumb! There's gotta be a better way to ensure GameModeBase's BeginPlay() runs before any calls
+	if (!PlayerState) {
+		InitializeValues();
+	}
+	return PlayerState->PlayerCharacters;
+	
 }

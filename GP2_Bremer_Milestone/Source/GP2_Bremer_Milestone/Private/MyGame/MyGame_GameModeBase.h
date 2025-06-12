@@ -12,6 +12,7 @@ class AMyGame_PlayerController;
 class AMyGame_PlayerCharacter;
 class AMyGame_WarriorCharacter;
 class AMyGame_MageCharacter;
+class AMyGame_CameraActor;
 
 /**
  * 
@@ -35,12 +36,15 @@ private:
 	TObjectPtr<AMyGame_GameStateBase> GameState;
 	TObjectPtr<AMyGame_PlayerState> PlayerState;
 	TObjectPtr<AMyGame_PlayerController> PlayerController;
+	TObjectPtr<AMyGame_CameraActor> CameraActor;
 
 public:
 	// Variables - I don't think we have any yet!
 
 public:
 	// Functions - None needed yet
+
+	void InitializeValues();
 
 	void PlayerChangeHealth(int32 Player, int32 HealthChange);
 	
@@ -56,6 +60,8 @@ public:
 
 	void UpdatePuzzleTrigger(int32 TriggerID, int32 Change);
 
+	void UpdateDefeatedSpawners();
+
 	UFUNCTION(BlueprintCallable, Category = "UI Interaction")
 	void UnpauseButton();
 
@@ -65,7 +71,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "UI Interaction")
 	void RestartButton();
 
+	TArray<AMyGame_PlayerCharacter*> GetPlayerCharacters();
+
 private:
+
+	// Camera reference
+	UPROPERTY(EditAnywhere, Category = "Camera")
+	TSubclassOf<AMyGame_CameraActor> CameraActorType;
 
 	// Character type references to spawn!
 	UPROPERTY(EditAnywhere, Category = "Character Spawning")
@@ -87,4 +99,7 @@ private:
 
 	UPROPERTY()
 	int32 CurrentID = 0;
+
+	UPROPERTY(EditAnywhere, Category = "Game Rules")
+	int32 SpawnersToWin = 5;
 };

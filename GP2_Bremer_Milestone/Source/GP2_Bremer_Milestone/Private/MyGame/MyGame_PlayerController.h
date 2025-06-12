@@ -44,13 +44,14 @@ private:
 	UPROPERTY(EditAnywhere, Category = "UI")
 	TSubclassOf<UUserWidget> WinLossClass;
 
-	UPROPERTY()
-	TObjectPtr<UUserWidget> WinLossWidget;
-
 	UPROPERTY(EditAnywhere, Category = "UI")
 	TSubclassOf<UUserWidget> PauseMenuClass;
 
 public:
+
+	UPROPERTY()
+	TObjectPtr<UUserWidget> WinLossWidget;
+
 	UPROPERTY()
 	TObjectPtr<UUserWidget> PauseMenuWidget;
 

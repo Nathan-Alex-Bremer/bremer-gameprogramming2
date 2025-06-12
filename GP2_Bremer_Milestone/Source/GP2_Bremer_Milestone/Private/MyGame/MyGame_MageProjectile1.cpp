@@ -5,6 +5,7 @@
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "MyGame/MyGame_EnemyCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "MyGame/MyGame_EnemySpawner.h"
 
 // Sets default values
 AMyGame_MageProjectile1::AMyGame_MageProjectile1()
@@ -47,6 +48,13 @@ void AMyGame_MageProjectile1::OnHit(UPrimitiveComponent* HitComp, AActor* OtherA
 	if (AMyGame_EnemyCharacter* Enemy = Cast<AMyGame_EnemyCharacter>(OtherActor)) {
 		Enemy->ChangeDamage(-3);
 		Enemy->FindComponentByClass<UCharacterMovementComponent>()->AddImpulse(GetActorForwardVector() * FVector(300.0f, 300.0f, 0.0f) + FVector(0.0f, 0.0f, 150.0f), true);
+	}
+
+	if (AMyGame_EnemySpawner* EnemySpawner = Cast<AMyGame_EnemySpawner>(OtherActor)) {
+
+		EnemySpawner->ChangeHealth(-3);
+		UE_LOG(LogTemp, Display, TEXT("Enemy Spawner colliding with Projectile Hitbox!"));
+
 	}
 
 	// Destroy projectile, even if it didn't hit an enemy
